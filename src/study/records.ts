@@ -1,3 +1,4 @@
+import { isMaths, validExercise } from '../content/maths'
 import { stages, validSkill } from '../content/checkpoints'
 import { caseCount, caseKey, isTopic, type Topic } from '../content/workshops'
 import { planById } from './itinerary'
@@ -20,6 +21,7 @@ export type StudyRecord = {
   skills: Record<string, Attempt & { form: 0 | 1 }>
   cases: string[]
   independentCases: string[]
+  maths: string[]
   tasks: string[]
   visited: string[]
   notes: Record<string, string>
@@ -37,6 +39,7 @@ export const initial = (): StudyRecord => ({
   skills: {},
   cases: [],
   independentCases: [],
+  maths: [],
   tasks: [],
   visited: [],
   notes: {},
@@ -157,6 +160,7 @@ export function validPage(key: string) {
       (query === undefined || (/^case=[2-9]$/.test(query) && Number(query.slice(5)) <= caseCount))
     )
   }
+  if (kind === 'maths') return isMaths(id)
   if (kind === 'checkpoint') return stages.some((s) => s.id === id)
   if (kind === 'lesson') return byId.has(id)
   if (kind === 'lab') return labById.has(id)
@@ -206,6 +210,7 @@ export function parseRecord(raw: string): StudyRecord {
     const [topic, index, extra] = key.split('/')
     return isTopic(topic) && extra === undefined && /^\d$/.test(index) && Number(index) < caseCount
   }
+  if (d.maths !== undefined) clean.maths = list(d.maths, validExercise)
   if (d.cases !== undefined) clean.cases = list(d.cases, validCase)
   if (d.independentCases !== undefined)
     clean.independentCases = list(d.independentCases, (key) => clean.cases.includes(key))
@@ -292,6 +297,7 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     'visited',
     'cases',
     'independentCases',
+    'maths',
   ] as const)
     data[k] = Array.from(new Set([...local[k], ...other[k]]))
   for (const [k, note] of Object.entries(other.notes)) {
