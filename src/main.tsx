@@ -13,6 +13,8 @@ import './styles.css'
 import './study.css'
 
 import { bySymbol } from './content/elements'
+import { films } from './content/films'
+const Films = lazy(() => import('./components/Films'))
 const Elements = lazy(() => import('./components/Elements'))
 
 function route() {
@@ -25,6 +27,9 @@ function Pages({ path }: { path: string }) {
   if (path === 'progress' || path === 'notes' || path === 'saved') return <Notebook page={path} />
   if (path === 'review') return <Review />
   if (path === 'practice') return <Practice />
+  const film = films.find((f) => f.id === id)
+  if (path === 'films') return <Films />
+  if (type === 'film' && film) return <Films film={film} />
   if (path === 'table') return <Elements />
   if (type === 'element' && bySymbol.has(id)) return <Elements symbol={id} />
   if (path === 'home') return <Home />

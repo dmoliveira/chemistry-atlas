@@ -1,0 +1,121 @@
+.film-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px;
+  margin: 28px 0 46px;
+}
+.film-grid article {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.film-grid p {
+  margin: 8px 0 14px;
+}
+.poster {
+  display: block;
+  position: relative;
+}
+.poster img,
+.film-view video,
+.audio-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  width: 100%;
+  height: auto;
+}
+.poster:hover img {
+  border-color: var(--ink);
+}
+.poster span {
+  position: absolute;
+  left: 5%;
+  top: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 500 0.78rem var(--mono);
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 25px;
+  padding: 6px 14px;
+}
+.poster h2 {
+  font-size: clamp(1.8rem, 2.35vw, 2.25rem);
+  margin: 21px 0 0;
+}
+.audio-card {
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+.audio-card img {
+  mix-blend-mode: multiply;
+  max-width: 400px;
+  height: auto;
+}
+.audio-card audio {
+  width: 100%;
+}
+.film-view video {
+  aspect-ratio: 16/9;
+  background: var(--ink);
+}
+.film-view video::cue {
+  font-size: 80%;
+}
+.playback {
+  margin-top: 10px;
+  font-size: 0.88rem;
+}
+.playback select {
+  padding: 6px 10px;
+}
+.transcript {
+  margin-top: 34px;
+}
+.transcript p {
+  margin: 8px 0 20px;
+}
+.transcript button {
+  display: flex;
+  gap: 18px;
+  padding: 14px 12px;
+  width: 100%;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.transcript button[aria-current],
+.transcript button:hover {
+  background: #e7eff3;
+}
+.transcript button span {
+  font: 500 0.84rem/1.7 var(--mono);
+  color: var(--blue);
+}
+@media (max-width: 720px) {
+  .film-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .film-view > .stack {
+    display: flex;
+  }
+  .playback .actions {
+    gap: 12px;
+  }
+  .poster span {
+    top: 10px;
+    left: 12px;
+    font-size: 0.73rem;
+  }
+  .film-view .switcher button {
+    padding: 8px;
+  }
+  .film-view .title-row > .actions {
+    gap: 5px;
+  }
+  .film-view .title-row {
+    flex-wrap: wrap;
+  }
+}

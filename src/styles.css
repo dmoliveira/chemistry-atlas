@@ -1982,3 +1982,29 @@ body:has(dialog[open]) {
     gap: 9px;
   }
 }
+
+.switcher,
+.switcher button {
+  display: flex;
+  align-items: center;
+}
+.switcher {
+  background: var(--soft);
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 3px;
+}
+.switcher button {
+  padding: 8px 14px;
+  font-weight: 580;
+  font-size: 0.94rem;
+  gap: 8px;
+  color: var(--body);
+  border-radius: 7px;
+}
+.switcher button[aria-pressed='true'] {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #20292921;
+}
