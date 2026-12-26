@@ -71,6 +71,8 @@ Explore [28 interactive labs](https://dmoliveira.github.io/chemistry-atlas/#/lab
 
 Choose **Share settings** in any of the 20 numerical labs to send a reproducible experiment. The link contains only the chosen inputs and view. Try the [54 mW remote sensor](https://dmoliveira.github.io/chemistry-atlas/#/lab/capacity?voltage=3.7&capacity=2&efficiency=80&load=0.054&_view=graph) and predict how the runtime changes when power doubles.
 
+**Debug a formula** in any project. Edit the calculation, run three examples and check your fix on two new inputs. Start with [coating thickness](https://dmoliveira.github.io/chemistry-atlas/#/project/matter?debug=1) or test [energy drift in a simulation](https://dmoliveira.github.io/chemistry-atlas/#/project/simulation?debug=1). The course saves which exercises passed. Copy your formula to your notes if you want to keep it.
+
 For a longer investigation, [audit a coating](https://dmoliveira.github.io/chemistry-atlas/#/project/matter), [test an integration algorithm](https://dmoliveira.github.io/chemistry-atlas/#/project/simulation) or [audit a prediction benchmark](https://dmoliveira.github.io/chemistry-atlas/#/project/data). Each of the **16 projects** includes a small teaching dataset, a CSV download and a [Python notebook](public/notebooks/) that uses only the standard library.
 
 ## 🎧 Watch, listen and practise
@@ -119,7 +121,7 @@ npm run test:browser
 
 React and TypeScript provide the reader. SVG and Canvas draw the models. Vite builds a static site in `dist/`. [GitHub Actions](.github/workflows/pages.yml) checks the course, notebooks, models and browser behaviour before publishing the main branch to GitHub Pages.
 
-[Review commits by topic](docs/validation.md#review-the-first-edition-by-topic) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
+[Release notes for v1.1.0](docs/learning-review.md) · [First edition by topic](docs/validation.md#review-the-first-edition-by-topic) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
 
 ## 💛 Support the course
 

@@ -2,6 +2,8 @@
 
 The course runs as a static site. Use the production preview for release checks. The development server deliberately leaves offline storage disabled.
 
+See the [v1.1.0 release notes](learning-review.md) for the learning update, review links, measurements and known limitations. The first edition results below describe the earlier build.
+
 ## Review the first edition by topic
 
 The table groups the 48 commits that built and verified the first edition by subject. Each link opens one diff. Run the latest main branch to see how the pieces work together. The [full history](https://github.com/dmoliveira/chemistry-atlas/commits/main/) also includes the review guide and later changes.
