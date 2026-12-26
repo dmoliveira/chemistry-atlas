@@ -61,7 +61,7 @@ function Library() {
               <a href={'#/lab/' + l.id}>
                 <div className={'tile-art ' + l.chapter.color}>
                   <span className="label">{l.mode}</span>
-                  <img src={l.chapter.art} loading="lazy" alt="" />
+                  <img src={'./previews/' + l.id + '.png'} loading="lazy" alt="" />
                 </div>
                 <div className="blurb">
                   <h2>{l.title}</h2>

@@ -443,3 +443,27 @@
 .page-title > .kicker {
   margin-bottom: 15px;
 }
+.lab-picker + .catalogue .tile-art img {
+  width: 86%;
+  position: absolute;
+  bottom: 6px;
+  max-height: 139px;
+}
+.lab-picker + .catalogue .tile-art:hover img {
+  transform: scale(1.025);
+}
+/* Keep controls stationary when the probe gains or loses digits. */
+.plot figcaption {
+  display: grid;
+  align-items: center;
+  min-height: 2lh;
+}
+.controls .title-row .text-link {
+  min-height: 44px;
+  padding-inline: 6px;
+}
+@media (max-width: 540px) {
+  .plot figcaption {
+    min-height: 3lh;
+  }
+}
