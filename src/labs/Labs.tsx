@@ -95,7 +95,7 @@ function Library() {
     </div>
   )
 }
-function Experiment({ lab }: { lab: Lab }) {
+export function Experiment({ lab }: { lab: Lab }) {
   const [revision, restart] = useState(0)
   const { update } = useStudy()
   const reset = () => restart((n) => n + 1)

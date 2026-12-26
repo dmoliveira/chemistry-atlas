@@ -1,3 +1,4 @@
+import { LessonLab } from './LessonLab'
 import { PlanMarker, PlanNav } from './PlanNav'
 import { repo } from '../content/chapters'
 import { glossary } from '../content/glossary'
@@ -9,12 +10,10 @@ import {
   CheckCircle2,
   ChevronRight,
   Circle,
-  FlaskConical,
   Headphones,
   Pause,
   Play,
   Square,
-  Video,
 } from 'lucide-react'
 import { byId, lessons, serial, type Reading } from '../content/course'
 import { films } from '../content/films'
@@ -188,17 +187,10 @@ export function Reader({ lesson: l }: { lesson: Reading }) {
             </div>
           </div>
           <section className="inset-links">
-            <a href={'#/lab/' + lab.id}>
-              <FlaskConical size={23} />
-              <span className="grow">
-                <small>Try the lab</small>
-                <strong>{lab.title}</strong>
-              </span>
-              <ArrowRight size={19} />
-            </a>
+            <LessonLab lab={lab} />
             {film && (
               <a href={'#/film/' + film.id}>
-                <Video size={23} />
+                <img src={'./films/' + film.id + '.jpg'} width={96} height={54} alt="" loading="lazy" />
                 <span className="grow">
                   <small>Film & audio · 1 min</small>
                   <strong>{film.title}</strong>

@@ -9,7 +9,13 @@ import {
 } from 'react'
 import { storageKey, initial, parseRecord, type StudyRecord } from './records'
 type Update = (fn: (current: StudyRecord) => StudyRecord) => void
-type StudyState = { data: StudyRecord; update: Update; notify: (s: string) => void; stored: boolean }
+type StudyState = {
+  toast: string
+  data: StudyRecord
+  update: Update
+  notify: (s: string) => void
+  stored: boolean
+}
 const Context = createContext<StudyState | null>(null)
 function load() {
   try {
@@ -56,7 +62,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     set(next)
   }, [])
   return (
-    <Context.Provider value={{ ...state, update, notify }}>
+    <Context.Provider value={{ ...state, update, notify, toast }}>
       {!state.stored && (
         <p className="warning" role="alert">
           Browser storage unavailable or unreadable. New work is kept in this tab only.{' '}
@@ -64,9 +70,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         </p>
       )}
       {children}
-      <div className={'toast' + (toast ? ' shown' : '')} role="status" aria-live="polite">
-        {toast}
-      </div>
+      <StudyNotice />
     </Context.Provider>
   )
 }
@@ -74,4 +78,13 @@ export function useStudy() {
   const ctx = useContext(Context)
   if (!ctx) throw Error('StudyProvider is missing')
   return ctx
+}
+
+export function StudyNotice() {
+  const { toast } = useStudy()
+  return (
+    <div className={'toast' + (toast ? ' shown' : '')} role="status" aria-live="polite">
+      {toast}
+    </div>
+  )
 }

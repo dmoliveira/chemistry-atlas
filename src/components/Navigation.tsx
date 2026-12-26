@@ -178,6 +178,7 @@ export function Header({ path }: { path: string }) {
   useEffect(() => {
     function keys(e: globalThis.KeyboardEvent) {
       if (e.key === 'Escape') show(false)
+      if (document.querySelector('dialog[open]')) return
       if (
         (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey)) ||
         (e.key === '/' && !(e.target as HTMLElement).closest('input,textarea,select,[contenteditable]'))
