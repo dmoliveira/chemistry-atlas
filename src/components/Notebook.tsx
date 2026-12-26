@@ -1,3 +1,4 @@
+import { mathsIds, examplesPerTopic } from '../content/maths'
 import { checkpointSize, stages } from '../content/checkpoints'
 import { topics, caseCount } from '../content/workshops'
 import { planProgress } from '../study/itinerary'
@@ -53,7 +54,9 @@ function Backup() {
             backup.cases.length +
             ' workshop cases, ' +
             Object.keys(backup.skills).length +
-            ' checkpoint skills and ' +
+            ' checkpoint skills, ' +
+            backup.maths.length +
+            ' maths problems and ' +
             Object.keys(backup.notes).length +
             ' notes with this browser? Existing progress and notes will be kept.',
         )
@@ -276,6 +279,12 @@ function Progress() {
                 <span>
                   {Object.values(data.skills).filter((s) => s.result === 'independent').length} /{' '}
                   {stages.length * checkpointSize} skills
+                </span>
+              </a>
+              <a href="#/maths">
+                Maths help{' '}
+                <span>
+                  {data.maths.length} / {mathsIds.length * examplesPerTopic} solved
                 </span>
               </a>
               <a href="#/projects">

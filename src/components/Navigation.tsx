@@ -16,6 +16,7 @@ const nav = [
       'project',
       'paths',
       'reference',
+      'maths',
       'practice',
       'checkpoints',
       'checkpoint',
@@ -165,6 +166,7 @@ export function Footer() {
           <a href="#/workshops">Guided workshops</a>
           <a href="#/projects">Projects</a>
           <a href="#/checkpoints">Checkpoints</a>
+          <a href="#/maths">Maths help</a>
           <a href="#/practice">Practice room</a>
         </div>
         <div>

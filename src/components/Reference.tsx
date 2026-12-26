@@ -1,3 +1,4 @@
+import { ReferenceNav } from './ReferenceNav'
 import { useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
 import { lessons, course, serial } from '../content/course'
@@ -53,12 +54,6 @@ const constants = [
     'Use absolute pressure in gas equations.',
   ],
 ]
-const views = [
-  ['glossary', 'Glossary'],
-  ['formulas', 'Formulas & rules'],
-  ['constants', 'Constants & units'],
-  ['sources', 'Further reading'],
-]
 const definitions = lessons
   .slice()
   .sort((a, b) => glossary[a.id][0].localeCompare(glossary[b.id][0], 'en'))
@@ -89,13 +84,7 @@ export default function Reference({ id = 'glossary' }: { id?: string }) {
           example.
         </p>
       </div>
-      <nav className="study-tabs" aria-label="Reference sections">
-        {views.map(([key, label]) => (
-          <a key={key} href={'#/reference/' + key} aria-current={key === id ? 'page' : undefined}>
-            {label}
-          </a>
-        ))}
-      </nav>
+      <ReferenceNav current={id} />
       <div className="reference-filter">
         <label className="field grow">
           Search this section

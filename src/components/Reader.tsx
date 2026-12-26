@@ -1,3 +1,5 @@
+import { mathsTitles } from '../content/maths'
+import { forLesson } from '../maths/links'
 import { WorkshopLink } from './WorkshopLink'
 import { Listen } from './Listen'
 import { LessonLab } from './LessonLab'
@@ -5,7 +7,7 @@ import { PlanMarker, PlanNav } from './PlanNav'
 import { repo } from '../content/chapters'
 import { inWords } from '../content/inWords'
 import { glossary } from '../content/glossary'
-import { use, useEffect, useState } from 'react'
+import { lazy, Suspense, use, useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,6 +29,27 @@ import { useStudy } from '../study/Study'
 import { Crumbs, Next, Note, ReadingList, Save, Share } from './Common'
 import { Quiz, Recall } from './Questions'
 
+const MathsTool = lazy(() => import('../maths/Tool'))
+function MathsHelp({ id }: { id: string }) {
+  const topic = forLesson.get(id)
+  const [opened, activate] = useState(false)
+  if (!topic) return null
+  return (
+    <details
+      className="rule-words maths-help"
+      onToggle={(e) => {
+        if (e.currentTarget.open) activate(true)
+      }}
+    >
+      <summary>Maths help · {mathsTitles[topic]}</summary>
+      {opened && (
+        <Suspense fallback={<p role="status">Opening the diagram…</p>}>
+          <MathsTool topic={topic} inline />
+        </Suspense>
+      )}
+    </details>
+  )
+}
 function Example({ lesson }: { lesson: Reading }) {
   const steps = lesson.worked
   const [shown, show] = useState(1)
@@ -184,6 +207,7 @@ export default function Reader({ id }: { id: string }) {
                 <summary>Read this rule in words</summary>
                 <p>{inWords[l.id]}</p>
               </details>
+              <MathsHelp id={l.id} />
             </div>
             <Example lesson={l} />
             <div className="aside-note">

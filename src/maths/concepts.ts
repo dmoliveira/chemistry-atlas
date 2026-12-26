@@ -24,7 +24,7 @@ export const concepts: Record<MathsId, Concept> = {
   fractions: {
     idea: 'A fraction compares a part with a whole. First decide what belongs in the whole. A solution includes both the dissolved material and the solvent. Percent means how many parts there would be in 100.',
     prompt:
-      'A 20 g mixture has a variable amount of salt. Predict how much salt fills a quarter of the bar.',
+      'A 20 g sample contains salt and sand. Each tile represents one gram. How much salt would fill a quarter of the grid?',
     label: 'Salt in 20 g',
     unit: 'g',
     ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
@@ -33,7 +33,7 @@ export const concepts: Record<MathsId, Concept> = {
     result: (x) => 5 * x,
     rule: (x) => x + ' g ÷ 20 g × 100 = ' + 5 * x + '%',
     notice:
-      'One gram is one twentieth of the mixture. Each step adds five percentage points. The masses must use the same unit.',
+      'One gram is one twentieth of the sample. The endpoints represent salt alone or sand alone. Each step adds five percentage points. The masses must use the same unit.',
     exercises: [
       [
         number(

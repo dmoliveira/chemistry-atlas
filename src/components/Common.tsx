@@ -1,3 +1,4 @@
+import { mathsTitles, isMaths } from '../content/maths'
 import { stages } from '../content/checkpoints'
 import { isTopic, workshopInfo } from '../content/workshops'
 import { projectTitles } from '../content/projectTitles'
@@ -28,6 +29,7 @@ export function titleFor(key: string) {
   }
   const chapter = course.find((c) => c.id === id)
   const e = bySymbol.get(id)
+  if (k === 'maths' && id) return isMaths(id) ? mathsTitles[id] : undefined
   if (k === 'checkpoint') {
     const stage = stages.find((s) => s.id === id?.split('?')[0])
     return stage && stage.title + ' · Checkpoint'
@@ -55,6 +57,7 @@ export function titleFor(key: string) {
       projects: 'Projects',
       practice: 'Practice',
       workshops: 'Guided workshops',
+      maths: 'Maths for chemistry',
       checkpoints: 'Find your starting point',
       paths: 'Study plans',
       reference: 'Reference library',

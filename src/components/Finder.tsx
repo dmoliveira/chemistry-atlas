@@ -1,3 +1,5 @@
+import { mathsTitles, mathsIds } from '../content/maths'
+import { applications } from '../maths/links'
 import { stages } from '../content/checkpoints'
 import { topics, workshopInfo } from '../content/workshops'
 import { glossary } from '../content/glossary'
@@ -15,6 +17,7 @@ const index = [
     'curriculum',
     'workshops',
     'checkpoints',
+    'maths',
     'labs',
     'table',
     'community',
@@ -33,6 +36,7 @@ const index = [
   ['reference/formulas', 'Formulas & rules', 'Reference', 'Equations'],
   ['reference/constants', 'Constants & units', 'Reference', 'Conversions'],
   ['reference/sources', 'Further reading', 'Reference', 'Sources'],
+  ...mathsIds.map((key) => ['maths/' + key, mathsTitles[key], 'Maths help', applications[key].join(' ')]),
   ...stages.map((s) => ['checkpoint/' + s.id, s.title, 'Checkpoint', s.scope]),
   ...topics.map((topic) => [
     'workshop/' + topic,

@@ -14,7 +14,7 @@ const uses: Record<MathsId, string> = {
     'uncertainty identity formal-charge bond-types redox first-law enthalpy voltage corrosion galvanic',
   powers: 'units moles pressure spectra waves',
   ratios:
-    'density photons formulas ratios limiting ideal-gas molarity dilution heat titration chains bands capacity surface membranes',
+    'density photons formulas ratios limiting ideal-gas molarity dilution heat phase-energy titration chains bands capacity surface membranes',
   means: 'isotopes averages baseline',
   roots:
     'crystal-density orders equilibrium strength solubility-product noise vibration potential trajectory walk diffusion-grid',
@@ -23,7 +23,7 @@ const uses: Record<MathsId, string> = {
   decay: 'halflife activation',
   angles: 'diffraction geometry box',
   vectors: 'polarity periodic-box',
-  area: 'faraday phase-energy probability',
+  area: 'faraday probability',
   derivatives: 'forces flux verlet',
   matrices: 'eigen basis',
   sets: 'features split',

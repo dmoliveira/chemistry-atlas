@@ -1,3 +1,4 @@
+import { isMaths } from './content/maths'
 import { stages } from './content/checkpoints'
 import { isTopic } from './content/workshops'
 import { lazy, Suspense, StrictMode, useEffect, useLayoutEffect, useState } from 'react'
@@ -17,6 +18,7 @@ import { bySymbol } from './content/elements'
 import { films } from './content/films'
 import { labById } from './content/labs'
 import { plans } from './content/plans'
+const Maths = lazy(() => import('./maths/Maths'))
 const Checkpoints = lazy(() => import('./checkpoints/Checkpoints'))
 const Workshop = lazy(() => import('./workshops/Workshop'))
 const Workshops = lazy(() => import('./workshops/Workshops'))
@@ -39,6 +41,8 @@ function Pages({ path }: { path: string }) {
   if (type === 'lesson' && byId.has(id)) return <Reader id={id} />
   if (path === 'progress' || path === 'notes' || path === 'saved') return <Notebook page={path} />
   if (path === 'review') return <Review />
+  if (path === 'maths') return <Maths />
+  if (type === 'maths' && isMaths(id)) return <Maths topic={id} />
   if (path === 'checkpoints') return <Checkpoints />
   if (type === 'checkpoint') {
     const stage = stages.find((s) => s.id === id)
