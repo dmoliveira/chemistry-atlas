@@ -9,10 +9,22 @@ const paths = readdirSync('dist', { recursive: true, withFileTypes: true })
   .sort()
 const worker = readFileSync('scripts/worker.js', 'utf8')
 const hash = createHash('sha256').update(worker)
-for (const path of paths) hash.update(path).update(readFileSync('dist/' + path))
+const mediaHash = createHash('sha256')
+const files = []
+let bytes = 0
+for (const path of paths) {
+  const data = readFileSync('dist/' + path)
+  hash.update(path).update(data)
+  if (/\.(mp3|mp4)$/.test(path)) {
+    mediaHash.update(path).update(data)
+    files.push(path)
+    bytes += data.length
+  }
+}
+const media = { files, bytes, revision: mediaHash.digest('hex').slice(0, 16) }
 const revision = hash.digest('hex').slice(0, 16)
 const preload = paths.filter(
-  (s) => !s.endsWith('.mp3') && !s.endsWith('.mp4') && s !== 'art/banner.png' && s !== 'art/social.png',
+  (s) => !files.includes(s) && s !== 'art/banner.png' && s !== 'art/social.png',
 )
 if (!preload.includes('index.html') || !preload.some((k) => k.startsWith('assets/')))
   throw Error('Missing Vite files')
@@ -22,7 +34,18 @@ writeFileSync(
     JSON.stringify(revision) +
     '\nconst preload=' +
     JSON.stringify(preload) +
+    '\nconst media=' +
+    JSON.stringify(media) +
     '\n' +
     worker,
 )
 console.log('Offline edition', revision, '·', preload.length, 'assets')
+console.log(
+  'Optional offline media',
+  media.revision,
+  '·',
+  media.files.length,
+  'files ·',
+  media.bytes,
+  'bytes',
+)

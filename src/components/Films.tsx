@@ -1,3 +1,4 @@
+import { MediaPack } from './MediaPack'
 import { useRef, useState, type SyntheticEvent } from 'react'
 import { ArrowRight, Download, FlaskConical, Headphones, Play, Video } from 'lucide-react'
 import { films, type Film } from '../content/films'
@@ -17,6 +18,7 @@ function Library() {
           you can change yourself.
         </p>
       </div>
+      <MediaPack />
       <div className="film-grid">
         {films.map((film, i) => (
           <article key={film.id}>
@@ -177,6 +179,9 @@ function Player({ film }: { film: Film }) {
               ))}
             </div>
           </div>
+          <a href="#/films" className="text-link media-link">
+            Save the full set for offline use <ArrowRight size={16} />
+          </a>
           <section className="transcript">
             <h2>Transcript</h2>
             <p>Choose a line to play from that moment.</p>

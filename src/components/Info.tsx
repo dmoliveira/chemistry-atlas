@@ -242,9 +242,10 @@ function About() {
             the browser cache may remove offline access.
           </p>
           <p>
-            The four narrated films and MP3 tracks are separate downloads. Each video has English captions
-            and a clickable transcript. Listen on a lesson uses your browser’s speech service. Voice
-            availability, pronunciation and network use depend on your device.
+            On the <a href="#/films">films page</a>, save the full set for offline use or open a film to
+            download individual files. Each video has English captions and a clickable transcript. Listen
+            on a lesson uses your browser’s speech service. Voice availability, pronunciation and network
+            use depend on your device.
           </p>
           <h2>Scope and sources</h2>
           <p>

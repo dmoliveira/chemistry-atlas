@@ -65,7 +65,7 @@ For a longer investigation, [audit a coating](https://dmoliveira.github.io/chemi
 
 [Progress](https://dmoliveira.github.io/chemistry-atlas/#/progress), [bookmarks](https://dmoliveira.github.io/chemistry-atlas/#/saved) and [notes](https://dmoliveira.github.io/chemistry-atlas/#/notes) stay in the current browser profile. **Export a JSON backup before changing devices or clearing site data.** Import it on another device to merge your work. You can also export notes as Markdown.
 
-Once the offline edition finishes loading on a supported browser, the lessons, labs, reference and notebooks work without a connection. Download any MP3 or MP4 you want to use offline separately. Discussion links and external readings require a connection.
+Once the offline edition finishes loading on a supported browser, the lessons, labs, reference and notebooks work without a connection. Go to [Films & audio](https://dmoliveira.github.io/chemistry-atlas/#/films) and choose **Save for offline use** to keep all four videos and audio tracks on your device. Individual MP3, MP4 and caption files are also available. Discussion links and external readings require a connection.
 
 ## 💬 Learn with others
 

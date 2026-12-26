@@ -160,6 +160,8 @@ test('the offline edition includes lazy pages, illustrations and scripts', async
       .toBeGreaterThan(500)
     await page.goto('./#/lab/molecules')
     await expect(page.locator('canvas')).toBeVisible()
+    await page.reload({ waitUntil: 'domcontentloaded' })
+    await expect(page.locator('canvas')).toBeVisible()
     await page.goto('./#/project/matter')
     await expect(page.locator('h1')).toHaveText(projectTitles.matter)
     await page.goto('./#/reference')
