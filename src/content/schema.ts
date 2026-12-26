@@ -19,9 +19,15 @@ export type Lesson = {
 }
 
 export function choice(prompt: string, correct: string, b: string, c: string, why: string): Choice {
-  return {kind:'choice', prompt, correct, options:[correct,b,c], why}
+  return { kind: 'choice', prompt, correct, options: [correct, b, c], why }
 }
 
-export function number(prompt: string, correct: number, unit: string, why: string, tolerance=0): Numeric {
-  return {kind:'numeric', prompt, correct, unit, why, tolerance}
+export function number(
+  prompt: string,
+  correct: number,
+  unit: string,
+  why: string,
+  tolerance = 0,
+): Numeric {
+  return { kind: 'numeric', prompt, correct, unit, why, tolerance }
 }
