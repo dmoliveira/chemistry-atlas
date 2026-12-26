@@ -1,0 +1,139 @@
+import { ArrowRight, ChevronDown, ClipboardCheck, Video } from 'lucide-react'
+import { plans } from '../content/plans'
+import { byId, serial } from '../content/course'
+import { projectTitles } from '../content/projectTitles'
+import { useStudy } from '../study/Study'
+import { Crumbs, LessonLink, Meter, Share } from './Common'
+import './paths.css'
+export default function Paths({ id }: { id?: string }) {
+  const plan = plans.find((p) => p.id === id) ?? plans[0]
+  const { data } = useStudy()
+  const ids = plan.blocks.flatMap((b) => b.ids)
+  const briefs = plan.blocks.flatMap((b) => b.projects)
+  const n = ids.filter((l) => data.done.includes(l)).length
+  const next = ids.find((l) => !data.done.includes(l))
+  const target = next ? 'lesson/' + next : 'review'
+  const four = plan.id === 'four-years'
+  return (
+    <div className="inner page road">
+      <Crumbs items={[['Study plans']]} />
+      <h1>Study plans</h1>
+      <nav className="study-tabs" aria-label="Choose a plan">
+        {plans.map((p) => (
+          <a key={p.id} href={'#/paths/' + p.id} aria-current={p === plan ? 'page' : undefined}>
+            {p.label}
+          </a>
+        ))}
+      </nav>
+      <div className="plan-cover">
+        <div>
+          <h2>{plan.title}</h2>
+          <p>{plan.description}</p>
+          <div className="actions">
+            <a className="btn" href={'#/' + target}>
+              {next ? (n ? 'Continue this plan' : 'Begin this plan') : 'Review this plan'}
+              <ArrowRight size={17} />
+            </a>
+            {plan.id === 'afternoon' && (
+              <a className="text-link" href="#/film/silicon">
+                <Video size={17} />
+                Watch first
+              </a>
+            )}
+            <Share print />
+          </div>
+        </div>
+        <div>
+          <span className="label">Your progress</span>
+          <strong>
+            {n} / {ids.length}
+          </strong>
+          <Meter n={n} total={ids.length} />
+          <small>
+            Lessons completed{briefs.length ? ' · ' + briefs.length + ' projects in this plan' : ''}
+          </small>
+        </div>
+      </div>
+      <div className="split">
+        <div className="plan-blocks">
+          {plan.blocks.map((b, i) => {
+            const complete = b.ids.filter((l) => data.done.includes(l)).length
+            const chapter = byId.get(b.ids[0])!.chapter
+            return (
+              <section key={b.title}>
+                <span className="label">
+                  {four
+                    ? 'Year ' + (Math.floor(i / 2) + 1) + ' · Semester ' + (i + 1)
+                    : 'Part ' + serial(i + 1)}
+                </span>
+                <h2>{b.title}</h2>
+                <p>{b.goal}</p>
+                {four && (
+                  <div className="plan-chapters">
+                    <a href={'#/chapter/' + chapter.id}>{chapter.title}</a>
+                    <span>+</span>
+                    <a href={'#/chapter/' + byId.get(b.ids[6])!.chapter.id}>
+                      {byId.get(b.ids[6])!.chapter.title}
+                    </a>
+                  </div>
+                )}
+                <details open={!four || (!!next && b.ids.includes(next))}>
+                  <summary>
+                    <ChevronDown size={17} />
+                    {complete} of {b.ids.length} lessons complete
+                  </summary>
+                  {b.ids.map((lesson, j) => (
+                    <LessonLink key={lesson} lesson={byId.get(lesson)!} number={j + 1} detail />
+                  ))}
+                </details>
+                {b.projects.map((k) => (
+                  <a className="brief-link" key={k} href={'#/project/' + k}>
+                    <ClipboardCheck size={18} />
+                    <strong className="grow">{projectTitles[k]}</strong>
+                    <small>{data.tasks.filter((t) => t.startsWith(k + '/')).length} / 4</small>
+                    <ArrowRight size={17} />
+                  </a>
+                ))}
+              </section>
+            )
+          })}
+        </div>
+        <aside className="stack">
+          <div className="panel">
+            <h3>A weekly routine</h3>
+            <ol>
+              <li>Start with the question and write down your prediction.</li>
+              <li>Read the example. Rebuild its calculation without looking.</li>
+              <li>Change one variable in the lab and record a result.</li>
+              <li>Solve both checks and mark the lesson complete.</li>
+              <li>Return for a recall card and revisit the idea in a project.</li>
+            </ol>
+            <a href="#/review" className="text-link">
+              Spaced review <ArrowRight size={16} />
+            </a>
+          </div>
+          <div className="panel">
+            <h3>One shared record</h3>
+            <p>
+              Switch plans whenever you like. A lesson you finish counts in every plan that includes it.
+              Keep a copy of your progress when moving to another browser.
+            </p>
+            <a href="#/progress" className="text-link">
+              My progress <ArrowRight size={16} />
+            </a>
+          </div>
+          <div className="panel">
+            <h3>Build a portfolio</h3>
+            <p>
+              For each project, keep the input data, a labelled figure, a reproducible calculation and a
+              short reflection on what changed after testing.
+            </p>
+            <a className="text-link" href="#/projects">
+              All projects <ArrowRight size={16} />
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  )
+}

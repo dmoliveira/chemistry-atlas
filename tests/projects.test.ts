@@ -58,3 +58,22 @@ test('CSV quotes text cells, neutralises formulas, and keeps negative measuremen
     '"Header","a""b"\r\n"\'=X",-1\r\n',
   )
 })
+test('the eight-semester plan spans every lesson and project once, with valid shorter routes', async () => {
+  const { plans } = await import('../src/content/plans')
+  const { byId, course } = await import('../src/content/course')
+  for (const plan of plans) {
+    const ids = plan.blocks.flatMap((b) => b.ids)
+    assert.ok(ids.every((id) => byId.has(id)))
+    assert.equal(new Set(ids).size, ids.length)
+    const briefs = plan.blocks.flatMap((b) => b.projects)
+    assert.ok(briefs.every((id) => course.some((c) => c.id === id)))
+    if (plan.id === 'four-years') {
+      assert.equal(plan.blocks.length, 8)
+      assert.deepEqual(ids, [...byId.keys()])
+      assert.deepEqual(
+        briefs,
+        course.map((c) => c.id),
+      )
+    }
+  }
+})

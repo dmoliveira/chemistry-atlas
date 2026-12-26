@@ -1,3 +1,4 @@
+import { plans } from '../content/plans'
 import { projectTitles } from '../content/projectTitles'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import {
@@ -47,6 +48,7 @@ const index = [
   ].map((page) => [page, titleFor(page)!, 'Page', '']),
   ...course.map((c) => ['chapter/' + c.id, c.title, 'Chapter ' + c.index, c.description]),
   ...course.map((c) => ['project/' + c.id, projectTitles[c.id], 'Project', c.title]),
+  ...plans.map((p) => ['paths/' + p.id, p.title, 'Study plan', p.label + ' ' + p.description]),
   ...labs.map((l) => ['lab/' + l.id, l.title, l.mode + ' lab', l.question + ' ' + l.model]),
   ...lessons.map((l) => [
     'lesson/' + l.id,
