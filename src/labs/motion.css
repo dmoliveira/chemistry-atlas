@@ -1,0 +1,34 @@
+.tick {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  cursor: pointer;
+  font-size: 0.96rem;
+}
+.tick input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+}
+.orbit-view .shell {
+  animation: electron linear infinite;
+  transform-origin: 0 0;
+}
+@keyframes electron {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.freeze * {
+  animation-play-state: paused !important;
+}
+.current-path {
+  stroke-dasharray: 2 25;
+  stroke-linecap: round;
+  animation: current 1.2s linear infinite;
+}
+@keyframes current {
+  to {
+    stroke-dashoffset: -54;
+  }
+}
