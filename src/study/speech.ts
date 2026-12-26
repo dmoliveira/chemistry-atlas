@@ -7,6 +7,8 @@ const terms: Record<string, string> = {
   '2Al₂(SO₄)₃': 'two times, A L two, open group S O four, close group three',
   'Al₂(SO₄)₃': 'A L two, open group S O four, close group three',
   'SO₄': 'S O four',
+  'HCO₃⁻': 'hydrogen carbonate ion',
+  'H₂CO₃': 'carbonic acid',
   'CO₃²⁻': 'C O three, charge minus two',
   'O–C–O': 'oxygen single bonded to carbon single bonded to oxygen',
   'O=C=O': 'oxygen double bonded to carbon double bonded to oxygen',

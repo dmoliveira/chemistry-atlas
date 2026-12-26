@@ -46,6 +46,18 @@ const reference: Record<string, number[]> = {
   entropy: [(6 * 5 * 4) / 6, Math.log((6 * 5 * 4) / 6)],
   gibbs: [18e3 / 60, 18 - 350 * 0.06],
   'phase-energy': [30 * 120, (30 * 120) / 15],
+  rates: [(90 - 54) / (3 * 12), (2 * (90 - 54)) / 3],
+  orders: [Math.log(27 / 3) / Math.log(6 / 2), 6 * (6 / 2) ** 2],
+  halflife: [Math.log2((90 - 10) / (30 - 10)), 24 / Math.log2((90 - 10) / (30 - 10))],
+  activation: [(8.314 * 6000) / 1000, Math.exp(6000 * (1 / 300 - 1 / 330))],
+  equilibrium: [6 / 12, ((12 + 6) * 2) / 3],
+  shifts: [(6 * 3) / 3 ** 2, 6],
+  protons: [-1 + 1],
+  ph: [10 ** (5 - 3), -Math.log10((10 ** -3 + 10 ** -5) / 2)],
+  strength: [Math.sqrt(0.0001 * 0.01), (100 * Math.sqrt(0.0001 * 0.01)) / 0.01],
+  buffer: [6 - 2, 5 + Math.log10((4 + 2) / (6 - 2))],
+  titration: [(20 * 0.1) / 0.05, -Math.log10((20 * 0.1 - 39 * 0.05) / (20 + 39))],
+  'solubility-product': [0.0004 / 2, (0.0004 / 2) ** 3 / 4e-12],
 }
 
 test('the two-step cases have independent keys, targeted help and a worked response', () => {
