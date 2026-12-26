@@ -219,9 +219,20 @@ function About() {
         <article className="prose information">
           <h2>How to use this course</h2>
           <p>
-            Try the opening question before reading a lesson. Work through the calculation, predict what
-            will happen in a lab, and test one variable at a time. Every lesson has two checks, a recall
-            card and a linked lab.
+            Start with <a href="#/lesson/particles">a disappearing drop of water</a>, or choose a
+            four-question <a href="#/checkpoints">checkpoint</a> to find a useful starting point. You can
+            visit any chapter at any time.
+          </p>
+          <p>
+            Pause at the last step of a worked example. Predict the answer and check the units before
+            revealing it. Open <a href="#/maths">Maths help</a> beside a rule when the calculation is
+            unfamiliar. Try both checks, then use the recall card without looking back.
+          </p>
+          <p>
+            In a <a href="#/workshops">workshop</a>, commit to a prediction, change one variable and apply
+            your observation to a new case. Return later to the <a href="#/practice">practice room</a> to
+            try missed questions without hints. A hint keeps a lesson question in your retry queue until
+            you solve it on a fresh first try. Previous credit stays on your record.
           </p>
           <p>
             Each chapter ends with an investigation using small, illustrative data. The four-year plan is
@@ -230,15 +241,18 @@ function About() {
           </p>
           <h2>Where your work goes</h2>
           <p>
-            Your bookmarks, notes, completed lessons, solved questions, project tasks and review dates are
-            stored in this browser on this device. The course has no account system, analytics or progress
-            server. Browsers share site storage across pages on the same origin. Keep confidential
-            information out of your notes.
+            This browser stores your plan, bookmarks, notes, completed lessons, project tasks, review
+            dates and study activity. For lesson questions and checkpoint skills, it keeps the latest
+            result and time. It also remembers solved maths problems, workshop cases and which
+            applications you solved independently. The record leaves out your typed answers. The course
+            has no account system, analytics or progress server. Browsers share site storage across pages
+            on the same origin. Keep confidential information out of your notes.
           </p>
           <p>
             Private browsing, storage limits and clearing site data can remove your work. Use{' '}
             <a href="#/progress">My progress</a> to export a JSON backup. Import it in another browser to
-            merge your records. Conflicting notes are kept together. Save a separate copy before merging.
+            merge your records. Conflicting notes are kept together. The more recent lesson or checkpoint
+            result wins, so check both devices’ clocks. Save a separate copy before merging.
           </p>
           <p>
             GitHub hosts this website and handles public contributions. Like any web host it receives
@@ -247,9 +261,10 @@ function About() {
           </p>
           <h2>Offline reading and media</h2>
           <p>
-            On a supported browser the course files, graphs, notebooks and transcripts are cached after
-            the first full online load. Open the site once with a connection before travelling. Clearing
-            the browser cache may remove offline access.
+            Open the course online and look for “Ready offline” under Offline course on{' '}
+            <a href="#/progress">My progress</a>. The saved edition includes lessons, checkpoints,
+            diagrams, labs, notebooks and transcripts. Before travelling, use “Check again” and restore
+            any missing files while connected. Browsers can remove these files to free space.
           </p>
           <p>
             On the <a href="#/films">films page</a>, save the full set for offline use or open a film to

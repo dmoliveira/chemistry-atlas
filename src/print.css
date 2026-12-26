@@ -239,3 +239,27 @@
     break-before: page;
   }
 }
+
+@media print {
+  .reader .quiz .option,
+  .reader .quiz .option.selected {
+    background: white;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  .reader .option.selected span,
+  .reader .option span {
+    background: white;
+    color: var(--ink);
+  }
+  .reader .quiz .number-answer input,
+  .reader .quiz .option input {
+    display: none;
+  }
+  .reader .quiz .number-answer::before {
+    content: '';
+    min-width: 110pt;
+    border-bottom: 1px solid var(--ink);
+    height: 18pt;
+  }
+}
