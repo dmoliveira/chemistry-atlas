@@ -1,0 +1,166 @@
+.mass-result,
+.reaction-result {
+  width: 100%;
+  max-width: 620px;
+  padding: 30px 6%;
+  text-align: center;
+}
+.mass-result h2,
+.reaction-result h2 {
+  margin: 14px 0 24px;
+  font: 590 clamp(1.35rem, 2.2vw, 2.25rem)/1.4 var(--sans);
+  overflow-wrap: anywhere;
+}
+.mass-result table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.mass-result th,
+.mass-result td {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 11px 5px;
+  font-size: 0.96rem;
+  overflow-wrap: anywhere;
+}
+.mass-result th:first-child {
+  text-align: left;
+}
+.mass-result i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.mass-result a {
+  text-decoration: underline;
+}
+.composition-bar {
+  display: flex;
+  height: 21px;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.bar-0 {
+  background: #2b6992;
+}
+.bar-1 {
+  background: #bc482a;
+}
+.bar-2 {
+  background: #316748;
+}
+.bar-3 {
+  background: #734888;
+}
+.bar-4 {
+  background: #c28321;
+}
+input.formula-entry {
+  font: 500 1.05rem var(--mono);
+}
+.quick-formulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.quick-formulas button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 570;
+}
+.quick-formulas button[aria-pressed='true'],
+.quick-formulas button:hover {
+  border-color: var(--blue);
+  background: #edf4f6;
+}
+.invalid {
+  margin: 20px;
+}
+.coefficient {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.coefficient > span {
+  flex: 1;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+.coefficient small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 440;
+}
+.coefficient button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+.coefficient output {
+  min-width: 26px;
+  text-align: center;
+}
+.atom-counts > div {
+  display: grid;
+  grid-template-columns: 1fr 62px 1fr;
+  align-items: center;
+  margin: 16px 0;
+}
+.atom-counts span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.atom-counts span:last-child {
+  justify-content: flex-start;
+}
+.atom-counts i {
+  height: 18px;
+  display: block;
+  background: #3175a5;
+  border-radius: 3px;
+}
+.atom-counts span:last-child i {
+  background: #c7562b;
+}
+.match-status {
+  padding: 12px;
+  background: var(--white);
+  border-radius: 8px;
+  margin-top: 26px;
+  color: var(--body);
+}
+.match-status.correct {
+  color: var(--green);
+  background: #e1efdf;
+}
+@media (max-width: 650px) {
+  .mass-result,
+  .reaction-result {
+    padding: 20px 10px;
+  }
+  .mass-result th,
+  .mass-result td,
+  .atom-counts small {
+    font-size: 0.8rem;
+    padding: 9px 3px;
+  }
+  .mass-result i {
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+  }
+  .atom-counts > div {
+    grid-template-columns: 1fr 43px 1fr;
+  }
+  .match-status {
+    font-size: 0.9rem;
+  }
+}
