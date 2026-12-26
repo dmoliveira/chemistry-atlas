@@ -1,8 +1,71 @@
 # Teaching with Chemistry Atlas
 
-Run either investigation on a phone, laptop or shared classroom display. The calculations work on paper. The optional notebooks use Python 3 with the standard library. Give students the question first and open the answer panel after they have recorded a prediction.
+Run these activities on a phone, laptop or shared classroom display. The calculations work on paper. The optional notebooks use Python 3 with the standard library. Give students the question first and open the answer panel after they have recorded a prediction.
 
 [Open the course](https://dmoliveira.github.io/chemistry-atlas/) · [Study plans](https://dmoliveira.github.io/chemistry-atlas/#/paths) · [Practice room](https://dmoliveira.github.io/chemistry-atlas/#/practice)
+
+## Plan a first attempt and a return visit
+
+Give everyone the same time for a private attempt. Ask students to note their prediction, units and confidence before discussing their method. Students decide what to share. Leave their notes and JSON backups on their own devices.
+
+| Starting point | Prompt | Where to go next |
+| --- | --- | --- |
+| [Before you begin](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/essentials) | What does the small number in a formula count? | [Counting atoms](https://dmoliveira.github.io/chemistry-atlas/#/workshop/matter) and [fractions](https://dmoliveira.github.io/chemistry-atlas/#/maths/fractions) |
+| [Foundations](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/foundations) | Which input runs out first? | [Limiting reactants](https://dmoliveira.github.io/chemistry-atlas/#/workshop/reactions) |
+| [Core](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/core) | Why does a tenfold change move the pH reading by one? | [Logarithms](https://dmoliveira.github.io/chemistry-atlas/#/maths/logs) and [pH](https://dmoliveira.github.io/chemistry-atlas/#/workshop/acids) |
+| [Applied](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/applied) | How can you distinguish a sensor offset from its sensitivity? | [Slope and intercept](https://dmoliveira.github.io/chemistry-atlas/#/maths/lines) and [calibration](https://dmoliveira.github.io/chemistry-atlas/#/workshop/sensors) |
+| [Advanced](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/advanced) | When could a smaller error hide a less useful model? | [Error measures](https://dmoliveira.github.io/chemistry-atlas/#/maths/errors) and [prediction coverage](https://dmoliveira.github.io/chemistry-atlas/#/workshop/data) |
+
+A checkpoint samples four skills. Use a missed item to choose a discussion or a refresher. A correct first response without a hint counts as independent. A correction counts as solved with help. Neither changes lesson credit. Keep every topic available to everyone. These short checks do not establish placement or mastery.
+
+In a later meeting, let students explain the idea without their notes, then return to the [checkpoints](https://dmoliveira.github.io/chemistry-atlas/#/checkpoints) for the other version of each unresolved skill. With three completed lessons they can select **Mix completed lessons** in the practice room. Ask which method they chose and why it fits this question.
+
+### First encounter · Count what stays the same
+
+**Allow ten minutes.** Show the first question from [Matter, from drops to particles](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles). Ask what happened to a water droplet on a warm surface. Sketch a boundary around the surface and the air above it.
+
+1. Ask each partner to draw three water molecules. One partner counts molecules, the other counts atoms of each kind. Compare the two counts with the notation 3 H₂O.
+2. In the [water workshop](https://dmoliveira.github.io/chemistry-atlas/#/workshop/matter), predict the total and make a group with 15 atoms. Ask which part of the formula should stay fixed.
+3. Close the diagram. Ask the pair to repeat the reasoning with four CO₂ molecules. Then show two water molecules leaving the drop and entering the air inside the boundary. Which counts change?
+
+<details>
+<summary>Worked answer and a common misconception</summary>
+
+Three water molecules contain six H atoms and three O atoms. Five such groups contain 15 atoms. Changing a subscript changes which molecule the formula describes. Changing the leading count repeats the same group.
+
+Four carbon dioxide molecules contain four C atoms and eight O atoms, giving 12 atoms in all. Evaporation takes two water molecules out of the drop and adds two to the air. The total in the closed model stays fixed. If someone reports that two molecules vanished, ask them to redraw the boundary and label both inventories.
+
+</details>
+
+### Numerical methods · Catch a factor-of-two error
+
+**Allow fifteen minutes.** Define a toy energy U(x) = x³ in reduced units near x = 1. One student reviews the expression below and one draws the two sample points. Predict the sign of the force before calculating.
+
+```js
+// Deliberately incorrect. What distance separates the two samples?
+const U = x => x ** 3
+const candidate = (x, h) => -(U(x + h) - U(x - h)) / h
+```
+
+[![A secant crosses the cubic at two points around x = 1. The displayed slope for an offset of 0.6 is 3.36.](images/derivative.jpg)](https://dmoliveira.github.io/chemistry-atlas/#/maths/derivatives)
+
+1. Move the offset in [Derivatives from nearby values](https://dmoliveira.github.io/chemistry-atlas/#/maths/derivatives) from 0.4 to 0.2. Record each estimated slope and the force predicted by the candidate.
+2. Repair one operation. Compare the error in the corrected force with the exact value −3. Explain why the earlier implementation cannot approach that answer.
+3. In the [force workshop](https://dmoliveira.github.io/chemistry-atlas/#/workshop/simulation), switch to the quadratic model U(x) = x². Use a negative and a positive position to test both directions. Write a test for x = 0.
+
+<details>
+<summary>Numerical answer and follow-up</summary>
+
+The separation is (x + h) − (x − h) = 2h. For the cubic at x = 1 the centred slope is 3 + h². The candidate divides by half the distance and approaches −6. Replace the divisor with `(2 * h)`.
+
+| h | Estimated slope | Candidate force | Corrected force | Absolute error of corrected force |
+| --- | --- | --- | --- | --- |
+| 0.4 | 3.16 | −6.32 | −3.16 | 0.16 |
+| 0.2 | 3.04 | −6.08 | −3.04 | 0.04 |
+
+Halving h quarters the truncation error here. At very small offsets, subtracting nearly equal floating-point values can lose precision. For U(x) = x² the exact force is −2x. Positions −2, 0 and +3 should return +4, 0 and −6. Ask why a test at zero alone would miss the bug.
+
+</details>
 
 ## Give a class the same six problems
 

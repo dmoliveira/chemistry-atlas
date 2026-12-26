@@ -16,16 +16,26 @@ npm run dev
 
 | Change | Start here | What to check |
 | --- | --- | --- |
-| Lesson | `src/content/<chapter>.ts`, `schema.ts` and `glossary.ts` | Worked arithmetic, two independent questions, recall card, engineering connection and linked model |
+| Lesson | `src/content/<chapter>.ts`, `schema.ts` and `glossary.ts` | Earlier refresher, worked arithmetic, pause before the final step, two independent questions with strategy hints, recall card and linked model |
 | Reading | `src/content/chapters.ts` and [source notes](docs/sources.md) | Stable public URL, edition, section and original wording |
 | Model | `src/labs/` and `src/content/labs.ts` | Pure equations, units, a known case, limits, keyboard access and small screens |
 | Project | `src/content/projects.ts` and `scripts/notebooks.ts` | Synthetic dataset, four tasks, independent numerical check and extension |
 | Media | `src/content/films.ts`, `public/films/` and `scripts/films.mjs` | Use original media with English captions. Check transcript timing and audio-only playback. |
 | Practice | `src/study/calculations.ts`, `src/study/drills.ts` | Independent reference cases, unique prompts, printable answers and versioned shared links |
 | Narration | `src/content/inWords.ts`, `src/study/speech.ts` | Correct spoken units, powers and charges, a readable fallback and no private data |
+| Workshop | `src/workshops/` and `src/content/workshops.ts` | Test every setting, check that the prediction has one answer and the goal is reachable, then ask for an application in another context. |
+| Checkpoint | `src/checkpoints/tasks.ts` and `src/content/checkpoints.ts` | Keep a stable skill ID, write two versions, match the refresher to the error and verify the keys separately. |
+| Maths topic | `src/maths/` and `src/content/maths.ts` | Check units, keyboard controls, diagram limits and the three practice answers. Map each relevant lesson in `links.ts`. |
 | Study records | `src/study/records.ts` | Preserve old identifiers and existing notes. Test valid and invalid backups. |
 
 Use one small branch per learning objective. Explain the assumptions in the text and cite a primary reference or a reliable textbook. Make diagrams readable without colour alone. Keep learning activities virtual, and leave real laboratory protocols out of the course. Please do not add tracking code or send student input to a remote service.
+
+### Design a practice question
+
+1. Decide what a student should be able to explain without the worked example. Use an unfamiliar set of numbers or a different engineering situation.
+2. Make each distractor reveal a specific misunderstanding. A hint should point to an operation, unit or assumption while leaving the calculation to the learner.
+3. Write an explanation that another student can check on paper. Specify any model limits, rounding and acceptable tolerance. Derive the expected value independently in the tests.
+4. Check the path back from a mistake. Try a hint, solve the problem, return later and try again without assistance. Verify that follow-up practice targets the intended skill.
 
 ## Verify a change
 

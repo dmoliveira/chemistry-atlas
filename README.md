@@ -10,7 +10,9 @@
 </p>
 <p align="center">
   <strong><a href="https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles">Start lesson one</a></strong> ·
+  <a href="https://dmoliveira.github.io/chemistry-atlas/#/checkpoints">Find your level</a> ·
   <a href="https://dmoliveira.github.io/chemistry-atlas/#/curriculum">Curriculum</a> ·
+  <a href="https://dmoliveira.github.io/chemistry-atlas/#/workshops">Workshops</a> ·
   <a href="https://dmoliveira.github.io/chemistry-atlas/#/labs">Virtual labs</a> ·
   <a href="https://dmoliveira.github.io/chemistry-atlas/#/table">Periodic table</a> ·
   <a href="https://dmoliveira.github.io/chemistry-atlas/#/projects">Projects</a>
@@ -24,6 +26,10 @@ Start with particles, work through a calculation and change one variable in the 
 
 ## 🧭 Choose a route
 
+New to chemistry? [Follow a drop of water as it evaporates](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles). If you have studied some chemistry, try a **four-question checkpoint**. Your results link to specific lessons and workshops. Try the other version of a missed skill when you come back. Every chapter stays open.
+
+[Before you begin](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/essentials) · [Foundations](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/foundations) · [Core](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/core) · [Applied](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/applied) · [Advanced](https://dmoliveira.github.io/chemistry-atlas/#/checkpoint/advanced)
+
 | Time or interest | What you will do |
 | --- | --- |
 | [One afternoon](https://dmoliveira.github.io/chemistry-atlas/#/paths/afternoon) | Build a silicon atom, change its isotope and find the photon threshold of a detector. |
@@ -34,7 +40,17 @@ Start with particles, work through a calculation and change one variable in the 
 
 Select **Begin this plan** to follow its order across lessons and projects. Home and My progress resume at the first unfinished step. Return to course order from the plan page at any time. Your completed work carries across all five plans.
 
-The [16 chapters](https://dmoliveira.github.io/chemistry-atlas/#/curriculum) progress from foundations through core chemistry, applications and advanced modelling. Each of the **96 lessons** has a worked example, a link to a model, two graded exercises with explanations and a recall card.
+The [16 chapters](https://dmoliveira.github.io/chemistry-atlas/#/curriculum) progress from foundations through core chemistry, applications and advanced modelling. Each of the **96 lessons** has a step-by-step example, a question to consider before the final step, two exercises with hints and explanations, a linked lab and a recall card.
+
+## 🧪 Predict, explore and apply
+
+How many atoms are in three water molecules? Make a prediction, change the number of molecules and see whether your reasoning works for carbon dioxide.
+
+[![Water workshop showing three water molecules, six hydrogen atoms and three oxygen atoms. The next task is to reach fifteen atoms.](docs/images/water-workshop.jpg)](https://dmoliveira.github.io/chemistry-atlas/#/workshop/matter)
+
+The [16 guided workshops](https://dmoliveira.github.io/chemistry-atlas/#/workshops) give you **64 cases**. Try [counting atoms](https://dmoliveira.github.io/chemistry-atlas/#/workshop/matter), [following a half-life](https://dmoliveira.github.io/chemistry-atlas/#/workshop/rates), [budgeting a battery](https://dmoliveira.github.io/chemistry-atlas/#/workshop/cells) or [auditing a model’s predictions](https://dmoliveira.github.io/chemistry-atlas/#/workshop/data). Each case ends with a different problem that uses the same idea.
+
+Stuck on the calculation? Open **Maths help** beside the rule in 78 lessons, or browse [16 visual refreshers and 48 problems](https://dmoliveira.github.io/chemistry-atlas/#/maths). Move from [percentages](https://dmoliveira.github.io/chemistry-atlas/#/maths/fractions) to [logarithms](https://dmoliveira.github.io/chemistry-atlas/#/maths/logs), [numerical derivatives](https://dmoliveira.github.io/chemistry-atlas/#/maths/derivatives) and [eigenvectors](https://dmoliveira.github.io/chemistry-atlas/#/maths/matrices).
 
 ## 🔬 Run an experiment
 
@@ -62,19 +78,19 @@ For a longer investigation, [audit a coating](https://dmoliveira.github.io/chemi
 - [Four one-minute films](https://dmoliveira.github.io/chemistry-atlas/#/films) cover silicon, reaction kinetics, batteries and diffusion. Jump to a line of the transcript, change playback speed or switch to MP3. Each film has English captions.
 - Open **Read this rule in words** for a plain-language explanation. With a browser voice, **Listen** lets you choose a section, vary the speed and replay one sentence. Print a lesson for a handout without private notes.
 - In the [practice room](https://dmoliveira.github.io/chemistry-atlas/#/practice), choose from **48 calculation skills**. Focus on one, mix three from a chapter or draw problems from six chapters. Try [six questions on measurement](https://dmoliveira.github.io/chemistry-atlas/#/practice?v=1&set=density.421,moles.731,uncertainty.272,moles.1044,density.944,uncertainty.851). Share a set with a classmate or print a worksheet with an optional answer key.
-- Mark a lesson complete to add its card to [spaced review](https://dmoliveira.github.io/chemistry-atlas/#/review).
+- Mark a lesson complete to add its card to [spaced review](https://dmoliveira.github.io/chemistry-atlas/#/review). Missed, skipped and assisted lesson checks stay in your retry queue until you answer them on a fresh first try without help. After completing three lessons, choose **Mix completed lessons** to revisit earlier topics.
 
 ## 🔖 Keep your place
 
 [Progress](https://dmoliveira.github.io/chemistry-atlas/#/progress), [bookmarks](https://dmoliveira.github.io/chemistry-atlas/#/saved) and [notes](https://dmoliveira.github.io/chemistry-atlas/#/notes) stay in the current browser profile. **Export a JSON backup before changing devices or clearing site data.** Import it on another device to merge your work. You can also export notes as Markdown.
 
-Once the offline edition finishes loading on a supported browser, the lessons, labs, reference and notebooks work without a connection. Discussion links and external readings require a connection.
+For offline study, look for **Ready offline** under **My progress → Offline course** on a supported browser. Use **Check again** before travelling. If files are missing, reconnect and choose **Restore missing files**. The saved edition includes the lessons, checkpoints, diagrams, labs, reference and notebooks. Discussion links and external readings require a connection.
 
 Before travelling, open [Films & audio](https://dmoliveira.github.io/chemistry-atlas/#/films) while online. Choose **Save for offline use** to download the four films and their audio tracks (13.8 MB). This can take several minutes on a slow connection. Wait for **Ready offline** before disconnecting. You can also download individual MP3, MP4 and caption files.
 
 ## 🎓 Teach a class
 
-The [teaching guide](docs/teaching.md) includes a 20-minute wafer-coating exercise, a 50-minute sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric. Both sessions work with paper calculations or a shared display.
+The [teaching guide](docs/teaching.md) includes a first lesson on counting atoms, a numerical debugging exercise, a 20-minute wafer-coating exercise, a 50-minute sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric.
 
 ## 💬 Learn with others
 

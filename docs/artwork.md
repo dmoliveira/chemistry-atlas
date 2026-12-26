@@ -28,3 +28,5 @@ Each sheet was split into four 768 × 512 crops and encoded with cwebp at qualit
 ## Reproducible diagrams
 
 The [lab thumbnails](../public/previews/) are browser captures of the real diagrams and renderers. Use [the capture script](../scripts/previews.mjs) with a local preview URL. The [film renderer](../scripts/films.mjs) draws each frame from equations, elapsed time and the authored sequence of concepts. None of the lab motions rely on moving a static illustration.
+
+The diagrams in [workshops](../src/workshops/Diagram.tsx) and [maths help](../src/maths/Sketch.tsx) are SVG drawings calculated from the current controls. They keep the model labels and the numerical reading together. The [water workshop](images/water-workshop.jpg) and [numerical derivative](images/derivative.jpg) are captures from a clean local browser profile. After building, run `node scripts/study-previews.mjs` with Playwright Chromium installed to regenerate both documentation images. The script uses a temporary loopback preview and leaves the public site untouched.

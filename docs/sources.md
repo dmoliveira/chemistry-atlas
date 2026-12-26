@@ -15,6 +15,14 @@ Chemistry Atlas contains original explanations, exercises, schematic drawings an
 
 The [chapter map](../src/content/chapters.ts) links each topic to reading suggestions. Linked textbooks, websites and datasets retain their own terms. No chapter reproduces a textbook page.
 
+## How the teaching activities are organised
+
+- The [Institute of Education Sciences practice guide on organising instruction and study](https://ies.ed.gov/ncee/wwc/PracticeGuide/1) discusses spacing, retrieval, and connecting diagrams with explanations. Students can answer first, revisit missed checks and schedule recall after completing a lesson. The actual intervals are a course design choice.
+- [MIT Teaching + Learning Lab on worked examples](https://tll.mit.edu/teaching-resources/how-people-learn/worked-examples/) informed the pause before the final step, the shift from guidance to independent problems and the use of a second context. Learners can also reveal the complete example.
+- The [American Chemical Society’s guidance on teaching and assessment](https://www.acs.org/education/policies/middle-and-high-school-chemistry/teaching-and-assessment.html) connects observations, particle models and symbols. The first meeting in the [teaching guide](teaching.md) applies that idea to a disappearing droplet, a particle count and the formula for water.
+
+These sources motivate instructional choices. They do not validate the atlas, its checkpoint questions or any particular learning outcome.
+
 ## Numerical data
 
 - **Atomic weights** use [CIAAW’s 2024 abridged table](https://ciaaw.org/abridged-atomic-weights.htm). The dash means no standard atomic weight has been assigned. The formula tool uses central values in g/mol at teaching precision and omits propagation of uncertainty. It rejects a formula whose mass would require isotope-specific input.
