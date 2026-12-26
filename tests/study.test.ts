@@ -84,3 +84,51 @@ test('a distinct short note survives a merge even if it is part of a longer sent
   assert.deepEqual(mergeRecords(once, remote), once)
   assert.deepEqual(mergeRecords(once, local), once)
 })
+
+test('typed and typeset scientific notation both work without evaluating expressions or rounding to zero', async () => {
+  const { numericValue } = await import('../src/study/records')
+  for (const text of ['1.2e-5', '1.2E−5', '1.2 × 10⁻⁵', '1.2x10^-5', '1.2 * 10^−5'])
+    assert.equal(numericValue(text), 0.000012, text)
+  assert.equal(numericValue('10²'), 100)
+  assert.equal(numericValue('10⁻³'), 0.001)
+  assert.equal(numericValue('10'), 10)
+  for (const text of [
+    '1e-400',
+    'NaN',
+    '2+2',
+    '0/1',
+    '1,000',
+    '1.2 mol/L',
+    '1 2',
+    '1×10^2×10^2',
+    'e3',
+    '1e309',
+  ])
+    assert.equal(numericValue(text), null, text)
+})
+
+test('independent retries clear only the right check, keep solved credit and survive backup merges', async () => {
+  const { recordAttempt, retries } = await import('../src/study/records')
+  const old = JSON.parse(JSON.stringify(initial()))
+  delete old.attempts
+  old.checks = ['units/0']
+  const d = parseRecord(JSON.stringify(old))
+  assert.deepEqual(retries(d), [])
+  const missed = recordAttempt(recordAttempt(d, 'units/0', 'missed', 5), 'identity/0', 'missed', 6)
+  assert.deepEqual(missed.checks, ['units/0'])
+  const helped = recordAttempt(missed, 'units/0', 'assisted', 7)
+  assert.deepEqual(retries(helped), ['identity/0', 'units/0'])
+  const solved = recordAttempt(helped, 'units/0', 'independent', 8)
+  assert.deepEqual(retries(solved), ['identity/0'])
+  for (const merged of [mergeRecords(helped, solved), mergeRecords(solved, helped)])
+    assert.deepEqual(merged, solved)
+  for (const attempts of [
+    null,
+    [],
+    { 'bad/0': { at: 4, result: 'missed' } },
+    { 'units/1': { at: 0, result: 'independent' } },
+    { 'units/0': { at: -1, result: 'missed' } },
+    { 'units/0': { at: 1, result: 'oops' } },
+  ])
+    assert.throws(() => parseRecord(JSON.stringify({ ...initial(), attempts })))
+})
