@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from 'react'
+import { lazy, Suspense, StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StudyProvider } from './study/Study'
 import { Reader } from './components/Reader'
@@ -12,6 +12,9 @@ import { Practice } from './components/Practice'
 import './styles.css'
 import './study.css'
 
+import { bySymbol } from './content/elements'
+const Elements = lazy(() => import('./components/Elements'))
+
 function route() {
   return location.hash.slice(1).replace(/^\//, '').split('?')[0] || 'home'
 }
@@ -22,6 +25,8 @@ function Pages({ path }: { path: string }) {
   if (path === 'progress' || path === 'notes' || path === 'saved') return <Notebook page={path} />
   if (path === 'review') return <Review />
   if (path === 'practice') return <Practice />
+  if (path === 'table') return <Elements />
+  if (type === 'element' && bySymbol.has(id)) return <Elements symbol={id} />
   if (path === 'home') return <Home />
   if (path === 'curriculum') return <Curriculum />
   if (type === 'chapter' && chapter) return <Chapter chapter={chapter} />
@@ -54,7 +59,15 @@ function App() {
     <StudyProvider>
       <Header path={path} />
       <main id="main" tabIndex={-1}>
-        <Pages path={path} key={path} />
+        <Suspense
+          fallback={
+            <div className="inner page" role="status">
+              Opening the atlas…
+            </div>
+          }
+        >
+          <Pages path={path} key={path} />
+        </Suspense>
       </main>
       <Footer />
     </StudyProvider>

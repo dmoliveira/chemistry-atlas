@@ -1,3 +1,4 @@
+import { properties } from './trends'
 import { weights } from './weights'
 const families = {
   'Alkali metal': 'Li Na K Rb Cs Fr',
@@ -25,6 +26,7 @@ const rows = [
   '. . ' + families.Actinide,
 ].map((s) => s.split(' '))
 export const elements = weights.map(([symbol, name, weight], i) => {
+  const [, configuration, attraction, ionisation] = properties[i]
   const row = rows.findIndex((r) => r.includes(symbol)) + 1
   const column = rows[row - 1].indexOf(symbol) + 1
   const family = Object.entries(families).find(([, v]) => v.split(' ').includes(symbol))![0]
@@ -32,6 +34,9 @@ export const elements = weights.map(([symbol, name, weight], i) => {
   return {
     symbol,
     name,
+    configuration,
+    attraction,
+    ionisation,
     weight,
     z: i + 1,
     family,

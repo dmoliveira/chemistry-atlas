@@ -76,3 +76,23 @@ test('element positions and atomic weights', () => {
   assert.ok(Number.isNaN(bySymbol.get('Tc')?.mass))
   for (const e of elements) assert.ok(e.family && validPage('element/' + e.symbol))
 })
+
+test('neutral electron configurations sum to Z and table properties join on symbol', async () => {
+  const { properties } = await import('../src/content/trends')
+  const cores = new Map(
+    elements.filter((e) => e.family === 'Noble gas').map((e) => [String(e.symbol), e.z]),
+  )
+  for (const e of elements) {
+    assert.equal(properties[e.z - 1][0], e.symbol)
+    const core = e.configuration.match(/\[([A-Z][a-z])\]/)?.[1]
+    const n = [...e.configuration.matchAll(/\d[spdf](\d+)/g)].reduce(
+      (n, m) => n + Number(m[1]),
+      core ? cores.get(core)! : 0,
+    )
+    assert.equal(n, e.z, e.symbol)
+    assert.ok(e.ionisation === null || e.ionisation > 0)
+    assert.ok(e.attraction === null || e.attraction > 0)
+  }
+  assert.equal(bySymbol.get('Si')?.ionisation, 8.152)
+  assert.match(bySymbol.get('Lr')!.configuration, /7p1/)
+})
