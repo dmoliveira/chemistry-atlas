@@ -1,3 +1,4 @@
+import { topics, workshopInfo } from '../content/workshops'
 import { glossary } from '../content/glossary'
 import { plans } from '../content/plans'
 import { projectTitles } from '../content/projectTitles'
@@ -11,6 +12,7 @@ import { titleFor } from './Common'
 const index = [
   ...[
     'curriculum',
+    'workshops',
     'labs',
     'table',
     'community',
@@ -29,6 +31,12 @@ const index = [
   ['reference/formulas', 'Formulas & rules', 'Reference', 'Equations'],
   ['reference/constants', 'Constants & units', 'Reference', 'Conversions'],
   ['reference/sources', 'Further reading', 'Reference', 'Sources'],
+  ...topics.map((topic) => [
+    'workshop/' + topic,
+    workshopInfo[topic][0],
+    'Workshop',
+    course.find((c) => c.id === topic)!.title + ' predict explore apply',
+  ]),
   ...course.map((c) => ['chapter/' + c.id, c.title, 'Chapter ' + c.index, c.description]),
   ...course.map((c) => ['project/' + c.id, projectTitles[c.id], 'Project', c.title]),
   ...plans.map((p) => ['paths/' + p.id, p.title, 'Study plan', p.label + ' ' + p.description]),

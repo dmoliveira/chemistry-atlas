@@ -1,8 +1,10 @@
+import { WorkshopLink } from './WorkshopLink'
 import { projectTitles } from '../content/projectTitles'
 import { useState } from 'react'
 import {
   ArrowRight,
   Calculator,
+  ScanLine,
   BookOpen,
   CheckCircle2,
   ChevronRight,
@@ -115,6 +117,9 @@ export function Curriculum() {
           practice questions.
         </p>
         <div className="actions">
+          <a href="#/workshops" className="text-link">
+            <ScanLine size={18} /> Guided workshops <ArrowRight size={16} />
+          </a>
           <a href="#/paths" className="text-link">
             <Route size={19} /> Study plans <ArrowRight size={16} />
           </a>
@@ -131,7 +136,9 @@ export function Chapter({ chapter: c }: { chapter: Module }) {
   const { data } = useStudy()
   const count = c.lessons.filter((l) => data.done.includes(l.id)).length
   const next = c.lessons.find((l) => !data.done.includes(l.id))
-  const prev = course[c.index - 2]
+  const refresh = [...new Set(c.lessons.map((l) => l.revisit))]
+    .flatMap((id) => (id && byId.get(id)?.chapter.id !== c.id ? [byId.get(id)!] : []))
+    .slice(0, 3)
   return (
     <div className="inner page">
       <Crumbs items={[['Curriculum', 'curriculum'], [c.title]]} />
@@ -174,6 +181,7 @@ export function Chapter({ chapter: c }: { chapter: Module }) {
           </a>
         </section>
         <aside className="stack">
+          <WorkshopLink chapter={c.id} />
           <div className="panel">
             <span className="label">
               <FlaskConical size={17} /> Lab bench
@@ -195,11 +203,17 @@ export function Chapter({ chapter: c }: { chapter: Module }) {
             </a>
           </div>
           <ReadingList chapter={c} />
-          {prev && (
-            <a className="text-link" href={'#/chapter/' + prev.id}>
-              Prerequisite · {prev.title}
-              <ChevronRight size={16} />
-            </a>
+          {refresh.length > 0 && (
+            <section className="panel">
+              <h3>Useful refreshers</h3>
+              <div className="references">
+                {refresh.map((l) => (
+                  <a key={l.id} href={'#/lesson/' + l.id}>
+                    {l.title} <ChevronRight size={16} />
+                  </a>
+                ))}
+              </div>
+            </section>
           )}
         </aside>
       </div>

@@ -1,3 +1,4 @@
+import { isTopic } from './content/workshops'
 import { lazy, Suspense, StrictMode, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StudyProvider } from './study/Study'
@@ -15,6 +16,8 @@ import { bySymbol } from './content/elements'
 import { films } from './content/films'
 import { labById } from './content/labs'
 import { plans } from './content/plans'
+const Workshop = lazy(() => import('./workshops/Workshop'))
+const Workshops = lazy(() => import('./workshops/Workshops'))
 const Reader = lazy(() => import('./components/Reader'))
 const Practice = lazy(() => import('./components/Practice'))
 const Info = lazy(() => import('./components/Info'))
@@ -34,6 +37,8 @@ function Pages({ path }: { path: string }) {
   if (type === 'lesson' && byId.has(id)) return <Reader id={id} />
   if (path === 'progress' || path === 'notes' || path === 'saved') return <Notebook page={path} />
   if (path === 'review') return <Review />
+  if (path === 'workshops') return <Workshops />
+  if (type === 'workshop' && isTopic(id)) return <Workshop topic={id} />
   if (path === 'practice') return <Practice />
   const film = films.find((f) => f.id === id)
   if (path === 'films') return <Films />

@@ -10,6 +10,7 @@ const nav = [
     'Curriculum',
     ['curriculum', 'lesson', 'chapter', 'projects', 'project', 'paths', 'reference', 'practice'],
   ],
+  ['workshops', 'Workshops', ['workshop', 'workshops']],
   ['labs', 'Labs', ['labs', 'lab', 'film', 'films']],
   ['table', 'Periodic table', ['table', 'element']],
   ['community', 'Community', ['community']],
@@ -147,6 +148,7 @@ export function Footer() {
           <strong>Learn</strong>
           <a href="#/curriculum">Curriculum</a>
           <a href="#/paths">Study plans</a>
+          <a href="#/workshops">Guided workshops</a>
           <a href="#/projects">Projects</a>
           <a href="#/practice">Practice room</a>
         </div>

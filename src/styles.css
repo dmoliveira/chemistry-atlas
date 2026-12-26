@@ -2247,3 +2247,61 @@ body:has(dialog[open]) {
     display: none;
   }
 }
+.workshop-link.panel {
+  display: grid;
+  gap: 10px;
+  background: linear-gradient(125deg, #eef4f7, #e3edf1);
+  border-color: #c9dbe3;
+}
+.workshop-link strong {
+  font: 580 1.52rem/1.1 var(--serif);
+  letter-spacing: -0.03em;
+}
+.workshop-link .label {
+  color: var(--blue);
+}
+.workshop-link:hover {
+  color: var(--ink);
+  border-color: #91afbb;
+}
+.workshop-link:hover .text-link {
+  text-decoration: underline;
+}
+@media (min-width: 931px) and (max-width: 1350px) {
+  .nav {
+    gap: clamp(12px, 1.3vw, 18px);
+  }
+  .nav a {
+    white-space: nowrap;
+  }
+  .top-row {
+    gap: 14px;
+  }
+}
+
+.nav a,
+.track {
+  white-space: nowrap;
+}
+@media (min-width: 931px) and (max-width: 1220px) {
+  .top-row.inner {
+    width: 94%;
+  }
+  .top-row .nav {
+    gap: 14px;
+  }
+  .top-row .track {
+    padding-inline: 12px;
+  }
+}
+@media (min-width: 931px) and (max-width: 1000px) {
+  .top-row .nav {
+    gap: 12px;
+  }
+  .top-row .brand {
+    font-size: 1.48rem;
+  }
+  .top-row {
+    gap: 10px;
+  }
+}

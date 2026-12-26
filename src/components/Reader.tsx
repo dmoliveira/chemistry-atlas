@@ -1,3 +1,4 @@
+import { WorkshopLink } from './WorkshopLink'
 import { Listen } from './Listen'
 import { LessonLab } from './LessonLab'
 import { PlanMarker, PlanNav } from './PlanNav'
@@ -237,6 +238,7 @@ export default function Reader({ id }: { id: string }) {
               </nav>
             </div>
           </section>
+          <WorkshopLink chapter={chapter.id} />
           <Note item={key} />
           <section className="panel">
             <span className="label">Key term</span>
