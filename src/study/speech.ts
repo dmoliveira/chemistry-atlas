@@ -29,6 +29,8 @@ const terms: Record<string, string> = {
   'Al₂O₃': 'A L two O three',
   'Al₂O₂': 'A L two O two',
   'C₃H₈': 'C three H eight',
+  'C₃H₈O': 'C three H eight O',
+  'C₆H₁₄': 'C six H fourteen',
   'H₂O': 'H two O',
   H2O: 'H two O',
   H2O2: 'H two O two',

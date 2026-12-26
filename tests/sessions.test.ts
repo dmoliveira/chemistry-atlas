@@ -58,6 +58,18 @@ const reference: Record<string, number[]> = {
   buffer: [6 - 2, 5 + Math.log10((4 + 2) / (6 - 2))],
   titration: [(20 * 0.1) / 0.05, -Math.log10((20 * 0.1 - 39 * 0.05) / (20 + 39))],
   'solubility-product': [0.0004 / 2, (0.0004 / 2) ** 3 / 4e-12],
+  galvanic: [0.6 / 2, (63.5 * 0.6) / 2],
+  voltage: [0.25 + 0.45, (-2 * 96485 * (0.25 + 0.45)) / 1000],
+  nernst: [Math.log10(0.01), 0.8 - (0.05916 * Math.log10(0.01)) / 2],
+  faraday: [0.5 * 120 + 0.2 * 300, (1000 * 64 * 0.8 * (0.5 * 120 + 0.2 * 300)) / (2 * 96485)],
+  capacity: [(0.02 * 50 + 0.5 * 10) / 60, (3 * 1 * 0.8 * 60) / (0.02 * 50 + 0.5 * 10)],
+  corrosion: [(1e4 * 0.16) / (8 * 80), (1e4 * 0.16) / (8 * 2)],
+  skeleton: [6 + 2, 7 * 4 - (6 * 2 + 4)],
+  groups: [1 + 1],
+  isomers: [5 * 4 - 2 * 4, 1],
+  chains: [750 / 5, 150 * (5 * 28.054)],
+  averages: [(4 * 10 + 60) / 5, (4 * 10 ** 2 + 60 ** 2) / (4 * 10 + 60)],
+  'polymer-state': [55 - 45, 72 - 65],
 }
 
 test('the two-step cases have independent keys, targeted help and a worked response', () => {
