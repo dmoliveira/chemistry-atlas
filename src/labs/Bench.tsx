@@ -1,11 +1,11 @@
 import { useId, useState, type ReactNode } from 'react'
-import { Download, NotebookPen, RotateCcw } from 'lucide-react'
+import { Copy, Download, Link2, NotebookPen, RotateCcw } from 'lucide-react'
 import type { Lab } from '../content/labs'
 import { useStudy } from '../study/Study'
 import { today } from '../study/records'
 import { download, csv, type Rows } from '../study/export'
 import { clamp, fmt, type Metric, type Slider } from './model'
-export type Session = { lab: Lab; reset: () => void }
+export type Session = { lab: Lab; reset: () => void; preset?: string }
 
 export function Range({
   control: c,
@@ -79,6 +79,7 @@ export function Bench({
   inputs,
   rows,
   toolbar,
+  settings,
 }: Session & {
   children: ReactNode
   controls: ReactNode
@@ -88,9 +89,12 @@ export function Bench({
   inputs: string[]
   rows?: Rows
   toolbar?: ReactNode
+  settings?: string
 }) {
   const { data, update, notify } = useStudy()
   const item = 'lab/' + lab.id
+  const [sharing, share] = useState(false)
+  const link = settings ? new URL(settings, new URL('./', location.href)).href : ''
   function record() {
     const values = metrics
       .map(
@@ -141,6 +145,11 @@ export function Bench({
             <NotebookPen size={16} />
             Record result
           </button>
+          {link && (
+            <button className="text-link" aria-expanded={sharing} onClick={() => share(!sharing)}>
+              <Link2 size={16} /> Share settings
+            </button>
+          )}
           {rows && rows.length > 1 && (
             <button
               className="text-link"
@@ -157,6 +166,28 @@ export function Bench({
           Results are appended to <a href="#/notes">your notebook</a>.
         </small>
       </div>
+      {sharing && (
+        <div className="share-settings">
+          <label className="field">
+            Experiment link
+            <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} />
+          </label>
+          <button
+            className="btn compact secondary"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(link)
+                notify('Experiment link copied')
+              } catch {
+                window.prompt('Copy the experiment link', link)
+              }
+            }}
+          >
+            <Copy size={16} /> Copy link
+          </button>
+          <small>Includes the model settings and view. Your notes and progress stay private.</small>
+        </div>
+      )}
       <section className="model-notes">
         <span className="label">How to read the model</span>
         <div className="rule">{rule}</div>

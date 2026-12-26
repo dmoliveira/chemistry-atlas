@@ -113,7 +113,9 @@ export function Experiment({ lab }: { lab: Lab }) {
     diffusion: Walks,
   }
   const LabComponent = custom[lab.id as keyof typeof custom] ?? Numerical
-  return <LabComponent key={revision} lab={lab} reset={reset} />
+  const [page, query] = location.hash.split('?')
+  const preset = !revision && page === '#/lab/' + lab.id ? query : undefined
+  return <LabComponent key={revision} lab={lab} reset={reset} preset={preset} />
 }
 function Page({ lab }: { lab: Lab }) {
   const film = films.find((f) => f.lab === lab.id)

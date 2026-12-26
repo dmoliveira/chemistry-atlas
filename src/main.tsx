@@ -26,7 +26,7 @@ const Films = lazy(() => import('./components/Films'))
 const Elements = lazy(() => import('./components/Elements'))
 
 function route() {
-  return location.hash.slice(1).replace(/^\//, '').split('?')[0] || 'home'
+  return location.hash.slice(1).replace(/^\//, '') || 'home'
 }
 function Pages({ path }: { path: string }) {
   const [type, id] = path.split('/')
@@ -65,7 +65,8 @@ function Pages({ path }: { path: string }) {
   )
 }
 function App() {
-  const [path, set] = useState(route)
+  const [address, set] = useState(route)
+  const path = address.split('?')[0] || 'home'
   useEffect(() => {
     function go() {
       set(route())
@@ -78,7 +79,7 @@ function App() {
       (path === 'home' ? '' : (titleFor(path) ?? 'Page not found') + ' · ') + 'Chemistry Atlas'
     window.scrollTo(0, 0)
     document.querySelector('main')?.focus({ preventScroll: true })
-  }, [path])
+  }, [address, path])
   return (
     <StudyProvider>
       <Header path={path} />
@@ -90,7 +91,7 @@ function App() {
             </div>
           }
         >
-          <Pages path={path} key={path} />
+          <Pages path={path} key={address} />
         </Suspense>
       </main>
       <Footer />

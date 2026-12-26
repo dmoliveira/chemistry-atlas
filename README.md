@@ -53,6 +53,8 @@ The [16 chapters](https://dmoliveira.github.io/chemistry-atlas/#/curriculum) pro
 
 Explore [28 interactive labs](https://dmoliveira.github.io/chemistry-atlas/#/labs), compare [118 elements](https://dmoliveira.github.io/chemistry-atlas/#/table) and look up [formulas, terms and constants](https://dmoliveira.github.io/chemistry-atlas/#/reference). Each lab explains where its model applies. The illustrations are visual guides. Use the quantities in the model for calculations.
 
+Choose **Share settings** in any of the 20 numerical labs to send a reproducible experiment. The link contains only the chosen inputs and view. Try the [54 mW remote sensor](https://dmoliveira.github.io/chemistry-atlas/#/lab/capacity?voltage=3.7&capacity=2&efficiency=80&load=0.054&_view=graph) and predict how the runtime changes when power doubles.
+
 For a longer investigation, [audit a coating](https://dmoliveira.github.io/chemistry-atlas/#/project/matter), [test an integration algorithm](https://dmoliveira.github.io/chemistry-atlas/#/project/simulation) or [audit a prediction benchmark](https://dmoliveira.github.io/chemistry-atlas/#/project/data). Each of the **16 projects** includes a small teaching dataset, a CSV download and a [Python notebook](public/notebooks/) that uses only the standard library.
 
 ## 🎧 Watch, listen and practise

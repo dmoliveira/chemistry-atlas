@@ -61,7 +61,7 @@ function useClock(enabled: boolean, frame: (seconds: number) => void) {
 }
 const initialN = [0, 2, 4, 5, 6, 6, 7, 8, 10, 10, 12, 12, 14, 14, 16, 16, 18, 22]
 export function Atom(props: Session) {
-  const requested = Number(new URLSearchParams(location.hash.split('?')[1]).get('z'))
+  const requested = Number(new URLSearchParams(props.preset).get('z'))
   const start = Number.isInteger(requested) && requested >= 1 && requested <= 18 ? requested : 14
   const [protons, p] = useState(start),
     [neutrons, n] = useState(initialN[start - 1]),

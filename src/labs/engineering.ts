@@ -21,7 +21,7 @@ export const engineering: Record<string, Model> = {
       range('voltage', 'Mean voltage', 'V', 3.7, 1, 24, 0.1),
       range('capacity', 'Capacity', 'Ah', 2, 0.1, 10, 0.1),
       range('efficiency', 'Efficiency', '%', 80, 50, 100),
-      range('load', 'Load power', 'W', 0.4, 0.05, 10, 0.05),
+      range('load', 'Load power', 'W', 0.4, 0.001, 10, 0.001),
     ],
     rule: 'E = V × Ah     ·     t = η E / P',
     compute: ({ voltage, capacity, efficiency, load }) => {

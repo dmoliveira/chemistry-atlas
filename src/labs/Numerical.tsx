@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { ChartLine, Shapes } from 'lucide-react'
 import { Bench, Range, type Session } from './Bench'
-import { valuesFor } from './model'
+import { readSettings, settingsPath } from './settings'
 import { models } from './models'
 import { Plot } from './Plot'
 import { diagrams } from './Diagrams'
 
-export function Numerical({ lab, reset }: Session) {
+export function Numerical({ lab, reset, preset = '' }: Session) {
   const model = models[lab.id]
-  const [values, change] = useState(() => valuesFor(model))
   const Diagram = diagrams[lab.id]
-  const [figure, show] = useState(!!Diagram && lab.id !== 'titration')
+  const [defaults] = useState(() => readSettings(model, preset, !!Diagram && lab.id !== 'titration'))
+  const [values, change] = useState(defaults.values)
+  const [figure, show] = useState(!!Diagram && defaults.figure)
   const { metrics, explanation, chart } = model.compute(values)
   const inputs = model.controls.map(
     (c) =>
@@ -54,6 +55,7 @@ export function Numerical({ lab, reset }: Session) {
       explanation={explanation}
       inputs={inputs}
       rows={rows}
+      settings={settingsPath(lab.id, model, values, figure)}
       toolbar={
         Diagram && (
           <div className="switcher" role="group" aria-label="Lab view">

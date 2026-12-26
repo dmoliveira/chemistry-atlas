@@ -303,7 +303,7 @@ const briefs: Record<string, Brief> = {
     tasks: [
       'Check that the sleep, measure and transmit durations add up to one minute. Calculate joules consumed in each mode.',
       'Divide total energy per cycle by cycle duration. Explain why an unweighted average of the powers fails.',
-      'Calculate useful watt-hours and runtime. Cross-check the estimate with the battery lab using a nearby power setting.',
+      'Calculate useful watt-hours and runtime. Enter your mean load in watts in the battery lab. Cross-check the runtime and save a link to the model settings.',
       'Halve transmit duration and put the saved second into sleep mode. Compare this change with a 10% capacity increase.',
     ],
     check: number(

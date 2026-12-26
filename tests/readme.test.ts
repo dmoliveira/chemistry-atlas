@@ -28,7 +28,7 @@ test('README links resolve to local files and existing course destinations', () 
     if (!link.startsWith('https://')) {
       assert.ok(existsSync(link), link)
     } else if (link.startsWith(prefix + '#/')) {
-      const path = link.slice(prefix.length + 2)
+      const path = link.slice(prefix.length + 2).split('?')[0]
       assert.ok(menu.has(path) || validPage(path), link)
     }
   }
