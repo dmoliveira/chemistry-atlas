@@ -22,6 +22,7 @@ test('README links resolve to local files and existing course destinations', () 
     'progress',
     'review',
     'practice',
+    'workshops',
     'community',
     ...plans.map((plan) => 'paths/' + plan.id),
   ])
