@@ -1,3 +1,4 @@
+import { mathsIds } from '../src/content/maths'
 import { stages } from '../src/content/checkpoints'
 import { test, expect } from '@playwright/test'
 import { lessons, course } from '../src/content/course'
@@ -18,6 +19,8 @@ const routes = [
   'review',
   'practice',
   'checkpoints',
+  'maths',
+  ...mathsIds.map((id) => 'maths/' + id),
   ...stages.map((s) => 'checkpoint/' + s.id),
   'workshops',
   'projects',

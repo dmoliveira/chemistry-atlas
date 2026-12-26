@@ -19,6 +19,8 @@ test('the course shell defers search and the opening lesson fetches only its own
     await expect(page.locator('.worked')).toBeVisible()
     expect([...files]).toContain('matter')
     expect([...files]).not.toContain('atoms')
+    expect([...files]).not.toContain('Tool')
+    expect([...files]).not.toContain('Maths')
     expect([...files]).not.toContain('quantum')
     await page.goto('./#/practice')
     await page.getByRole('button', { name: 'Begin practice' }).click()

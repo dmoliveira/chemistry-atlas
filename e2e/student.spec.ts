@@ -163,6 +163,8 @@ test('the offline edition includes lazy pages, illustrations and scripts', async
     await expect(page.locator('canvas')).toBeVisible()
     await page.reload({ waitUntil: 'domcontentloaded' })
     await expect(page.locator('canvas')).toBeVisible()
+    await page.goto('./#/maths/decay')
+    await expect(page.locator('.maths-plot svg')).toBeVisible()
     await page.goto('./#/checkpoint/advanced')
     await expect(page.locator('.evidence h2')).toContainText('Normalise')
     await page.goto('./#/workshop/matter')
