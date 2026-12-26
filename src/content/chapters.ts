@@ -9,7 +9,27 @@ export const sources = {
   ],
   weights: ['CIAAW · Abridged standard atomic weights', 'https://ciaaw.org/abridged-atomic-weights.htm'],
   constants: ['NIST · Fundamental physical constants', 'https://physics.nist.gov/cuu/Constants/'],
-  dictionary: ['IUPAC · Gold Book', 'https://goldbook.iupac.org/'],
+  equilibrium: [
+    'OpenStax · Shifting equilibria',
+    'https://openstax.org/books/chemistry-2e/pages/13-3-shifting-equilibria-le-chateliers-principle',
+  ],
+  buffer: ['OpenStax · Buffers', 'https://openstax.org/books/chemistry-2e/pages/14-6-buffers'],
+  chips: [
+    'OpenStax · Semiconductors and doping',
+    'https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping',
+  ],
+  absorbance: [
+    'LibreTexts · The Beer–Lambert law',
+    'https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Spectroscopy/Electronic_Spectroscopy/Electronic_Spectroscopy_Basics/The_Beer-Lambert_Law',
+  ],
+  adsorption: [
+    'LibreTexts · The Langmuir isotherm',
+    'https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Surface_Science_%28Nix%29/03%3A_The_Langmuir_Isotherm',
+  ],
+  motion: [
+    'GROMACS · Molecular dynamics',
+    'https://manual.gromacs.org/current/reference-manual/algorithms/molecular-dynamics.html',
+  ],
   quantum: ['MIT · Physical Chemistry', 'https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/'],
   md: [
     'GROMACS · Non-bonded interactions',
@@ -84,15 +104,15 @@ const specs: ChapterSpec[] = [
     'Separate how fast a system changes from where it ends up.',
     'rates',
     'Chemistry 2e, chapters 12–13',
-    ['chemistry', 'dictionary'],
+    ['chemistry', 'equilibrium'],
   ],
   [
     'acids',
     'Acids & bases',
     'Read the logarithmic pH scale and model how a buffer responds.',
     'titration',
-    'Chemistry 2e, chapter 14. Gold Book entry for pH.',
-    ['chemistry', 'dictionary'],
+    'Chemistry 2e, chapter 14. Work through the buffer examples in section 14.6.',
+    ['chemistry', 'buffer'],
   ],
   [
     'cells',
@@ -116,7 +136,7 @@ const specs: ChapterSpec[] = [
     'Go from crystal geometry to vacancies, charge carriers and silicon devices.',
     'lattice',
     'MIT 3.091SC, lectures 13–24',
-    ['solid', 'chemistry'],
+    ['solid', 'chemistry', 'chips'],
   ],
   [
     'sensors',
@@ -124,7 +144,7 @@ const specs: ChapterSpec[] = [
     'Use light to measure concentration and test a calibration curve.',
     'optics',
     'Chemistry 2e, chapter 6. Compare spectra in the NIST WebBook.',
-    ['chemistry', 'nist', 'dictionary'],
+    ['chemistry', 'nist', 'absorbance'],
   ],
   [
     'quantum',
@@ -140,15 +160,15 @@ const specs: ChapterSpec[] = [
     'Turn a model of interacting particles into a numerical experiment.',
     'potential',
     'GROMACS reference manual, non-bonded interactions',
-    ['md', 'quantum'],
+    ['md', 'motion', 'quantum'],
   ],
   [
     'transport',
     'Transport & interfaces',
     'Link random walks, diffusion, adsorption and surface area.',
     'diffusion',
-    'MIT 3.091SC, lectures 24–25. Gold Book entries for diffusion and adsorption.',
-    ['solid', 'dictionary'],
+    'MIT 3.091SC, lectures 24–25. Explore the Langmuir isotherm in LibreTexts.',
+    ['solid', 'adsorption'],
   ],
   [
     'data',

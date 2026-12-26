@@ -1,0 +1,200 @@
+import { type Lesson, choice, number } from './schema'
+export const simulation: Lesson[] = [
+  {
+    id: 'potential',
+    title: 'A pair potential',
+    ask: 'Can one curve describe both attraction at a distance and resistance to overlap?',
+    idea: 'A potential energy function assigns a scalar to a configuration. In a pair model the total nonbonded energy is a sum over distinct pairs. A Lennard–Jones term uses a steep repulsive contribution at small separation and a weaker, longer-ranged attractive contribution. It is an empirical approximation for particular interactions.\n\nThe parameter ε is the depth of the energy well. The length σ is where the potential crosses zero. The minimum lies farther out at 2^(1/6)σ. A zero energy at a chosen reference does not imply zero force.',
+    rule: 'U(r) = 4ε [(σ/r)¹² − (σ/r)⁶]',
+    worked: [
+      'Set ε = 2 kJ/mol and σ = 0.30 nm. At r = σ, both terms equal one and U = 0.',
+      'At r ≈ 1.12246σ = 0.337 nm the sixth-power term is ½ and its square is ¼.',
+      'The energy is 4 × 2 × (¼ − ½) = −2 kJ/mol. Moving much farther apart returns U towards zero.',
+    ],
+    connection:
+      'For each pair compute s² = σ² / r², then s⁶ = s² × s² × s². Reusing s⁶ avoids repeated general powers. Reject coincident sites before dividing.',
+    checks: [
+      number(
+        'At r = σ and ε = 5, what is the model energy?',
+        0,
+        'energy units',
+        'Both powers are one and cancel.',
+      ),
+      number(
+        'For ε = 3.2 kJ/mol, what is the minimum energy?',
+        -3.2,
+        'kJ/mol',
+        'The minimum equals −ε.',
+        0.001,
+      ),
+    ],
+    recall: [
+      'What is the difference between σ and the minimum separation?',
+      'σ is the zero crossing. The minimum is at approximately 1.12246σ.',
+    ],
+  },
+  {
+    id: 'forces',
+    title: 'Forces from a gradient',
+    ask: 'How can you test whether a coded force points in the right direction?',
+    idea: 'The force on a coordinate is the negative derivative of potential energy with respect to that coordinate. A positive slope gives a negative force. At a smooth local minimum the slope vanishes. Displacing slightly from a stable minimum typically produces a restoring force.\n\nCheck an analytic force using a symmetric finite difference. If the displacement is too large, curvature introduces error. If it is too small, nearly equal floating-point numbers cancel. Look for agreement over several step sizes.',
+    rule: 'F(x) ≈ −[U(x+h) − U(x−h)] / (2h)',
+    worked: [
+      'At h = 0.01 nm a model gives U(x+h) = 1.21 and U(x−h) = 0.81 kJ/mol.',
+      'The slope estimate is (1.21 − 0.81) / 0.02 = 20 kJ/(mol·nm).',
+      'Negate the slope. The force component is −20 kJ/(mol·nm), directed towards smaller x.',
+    ],
+    connection:
+      'Apply equal and opposite pair forces to the two participants. The sum of all internal forces in an isolated pairwise system should be close to zero.',
+    checks: [
+      number(
+        'U(x+h) = 5, U(x−h) = 3 and h = 0.5 in reduced units. Estimate the force.',
+        -2,
+        '',
+        'The central slope is 2 / 1 and force reverses its sign.',
+      ),
+      choice(
+        'What is the force at a smooth local minimum?',
+        'Zero',
+        'Always attractive',
+        'Equal to the well depth',
+        'The first derivative vanishes at an interior smooth minimum.',
+      ),
+    ],
+    recall: [
+      'Why check several finite-difference step sizes?',
+      'Large steps cause truncation error. Very small steps amplify roundoff.',
+    ],
+  },
+  {
+    id: 'verlet',
+    title: 'One velocity Verlet step',
+    ask: 'When do you recompute forces during a molecular dynamics step?',
+    idea: 'Classical molecular dynamics evolves positions and velocities under a specified force model. Velocity Verlet applies a half-step velocity update using the current acceleration, advances the position with that intermediate velocity, then evaluates new forces. A second half-step uses the new acceleration.\n\nUse an integration interval small enough to resolve the fastest relevant motion. Even a stable-looking animation can have a biased trajectory. Check the behaviour of conserved quantities in a simple isolated system before adding temperature control.',
+    rule: 'v½ = v + aΔt/2     ·     x′ = x + v½Δt     ·     v′ = v½ + a′Δt/2',
+    worked: [
+      'For a unit-mass spring with a = −x, start at x = 1 and v = 0, with Δt = 0.2.',
+      'The half velocity is −0.1. The new position is 1 − 0.1 × 0.2 = 0.98.',
+      'Recompute a′ = −0.98. The final velocity is −0.1 − 0.098 = −0.198 in reduced units.',
+    ],
+    connection:
+      'Cache the new forces for the next step. After initialisation the method needs one force evaluation per step for position-dependent forces.',
+    checks: [
+      number(
+        'With v = 2, a = 4 and Δt = 0.5, what is the half-step velocity?',
+        3,
+        '',
+        '2 + 4 × 0.5 / 2 = 3.',
+      ),
+      choice(
+        'When is the new acceleration evaluated?',
+        'After advancing position',
+        'Before computing the initial force',
+        'Only after the full trajectory',
+        'It depends on the newly reached configuration.',
+      ),
+    ],
+    recall: [
+      'What is a useful diagnostic for an isolated conservative simulation?',
+      'Track total energy over time and compare runs at smaller time steps.',
+    ],
+    lab: 'verlet',
+  },
+  {
+    id: 'periodic-box',
+    title: 'Periodic boundaries',
+    ask: 'Why can two particles drawn on opposite sides of a box be nearest neighbours?',
+    idea: 'Periodic boundaries repeat the simulation cell. When a coordinate crosses one face it reappears at the opposite face. For short-range forces in an orthorhombic cell, use the closest periodic copy along each axis. This minimum-image convention avoids a false jump in separation at the boundary.\n\nFor a unique short-range image, keep the interaction cutoff below half the shortest box length. Long-range electrostatics need a different treatment. When measuring diffusion, track unwrapped positions so boundary crossings count as ordinary steps.',
+    rule: 'Δxnearest = Δx − L round(Δx / L)',
+    worked: [
+      'A line of length 10 nm has particles at 0.4 and 9.7 nm. The direct displacement is 9.3 nm.',
+      'Subtract 10 × round(0.93) to obtain −0.7 nm. The nearest distance is 0.7 nm.',
+      'The negative sign records the shorter direction across the edge. Repeat the calculation independently for orthogonal coordinates.',
+    ],
+    connection:
+      'Store image counters or unwrapped trajectories in the output. Computing a mean-square displacement from wrapped coordinates alone introduces jumps and false saturation.',
+    checks: [
+      number(
+        'In an 8 nm periodic line, what is the nearest distance between x = 1 and x = 7?',
+        2,
+        'nm',
+        'Subtract 8 from the displacement 6 and take the magnitude.',
+      ),
+      choice(
+        'Which cutoff satisfies the simple minimum-image rule for a 6 nm cube?',
+        '2.5 nm',
+        '3.5 nm',
+        '6 nm',
+        'Use a value below 3 nm, half the side length.',
+      ),
+    ],
+    recall: [
+      'Which coordinates belong in a long-time displacement calculation?',
+      'Continuous unwrapped coordinates that retain box crossings.',
+    ],
+    lab: 'diffusion',
+  },
+  {
+    id: 'neighbours',
+    title: 'Pair lists & computational cost',
+    ask: 'How many distances does a direct simulation calculate at every step?',
+    idea: 'With N particles, a direct calculation visits N(N−1)/2 distinct unordered pairs. For short-range interactions at fixed density, each particle has a roughly bounded number of nearby neighbours. Splitting space into cells makes it possible to find candidate pairs locally.\n\nA buffered neighbour list keeps pairs out to the force cutoff plus a margin called the skin. Rebuild it before motion could bring an omitted pair inside the force range. Truncating a potential changes the model and can introduce energy discontinuities. Compare the chosen cutoff with a reference.',
+    rule: 'Simple rebuild criterion     2 × maximum displacement ≥ skin',
+    worked: [
+      'A direct loop over 1,000 particles checks 1,000 × 999 / 2 = 499,500 pairs.',
+      'An average of 40 neighbours per particle corresponds to about 20,000 distinct nearby pairs.',
+      'With a 0.20 nm skin, trigger a rebuild at a maximum displacement of 0.10 nm. Two particles could each approach by that much.',
+    ],
+    connection:
+      'Benchmark list construction and evaluation together. A larger margin reduces rebuild frequency but increases the number of candidate pairs checked on every step.',
+    checks: [
+      number('How many unordered pairs exist for 50 particles?', 1225, 'pairs', '50 × 49 / 2 = 1,225.'),
+      number(
+        'For a 0.30 nm skin, what maximum displacement triggers the half-skin rule?',
+        0.15,
+        'nm',
+        'Halve the margin.',
+        0.001,
+      ),
+    ],
+    recall: [
+      'When can local pair evaluation approach linear scaling?',
+      'For fixed density, short-range interactions and efficient spatial search with bounded local occupancy.',
+    ],
+  },
+  {
+    id: 'trajectory',
+    title: 'Validating a trajectory',
+    ask: 'Are ten thousand saved frames ten thousand independent measurements?',
+    idea: 'Adjacent simulation frames usually resemble one another. A quantity with a long correlation time supplies fewer independent observations than the frame count suggests. First separate the initial relaxation from the region used for averages. Then inspect multiple observables for remaining drift.\n\nBlock averaging groups neighbouring frames into segments. Increase the block length and monitor the uncertainty estimated from block means. Very long blocks leave too few samples, so also compare independently initialised runs. Agreement is evidence about sampling under the model, not proof of physical accuracy.',
+    rule: 'For nearly independent block means     SE ≈ standard deviation of block means / √blocks',
+    worked: [
+      'A trajectory of 10,000 frames is grouped into 25 blocks of 400. Their mean energies have sample standard deviation 0.50 kJ/mol.',
+      'If the block means are nearly independent, the estimated standard error is 0.50 / √25 = 0.10 kJ/mol.',
+      'Repeat with longer blocks and new runs. If the uncertainty rises, the original blocks may have shared slow fluctuations.',
+    ],
+    connection:
+      'Keep the model version, starting structure, random seed, time step, ensemble and measurement interval with the output. These determine whether a second run is a meaningful replication.',
+    checks: [
+      number(
+        'Sixteen independent block means have standard deviation 0.8. Estimate the standard error.',
+        0.2,
+        '',
+        'Divide 0.8 by four.',
+        0.001,
+      ),
+      choice(
+        'What can saving more frames from the same short run fail to improve?',
+        'Sampling of slow processes',
+        'File size',
+        'Number of timestamps',
+        'More frequent output cannot create transitions the trajectory never visited.',
+      ),
+    ],
+    recall: [
+      'What is the risk of treating adjacent frames as independent?',
+      'Strong positive temporal correlation can make the reported uncertainty much too small.',
+    ],
+    lab: 'verlet',
+  },
+]
