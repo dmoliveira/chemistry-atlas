@@ -1,3 +1,4 @@
+import { glossary } from '../content/glossary'
 import { useEffect, useState, useRef } from 'react'
 import {
   ArrowLeft,
@@ -273,6 +274,14 @@ export function Reader({ lesson: l }: { lesson: Reading }) {
             </div>
           </section>
           <Note item={key} />
+          <section className="panel">
+            <span className="label">Key term</span>
+            <h3>{glossary[l.id][0]}</h3>
+            <p>{glossary[l.id][1]}</p>
+            <a href="#/reference" className="text-link">
+              Open glossary <ArrowRight size={15} />
+            </a>
+          </section>
           <ReadingList chapter={chapter} />
         </aside>
       </div>

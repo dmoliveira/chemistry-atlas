@@ -1,3 +1,4 @@
+import { glossary } from '../content/glossary'
 import { plans } from '../content/plans'
 import { projectTitles } from '../content/projectTitles'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
@@ -46,6 +47,10 @@ const index = [
     'reference',
     'about',
   ].map((page) => [page, titleFor(page)!, 'Page', '']),
+  ['reference/glossary', 'Glossary', 'Reference', 'Terms and definitions'],
+  ['reference/formulas', 'Formulas & rules', 'Reference', 'Equations'],
+  ['reference/constants', 'Constants & units', 'Reference', 'Conversions'],
+  ['reference/sources', 'Further reading', 'Reference', 'Sources'],
   ...course.map((c) => ['chapter/' + c.id, c.title, 'Chapter ' + c.index, c.description]),
   ...course.map((c) => ['project/' + c.id, projectTitles[c.id], 'Project', c.title]),
   ...plans.map((p) => ['paths/' + p.id, p.title, 'Study plan', p.label + ' ' + p.description]),
@@ -54,7 +59,7 @@ const index = [
     'lesson/' + l.id,
     l.title,
     'Lesson ' + l.chapter.index + '.' + l.position,
-    l.ask + ' ' + l.idea + ' ' + l.rule,
+    [l.ask, l.idea, l.rule, ...glossary[l.id]].join(' '),
   ]),
   ...films.map((f) => ['film/' + f.id, f.title, 'Film', f.description]),
   ...elements.map((e) => ['element/' + e.symbol, e.name + ' · ' + e.symbol, 'Element ' + e.z, e.family]),

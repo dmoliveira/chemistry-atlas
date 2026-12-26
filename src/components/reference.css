@@ -1,0 +1,93 @@
+.reference-filter {
+  display: flex;
+  gap: 14px 22px;
+  align-items: end;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.reference-filter .grow {
+  flex: 1 0 min(280px, 100%);
+}
+.reference-filter small {
+  align-self: center;
+  margin-top: 27px;
+}
+.reference-filter select {
+  min-height: 51px;
+}
+.reference-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 50px;
+}
+.reference-grid article {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 21px;
+  min-width: 0;
+}
+.reference-grid .title-row {
+  margin-bottom: 9px;
+  width: 100%;
+}
+.reference-grid h2 {
+  font-size: 1.83rem;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+.reference-grid p {
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+.reference-grid .text-link {
+  margin-top: auto;
+  color: var(--blue);
+  text-align: left;
+}
+.equation {
+  font: 500 0.95rem/1.66 var(--mono);
+  background: #eeeade;
+  padding: 14px 16px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  margin: 4px 0 16px;
+  color: var(--ink);
+}
+.reading-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 7px;
+}
+.reading-tags a {
+  font-size: 0.86rem;
+  background: var(--soft);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+@media (max-width: 800px) {
+  .reference-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .reference-filter small {
+    margin-top: 0;
+  }
+  .reference-filter > .field {
+    width: 100%;
+  }
+  .reference-page .study-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .reference-filter {
+    align-items: center;
+  }
+  .reference-grid .title-row {
+    flex-direction: row;
+    align-items: center;
+  }
+}

@@ -96,3 +96,9 @@ test('neutral electron configurations sum to Z and table properties join on symb
   assert.equal(bySymbol.get('Si')?.ionisation, 8.152)
   assert.match(bySymbol.get('Lr')!.configuration, /7p1/)
 })
+test('glossary provides a distinct definition for every lesson', async () => {
+  const { glossary } = await import('../src/content/glossary')
+  assert.deepEqual(Object.keys(glossary).sort(), [...byId.keys()].sort())
+  assert.equal(new Set(Object.values(glossary).map(([term]) => term)).size, lessons.length)
+  for (const [term, definition] of Object.values(glossary)) assert.ok(definition.length > 50, term)
+})
