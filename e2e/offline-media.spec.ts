@@ -14,14 +14,17 @@ test('optional media works offline, including byte-range seeking and playback fr
   page,
   context,
 }) => {
-  test.setTimeout(150_000)
+  // The public check fetches the entire course and the optional 13.8 MB pack
+  // over the network. Give it the same save window as the media player.
+  const remote = Boolean(process.env.ATLAS_URL)
+  test.setTimeout(remote ? 480_000 : 150_000)
   await page.goto('./#/films')
   const save = page.getByRole('button', { name: /Save for offline use/ })
   const remove = page.getByRole('button', { name: 'Remove offline media' })
-  await expect(save).toBeEnabled({ timeout: 60_000 })
+  await expect(save).toBeEnabled({ timeout: remote ? 180_000 : 60_000 })
   expect(await cacheCount(page)).toBe(0)
   await save.click()
-  await expect(remove).toBeVisible({ timeout: 60_000 })
+  await expect(remove).toBeVisible({ timeout: remote ? 240_000 : 60_000 })
   expect(await cacheCount(page)).toBe(films.length * 2)
   await context.setOffline(true)
   try {
