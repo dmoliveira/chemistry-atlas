@@ -88,3 +88,39 @@ if (!process.env.ATLAS_URL)
       await server.close()
     }
   })
+
+test('progress checks the current course, detects a missing file and repairs it without changing notes', async ({
+  page,
+}) => {
+  test.setTimeout(process.env.ATLAS_URL ? 240000 : 90000)
+  await page.goto('./#/maths/area')
+  await page.getByLabel('Maths notes', { exact: true }).fill('A rectangle counts charge.')
+  await page.getByRole('button', { name: /Save bookmark for Integrals/ }).click()
+  await page.goto('./#/progress')
+  const status = page.locator('.course-pack [role=status]')
+  await expect(status).toContainText('Ready offline.', {
+    timeout: process.env.ATLAS_URL ? 180000 : 60000,
+  })
+  const entry = await page.evaluate(async () => {
+    const prefix = 'chemistry-atlas:' + new URL('./', location.href).href + ':'
+    const key = (await caches.keys()).find((k) => k.startsWith(prefix))!
+    const cache = await caches.open(key)
+    const where = './art/16.webp'
+    const removed = await cache.delete(where)
+    return { key, where, removed }
+  })
+  expect(entry.removed).toBe(true)
+  await page.getByRole('button', { name: 'Check again', exact: true }).click()
+  await expect(status).toContainText('files present')
+  await page.getByRole('button', { name: 'Restore missing files' }).click()
+  await expect(status).toContainText('Ready offline.', { timeout: 30000 })
+  const present = await page.evaluate(
+    async ({ key, where }) => !!(await (await caches.open(key)).match(where)),
+    entry,
+  )
+  expect(present).toBe(true)
+  await page.reload()
+  await page.goto('./#/maths/area')
+  await expect(page.getByLabel('Maths notes', { exact: true })).toHaveValue('A rectangle counts charge.')
+  await expect(page.getByRole('button', { name: /Remove bookmark for Integrals/ })).toBeVisible()
+})

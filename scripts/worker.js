@@ -42,7 +42,16 @@ async function installCourse() {
   const older = (await caches.keys()).filter((name) => name.startsWith(prefix) && name !== key).at(-1)
   const previous = older ? await caches.open(older) : null
   const cache = await caches.open(key)
-  const remaining = preload.values()
+  try {
+    await fill(cache, preload, previous)
+  } catch (error) {
+    await caches.delete(key)
+    throw error
+  }
+}
+
+async function fill(cache, files, previous) {
+  const remaining = files.values()
   let failed = false
   async function download() {
     for (const file of remaining) {
@@ -56,7 +65,6 @@ async function installCourse() {
     await Promise.all(Array.from({ length: 4 }, download))
   } catch (error) {
     failed = true
-    await caches.delete(key)
     throw error
   }
 }
@@ -86,7 +94,13 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     (async () => {
       // Check the entry page online to discover a new edition on a subsequent navigation.
-      const cached = await (await caches.open(key)).match(new URL(relative, scope))
+      let cached
+      try {
+        cached = await (await caches.open(key)).match(new URL(relative, scope))
+      } catch {
+        // If the browser blocks storage after installation, keep the online site usable.
+        return fetch(request)
+      }
       if (relative === 'index.html') {
         try {
           const response = await fetch(request)
@@ -97,6 +111,34 @@ self.addEventListener('fetch', (event) => {
       }
       return cached || fetch(request)
     })(),
+  )
+})
+
+// Only fill missing files from this edition. Keep existing entries, study
+// records and optional media intact on failure. Do not delete the active cache.
+async function courseStatus(entry, repair) {
+  const cache = await caches.open(key)
+  const current = preload.some((file) => new URL(file, scope).href === entry)
+  async function missing() {
+    const stored = new Set((await cache.keys()).map((request) => request.url))
+    return preload.filter((file) => !stored.has(new URL(file, scope).href))
+  }
+  let absent = await missing()
+  if (current && repair && absent.length) {
+    await fill(cache, absent, null)
+    absent = await missing()
+  }
+  return { current, missing: absent.length, total: preload.length }
+}
+self.addEventListener('message', (event) => {
+  if (event.data?.type !== 'atlas-course' || !event.source?.url?.startsWith(scope)) return
+  const port = event.ports[0]
+  if (!port) return
+  event.waitUntil(
+    courseStatus(event.data.entry, event.data.action === 'repair').then(
+      (info) => port.postMessage(info),
+      () => port.postMessage({ error: true }),
+    ),
   )
 })
 

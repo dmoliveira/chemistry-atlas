@@ -1,3 +1,4 @@
+import { CoursePack } from './CoursePack'
 import { mathsIds, examplesPerTopic } from '../content/maths'
 import { checkpointSize, stages } from '../content/checkpoints'
 import { topics, caseCount } from '../content/workshops'
@@ -298,6 +299,7 @@ function Progress() {
             </small>
           </div>
           <Backup />
+          <CoursePack />
         </aside>
       </div>
     </>
@@ -328,8 +330,8 @@ export function Notebook({ page }: { page: 'progress' | 'notes' | 'saved' }) {
         <Empty title={notes ? 'A place for your observations' : 'Save something for later'}>
           <p>
             {notes
-              ? 'Write a note on a lesson, project, film or lab. It will appear here automatically.'
-              : 'Use the bookmark icon on a chapter, lesson, element, film, project or lab to find it here.'}
+              ? 'Write a note in a lesson, workshop, checkpoint, maths topic, project, film or lab. It will appear here automatically.'
+              : 'Choose the bookmark icon on a lesson, lab, workshop or other study page to find it here.'}
           </p>
           <a href="#/curriculum" className="text-link">
             Browse the curriculum <ArrowRight size={16} />

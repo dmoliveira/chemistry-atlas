@@ -327,3 +327,16 @@
 .check-summary .text-link {
   color: var(--blue);
 }
+
+.course-pack .actions {
+  margin-top: 14px;
+  gap: 14px;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.course-pack .text-link {
+  color: var(--blue);
+}
+.course-pack [role='status'] {
+  min-height: 3em;
+}

@@ -1,26 +1,15 @@
+import { askWorker } from '../study/worker'
 import { CheckCircle2, Download, WifiOff } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 type MediaState = { saved: boolean; bytes: number }
 type Action = 'status' | 'save' | 'remove'
 function request(worker: ServiceWorker, action: Action): Promise<MediaState> {
-  return new Promise((resolve, reject) => {
-    const { port1, port2 } = new MessageChannel()
-    const timeout = window.setTimeout(
-      () => {
-        port1.close()
-        reject(new Error('No offline response'))
-      },
-      action === 'save' ? 240000 : 12000,
-    )
-    port1.onmessage = ({ data }) => {
-      clearTimeout(timeout)
-      port1.close()
-      if (data.error || typeof data.saved !== 'boolean') reject(new Error('Offline storage unavailable'))
-      else resolve(data)
-    }
-    worker.postMessage({ type: 'atlas-media', action }, [port2])
-  })
+  return askWorker<MediaState>(
+    worker,
+    { type: 'atlas-media', action },
+    action === 'save' ? 240000 : 12000,
+  )
 }
 
 export function MediaPack() {
