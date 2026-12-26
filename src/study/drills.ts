@@ -60,3 +60,35 @@ export function readSet(search: string): Drill[] | null {
   }
   return result
 }
+
+// Revisit skills missed on a worksheet without copying a student's answers
+// into a link. Prefer previously unseen prompts, then fill from the same skills
+// when a small recipe has fewer than six unused variants.
+export function focusedSet(previous: Drill[], score: number[], rng = Math.random) {
+  const skills = [...new Set(previous.filter((_, i) => score[i] !== 2).map((d) => d.lesson.id))]
+  if (!skills.length) return []
+  const used = new Set(previous.map((d) => d.q.prompt))
+  const pools = skills.map((id) => {
+    const candidates = new Map<string, Drill>()
+    for (let a = 2; a <= 10; a++)
+      for (let b = 2; b <= 7; b++)
+        for (let c = 1; c <= 5; c++) {
+          const item = make(id, a, b, c)
+          candidates.set(item.q.prompt, item)
+        }
+    return shuffle([...candidates.values()], rng)
+  })
+  const output: Drill[] = []
+  for (const allowRepeats of [false, true]) {
+    while (output.length < 6) {
+      const before = output.length
+      for (const pool of pools) {
+        const index = pool.findIndex((d) => allowRepeats || !used.has(d.q.prompt))
+        if (index !== -1) output.push(...pool.splice(index, 1))
+        if (output.length === 6) return output
+      }
+      if (before === output.length) break
+    }
+  }
+  return output
+}

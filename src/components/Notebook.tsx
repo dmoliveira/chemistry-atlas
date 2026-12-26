@@ -1,5 +1,5 @@
 import { planProgress } from '../study/itinerary'
-import { useRef, useState, type ChangeEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import {
   ArrowRight,
   Bookmark,
@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { byId, course, lessons, serial } from '../content/course'
 import { labs } from '../content/labs'
-import { mergeRecords, parseRecord, resume, today, nextReview, add } from '../study/records'
+import { mergeRecords, parseRecord, resume, retries, today, nextReview, add } from '../study/records'
 import { useStudy } from '../study/Study'
 import { Crumbs, Empty, Meter, Save, titleFor } from './Common'
 
@@ -101,6 +101,31 @@ function Backup() {
     </div>
   )
 }
+// Update at the next review deadline, including after returning from sleep.
+// Avoid polling and the signed 32-bit timer limit for very distant cards.
+function useReviewTime(reviews: ReturnType<typeof parseRecord>['reviews']) {
+  const [now, time] = useState(Date.now)
+  const next = Object.values(reviews)
+    .map((r) => r.due)
+    .filter((due) => due > now)
+    .sort((a, b) => a - b)[0]
+  useEffect(() => {
+    const refresh = () => time(Date.now())
+    const timer =
+      next === undefined
+        ? undefined
+        : setTimeout(refresh, Math.max(1, Math.min(next - Date.now() + 1, 2147483646)))
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [next, now])
+  return now
+}
+
 function Progress() {
   const { data } = useStudy()
   const next = resume(data)
@@ -111,7 +136,9 @@ function Progress() {
       ? course.find((c) => c.id === planStep.id)!
       : byId.get(planStep.id)!.chapter
     : next.chapter
-  const due = Object.values(data.reviews).filter((r) => r.due <= Date.now()).length
+  const now = useReviewTime(data.reviews)
+  const due = Object.values(data.reviews).filter((r) => r.due <= now).length
+  const retry = retries(data).length
   const all = data.done.length === lessons.length
   return (
     <>
@@ -179,6 +206,18 @@ function Progress() {
           )
         })}
       </div>
+      {retry > 0 && (
+        <a className="retry-link" href="#/practice?retry=1">
+          <RotateCcw size={20} />
+          <span className="grow">
+            <strong>
+              Retry {retry} {retry === 1 ? 'question' : 'questions'}
+            </strong>
+            <small>Check what you can now solve without help, up to six questions at a time.</small>
+          </span>
+          <ArrowRight size={19} />
+        </a>
+      )}
       <div className="split">
         <section>
           <h2>By chapter</h2>
@@ -335,8 +374,8 @@ export function Notebook({ page }: { page: 'progress' | 'notes' | 'saved' }) {
 }
 export function Review() {
   const { data, update } = useStudy()
-  const [show, set] = useState(false)
-  const [now, time] = useState(Date.now)
+  const [revealed, set] = useState('')
+  const now = useReviewTime(data.reviews)
   const pending = Object.entries(data.reviews).sort((a, b) => a[1].due - b[1].due)
   const due = pending.filter(([, r]) => r.due <= now)
   const [id, previous] = due[0] ?? []
@@ -347,8 +386,7 @@ export function Review() {
       days: add(d.days, today()),
       reviews: { ...d.reviews, [id]: nextReview(previous, remembered) },
     }))
-    set(false)
-    time(Date.now())
+    set('')
   }
   return (
     <div className="inner page study-page">
@@ -362,7 +400,7 @@ export function Review() {
             <small>{due.length} due now</small>
           </div>
           <h2>{current.recall[0]}</h2>
-          {show ? (
+          {revealed === id ? (
             <>
               <p aria-live="polite">{current.recall[1]}</p>
               <div className="actions">
@@ -375,7 +413,7 @@ export function Review() {
               </div>
             </>
           ) : (
-            <button className="btn" onClick={() => set(true)}>
+            <button className="btn" onClick={() => set(id)}>
               Show answer
             </button>
           )}
@@ -391,11 +429,6 @@ export function Review() {
               : 'Each lesson you mark complete adds a question. Recall the answer before turning the card over.'}
           </p>
           <div className="actions">
-            {pending.length > 0 && (
-              <button className="text-link" onClick={() => time(Date.now())}>
-                Check again
-              </button>
-            )}
             <a href="#/practice" className="text-link">
               Open practice room <ArrowRight size={16} />
             </a>

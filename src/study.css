@@ -267,3 +267,45 @@
 .worksheet-link small {
   width: 100%;
 }
+.practice-retry,
+.retry-link {
+  background: #e9f0f1;
+  border-radius: var(--radius);
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: clamp(20px, 3vw, 32px);
+}
+.practice-retry .label,
+.retry-link > svg {
+  color: var(--blue);
+}
+.practice-retry .btn {
+  margin-top: 18px;
+}
+.retry-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  padding-block: 18px;
+}
+.retry-link small {
+  display: block;
+  margin-top: 4px;
+  color: var(--body);
+}
+.retry-link:hover strong {
+  text-decoration: underline;
+}
+.feedback strong svg {
+  vertical-align: middle;
+}
+.feedback .retry-message {
+  font-size: 0.88rem;
+  font-weight: 540;
+}
+@media print {
+  .retry-message {
+    display: none;
+  }
+}
