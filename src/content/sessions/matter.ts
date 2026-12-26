@@ -151,7 +151,7 @@ export const sessions = {
         'The volume is 100 nL, which is 0.0001 cm³. Dividing by ten square centimetres gives 0.00001 cm, or 100 nm. Increasing only the area halves the thickness to 50 nm while the volume stays at 100 nL.',
     },
     investigation: {
-      title: 'The micrometre in the import file',
+      title: 'The missing factor of 100',
       brief:
         'A coating report specifies an area of 2.5 cm² and a mean thickness of 400 nm. A geometry program expects every length in millimetres and reports volume in cubic millimetres. Assume a uniform layer on one side.',
       steps: [

@@ -253,12 +253,12 @@ export const sessions = {
     comparison: {
       title: 'Replace one atom or both',
       setup:
-        'Use a two-atom model with masses 12 u and 12 u. Assume constant stiffness and compare replacing one atom by mass 16 u with replacing both.',
+        'Use two carbon atoms of mass 12 u in a spring model. Replace one or both with carbon-13, using 13 u for its mass. Keep the bond stiffness fixed.',
       columns: ['Property', 'One replacement', 'Both replaced'],
       rows: [
-        ['Reduced mass', '192 / 28 ≈ 6.857 u', '8 u'],
-        ['Frequency relative to original', 'About 0.935', 'About 0.866'],
-        ['Frequency change', 'About −6.5%', 'About −13.4%'],
+        ['Reduced mass', '156 / 25 = 6.24 u', '6.50 u'],
+        ['Frequency relative to original', 'About 0.981', 'About 0.961'],
+        ['Frequency change', 'About −1.9%', 'About −3.9%'],
       ],
       conclusion:
         'The original reduced mass is 6 u. Replacing both atoms changes the reduced mass more than replacing one. The frequency ratios are square roots of six divided by the new reduced masses.',
@@ -272,7 +272,7 @@ export const sessions = {
     investigation: {
       title: 'Identify an isotope shift',
       brief:
-        'A diatomic model has masses 12 u and 16 u. A second version replaces the 12 u atom by one of mass 16 u. Take the force constant to be unchanged. The original band is at 1,400 inverse centimetres.',
+        'A model of carbon monoxide uses carbon-12 and oxygen-16, with masses 12 u and 16 u. Its stretching band is at 2,140 cm⁻¹. Replace carbon-12 with carbon-13 and use a mass of 13 u. Assume the same force constant.',
       steps: [
         {
           q: number(
@@ -286,19 +286,19 @@ export const sessions = {
         },
         {
           q: number(
-            'At what wavenumber should the second version absorb if the vibration is infrared active?',
-            1296.15,
+            'Where should the new stretching band appear?',
+            2092.44,
             'cm⁻¹',
-            'Wavenumber is proportional to frequency. The ratio is the square root of 6 / 7, giving about 1,296 inverse centimetres.',
+            'The new reduced mass is 208 / 29 ≈ 7.172 u. Wavenumber is proportional to frequency. Multiply 2,140 by the square root of 6.857 / 7.172 to get about 2,092 inverse centimetres.',
             0.5,
           ),
-          hint: 'The replacement pair has reduced mass 8 u. Multiply the original wavenumber by the square root of the original reduced mass divided by eight.',
+          hint: 'Calculate the new reduced mass using 13 and 16. Divide the original reduced mass by the new one before taking the square root.',
         },
       ],
       reflection:
-        'Would two identical masses automatically make the new stretching mode infrared inactive?',
+        'The heavier molecule shifts the band by about 48 cm⁻¹. A colleague predicts a larger shift using only the carbon masses. Which motion did they leave out?',
       answer:
-        'The mass values alone do not establish the electronic symmetry of the bond. Two different elements could have the same rounded mass and still form a polar bond. Inspect whether the dipole changes with stretching, and verify that the assumed force constant is appropriate for the two species.',
+        'Oxygen moves too. Holding it fixed would give a frequency ratio of about 0.961 and a shift of 84 inverse centimetres. The carbon mass rises by 8.3%. With both atoms moving, the reduced mass rises by only 4.6%, which explains the smaller shift.',
     },
   },
   noise: {

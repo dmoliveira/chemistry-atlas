@@ -83,7 +83,7 @@ const reference: Record<string, number[]> = {
   transmission: [(100 * (250 - 50)) / (2050 - 50), -Math.log10((250 - 50) / (2050 - 50))],
   beer: [250 * 2 * 0.004, 1 / (250 * 0.004)],
   calibration: [(0.88 - 0.08) / 4, ((1.08 - 0.08) * 4) / (0.88 - 0.08)],
-  vibration: [(1 / 12 + 1 / 16) ** -1, 1400 * Math.sqrt((1 / 16 + 1 / 16) / (1 / 12 + 1 / 16))],
+  vibration: [(1 / 12 + 1 / 16) ** -1, 2140 * Math.sqrt((1 / 13 + 1 / 16) / (1 / 12 + 1 / 16))],
   noise: [0.012 / Math.sqrt(16), (3 * 0.012) / Math.sqrt(16) / 0.3],
   waves: [(6.626e-34 / 6.626e-24) * 1e9, ((6.626e-34 / 6.626e-24) * 1e9) / 20],
   probability: [
@@ -123,8 +123,8 @@ test('the two-step cases have independent keys, targeted help and a worked respo
   const runs = new Set()
   for (const lesson of lessons) {
     const s = lesson.session
-    if (!s) continue
     assert.equal(byId.get(lesson.id)?.goal, s.goal)
+    assert.equal(byId.get(lesson.id)?.caseTitle, s.investigation.title)
     assert.ok(s.heading && s.explanation.length >= 2 && s.explanation.every(Boolean))
     assert.ok(s.comparison.setup && s.comparison.conclusion && s.comparison.rows.length >= 2)
     assert.equal(new Set(s.comparison.columns).size, 3)
