@@ -29,6 +29,18 @@ test('the course shell defers search and the opening lesson fetches only its own
     await page.getByRole('button', { name: 'Search', exact: true }).click()
     await page.getByLabel('Search lessons, labs and elements').fill('nested trial spaces')
     await expect(page.locator('dialog a[href="#/lesson/basis"]')).toBeVisible()
+    expect([...files]).not.toContain('quantum')
+    expect([...files]).not.toContain('exercises')
+    await page.keyboard.press('Escape')
+    await page.goto('./#/reference/formulas')
+    await expect(page.locator('.equation')).toHaveCount(96)
+    expect([...files]).not.toContain('quantum')
+    expect([...files]).not.toContain('atoms')
+    await page.getByLabel('Search this section').fill('Lennard')
+    await expect(page.locator('article a[href="#/lesson/potential"]')).toBeVisible()
+    await page.locator('article a[href="#/lesson/potential"]').click()
+    await expect(page.locator('.worked')).toBeVisible()
+    expect([...files]).toContain('simulation')
   } finally {
     await page.close()
   }

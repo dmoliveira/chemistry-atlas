@@ -1,7 +1,8 @@
 import { ReferenceNav } from './ReferenceNav'
 import { useState } from 'react'
 import { ArrowRight, ExternalLink } from 'lucide-react'
-import { lessons, course, serial } from '../content/course'
+import { lessons, course, serial } from '../content/catalogue'
+import { equations } from '../content/equations'
 import { glossary } from '../content/glossary'
 import { sources } from '../content/chapters'
 import { normalise } from '../content/elements'
@@ -67,7 +68,7 @@ export default function Reference({ id = 'glossary' }: { id?: string }) {
   const filtered = (rules ? lessons : definitions).filter(
     (l) =>
       (!chapter || chapter === l.chapter.id) &&
-      match([l.title, l.chapter.title, ...glossary[l.id], l.rule].join(' ')),
+      match([l.title, l.chapter.title, ...glossary[l.id], equations[l.id]].join(' ')),
   )
   const entries = constants.filter((row) => match(row.join(' ')))
   const refs = Object.entries(sources)
@@ -145,7 +146,7 @@ export default function Reference({ id = 'glossary' }: { id?: string }) {
                   <Save item={'lesson/' + l.id} />
                 </div>
                 <h2>{rules ? l.title : term}</h2>
-                {rules ? <div className="equation">{l.rule}</div> : <p>{desc}</p>}
+                {rules ? <div className="equation">{equations[l.id]}</div> : <p>{desc}</p>}
                 <a className="text-link" href={'#/lesson/' + l.id}>
                   {rules ? 'See the worked example' : l.title}
                   <ArrowRight size={15} />

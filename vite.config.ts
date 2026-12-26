@@ -1,18 +1,28 @@
 import { defineConfig } from 'vite'
-import { outline } from './src/content/outline.ts'
 import react from '@vitejs/plugin-react'
+import { outline } from './src/content/outline.ts'
+import { equations } from './src/content/equations.ts'
+import { keywords } from './src/content/keywords.ts'
+import { exerciseTitles } from './src/formulas/titles.ts'
 
+// Each table is derived from the same modules that the tests and notebooks
+// use. Keep them separate so a reader who needs one does not fetch the rest.
+const tables = [
+  ['/src/content/outline.ts', 'outline', outline],
+  ['/src/content/equations.ts', 'equations', equations],
+  ['/src/content/keywords.ts', 'keywords', keywords],
+  ['/src/formulas/titles.ts', 'exerciseTitles', exerciseTitles],
+] as const
 export default defineConfig({
   base: './',
   plugins: [
     react(),
     {
-      name: 'atlas-navigation-outline',
-      // The config's content imports are watched by Vite in development.
-      // Emit a compact navigation index without maintaining a second copy.
+      name: 'atlas-course-indexes',
+      // Vite watches these config dependencies in development as well.
       load(id) {
-        if (id.endsWith('/src/content/outline.ts'))
-          return 'export const outline = ' + JSON.stringify(outline)
+        for (const [path, name, value] of tables)
+          if (id.endsWith(path)) return 'export const ' + name + ' = ' + JSON.stringify(value)
       },
     },
   ],

@@ -49,11 +49,4 @@ export const elements = weights.map(([symbol, name, weight], i) => {
 })
 export type ElementDatum = (typeof elements)[number]
 export const bySymbol = new Map<string, ElementDatum>(elements.map((e) => [e.symbol, e]))
-export const normalise = (s: string) =>
-  s
-    .normalize('NFKC')
-    .toLowerCase()
-    .trim()
-    .replace(/aluminum/g, 'aluminium')
-    .replace(/cesium/g, 'caesium')
-    .replace(/sulphur/g, 'sulfur')
+export { normalise } from './normalise'

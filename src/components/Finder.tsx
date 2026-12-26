@@ -1,4 +1,6 @@
-import { exercises } from '../formulas/exercises'
+import { exerciseTitles } from '../formulas/titles'
+import { keywords } from '../content/keywords'
+import { equations } from '../content/equations'
 import { mathsTitles, mathsIds } from '../content/maths'
 import { applications } from '../maths/links'
 import { stages } from '../content/checkpoints'
@@ -8,7 +10,7 @@ import { plans } from '../content/plans'
 import { projectTitles } from '../content/projectTitles'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ChevronRight, Search, X } from 'lucide-react'
-import { lessons, course } from '../content/course'
+import { lessons, course } from '../content/catalogue'
 import { labs } from '../content/labs'
 import { elements, normalise } from '../content/elements'
 import { films } from '../content/films'
@@ -49,7 +51,7 @@ const index = [
   ...course.map((c) => ['project/' + c.id, projectTitles[c.id], 'Project', c.title]),
   ...topics.map((topic) => [
     'project/' + topic + '?debug=1',
-    exercises[topic].title,
+    exerciseTitles[topic],
     'Debug a formula',
     projectTitles[topic] + ' calculation model test',
   ]),
@@ -59,7 +61,7 @@ const index = [
     'lesson/' + l.id,
     l.title,
     'Lesson ' + l.chapter.index + '.' + l.position,
-    [l.ask, l.idea, l.rule, ...glossary[l.id]].join(' '),
+    [l.ask, keywords[l.id], equations[l.id], ...glossary[l.id]].join(' '),
   ]),
   ...films.map((f) => ['film/' + f.id, f.title, 'Film', f.description]),
   ...elements.map((e) => ['element/' + e.symbol, e.name + ' · ' + e.symbol, 'Element ' + e.z, e.family]),
@@ -75,9 +77,10 @@ export default function Finder({ close }: { close: () => void }) {
   const [q, set] = useState('')
   const [cursor, setCursor] = useState(0)
   const query = normalise(q)
+  const pieces = query.split(/\s+/)
   const results = query
     ? index
-        .filter((a) => query.split(/\s+/).every((w) => a.index.includes(w)))
+        .filter((a) => pieces.every((w) => a.index.includes(w)))
         .sort((a, b) => {
           const rank = (s: string) =>
             s === query || s.endsWith('· ' + query)
