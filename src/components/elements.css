@@ -96,6 +96,9 @@
   line-height: 1;
   background: var(--soft);
 }
+.element-tile {
+  position: relative;
+}
 .element-tile b {
   font: 650 clamp(1rem, 1.6vw, 1.45rem)/1 var(--sans);
   text-align: center;

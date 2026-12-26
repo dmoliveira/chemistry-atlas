@@ -48,3 +48,20 @@ test('compare elements and follow trend data using only keys', async ({ page }) 
   await page.keyboard.press('Enter')
   await expect(page.locator('h1')).toHaveText('Aluminium')
 })
+
+test('the periodic table scrolls inside its own frame on narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 })
+  await page.goto('./#/table')
+  await expect(page.getByRole('button', { name: 'List', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page.getByRole('button', { name: 'Table', exact: true }).click()
+  await page.locator('#pt-H').focus()
+  await page.keyboard.press('End')
+  await expect(page.locator('#pt-Og')).toBeFocused()
+  await expect.poll(() => page.locator('.grid-scroll').evaluate((el) => el.scrollLeft)).toBeGreaterThan(0)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+  await page.getByRole('button', { name: 'List', exact: true }).click()
+  await expect(page.locator('.element-list a')).toHaveCount(118)
+})
