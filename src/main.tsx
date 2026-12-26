@@ -1,7 +1,6 @@
 import { lazy, Suspense, StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StudyProvider } from './study/Study'
-import { Reader } from './components/Reader'
 import { byId, course } from './content/course'
 import { Home } from './components/Home'
 import { Header, Footer } from './components/Navigation'
@@ -16,6 +15,7 @@ import { bySymbol } from './content/elements'
 import { films } from './content/films'
 import { labById } from './content/labs'
 import { plans } from './content/plans'
+const Reader = lazy(() => import('./components/Reader'))
 const Practice = lazy(() => import('./components/Practice'))
 const Info = lazy(() => import('./components/Info'))
 const Reference = lazy(() => import('./components/Reference'))

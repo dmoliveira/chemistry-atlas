@@ -1,6 +1,7 @@
 import { LessonLab } from './LessonLab'
 import { PlanMarker, PlanNav } from './PlanNav'
 import { repo } from '../content/chapters'
+import { inWords } from '../content/inWords'
 import { glossary } from '../content/glossary'
 import { useEffect, useState, useRef } from 'react'
 import {
@@ -123,7 +124,7 @@ function Listen({ lesson: l }: { lesson: Reading }) {
     </div>
   )
 }
-export function Reader({ lesson: l }: { lesson: Reading }) {
+export default function Reader({ lesson: l }: { lesson: Reading }) {
   const { data, update, notify } = useStudy()
   const [size, enlarge] = useState(false)
   const done = data.done.includes(l.id)
@@ -174,7 +175,13 @@ export function Reader({ lesson: l }: { lesson: Reading }) {
             {l.idea.split('\n\n').map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <div className="formula">{l.rule}</div>
+            <div className="formula">
+              {l.rule}
+              <details className="rule-words">
+                <summary>Read this rule in words</summary>
+                <p>{inWords[l.id]}</p>
+              </details>
+            </div>
             <h2>Worked example</h2>
             <ol className="steps">
               {l.worked.map((p) => (

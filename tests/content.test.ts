@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, statSync } from 'node:fs'
 import { course, byId, lessons } from '../src/content/course'
+import { inWords } from '../src/content/inWords'
 import { labs, labById } from '../src/content/labs'
 import { films } from '../src/content/films'
 import { elements, bySymbol } from '../src/content/elements'
@@ -101,4 +102,14 @@ test('glossary provides a distinct definition for every lesson', async () => {
   assert.deepEqual(Object.keys(glossary).sort(), [...byId.keys()].sort())
   assert.equal(new Set(Object.values(glossary).map(([term]) => term)).size, lessons.length)
   for (const [term, definition] of Object.values(glossary)) assert.ok(definition.length > 50, term)
+})
+
+test('each compact rule has a distinct plain-language explanation', () => {
+  assert.deepEqual(Object.keys(inWords).sort(), [...byId.keys()].sort())
+  assert.equal(new Set(Object.values(inWords)).size, lessons.length)
+  for (const lesson of lessons) {
+    const text = inWords[lesson.id]
+    assert.ok(text.length > 65, lesson.id)
+    assert.doesNotMatch(text, /[=≈⇌⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀-₉]/, lesson.id)
+  }
 })

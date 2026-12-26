@@ -1680,6 +1680,27 @@ body:has(dialog[open]) {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.rule-words {
+  white-space: normal;
+  text-align: left;
+  font: 440 0.84em/1.65 var(--sans);
+  color: var(--body);
+  border-top: 1px solid #c1d1d8;
+  margin-top: 15px;
+  padding-top: 10px;
+}
+.rule-words summary {
+  cursor: pointer;
+  font-size: 0.94em;
+  font-weight: 620;
+  color: var(--ink);
+}
+.rule-words summary:hover {
+  text-decoration: underline;
+}
+.rule-words[open] p {
+  margin: 8px 0 0;
+}
 .steps {
   counter-reset: step;
   padding: 0;
