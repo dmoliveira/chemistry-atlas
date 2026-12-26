@@ -169,6 +169,16 @@ function Community() {
               Community guidelines <ArrowRight size={16} />
             </a>
           </div>
+          <div className="panel">
+            <h3>Teach a class</h3>
+            <p>
+              Try a 20-minute coating investigation or a 50-minute sensor design challenge. Each has a
+              worked answer and a peer review rubric.
+            </p>
+            <a className="text-link" href={repo + '/blob/main/docs/teaching.md'}>
+              Teaching guide <ExternalLink size={15} />
+            </a>
+          </div>
           <div className="references">
             <h3>Improve the course</h3>
             <a href={repo + '/issues/new?template=correction.yml'}>

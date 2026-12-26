@@ -69,6 +69,10 @@ For a longer investigation, [audit a coating](https://dmoliveira.github.io/chemi
 
 Once the offline edition finishes loading on a supported browser, the lessons, labs, reference and notebooks work without a connection. Go to [Films & audio](https://dmoliveira.github.io/chemistry-atlas/#/films) and choose **Save for offline use** to keep all four videos and audio tracks on your device. Individual MP3, MP4 and caption files are also available. Discussion links and external readings require a connection.
 
+## 🎓 Teach a class
+
+The [teaching guide](docs/teaching.md) includes a 20-minute wafer-coating exercise, a 50-minute sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric. Both sessions work with paper calculations or a shared display.
+
 ## 💬 Learn with others
 
 [Ask a question](https://github.com/dmoliveira/chemistry-atlas/discussions/categories/q-a) · [Show your results](https://github.com/dmoliveira/chemistry-atlas/discussions/categories/show-and-tell) · [Suggest a topic](https://github.com/dmoliveira/chemistry-atlas/discussions/categories/ideas) · [Report a correction](https://github.com/dmoliveira/chemistry-atlas/issues/new?template=correction.yml)

@@ -18,7 +18,7 @@ export const classical: Record<string, Model> = {
         [8.96, 'Copper · 8.96 g/cm³'],
         [2.33, 'Silicon · 2.33 g/cm³'],
       ]),
-      range('mass', 'Deposited mass', 'µg', 270, 10, 3000, 10),
+      range('mass', 'Deposited mass', 'µg', 270, 10, 3000, 0.1),
       range('area', 'Coated area', 'cm²', 10, 1, 50),
     ],
     rule: 'd = m / (ρ A)',

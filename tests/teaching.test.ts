@@ -1,0 +1,46 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { course } from '../src/content/course'
+import { projects } from '../src/content/projects'
+import { validPage } from '../src/study/records'
+import { readSettings } from '../src/labs/settings'
+import { models } from '../src/labs/models'
+
+const guide = readFileSync('docs/teaching.md', 'utf8')
+const links = [...guide.matchAll(/\]\(([^)\s]+)\)/g)].map((m) => m[1])
+const destinations = links
+  .filter((l) => l.includes('github.io/chemistry-atlas/#/'))
+  .map((l) => new URL(l))
+test('the teaching guide reaches all projects and its example links reproduce the answers', () => {
+  for (const link of links.filter((l) => l.startsWith('../'))) assert.ok(existsSync('docs/' + link))
+  for (const c of course) assert.ok(destinations.some((u) => u.hash === '#/project/' + c.id))
+  const results: number[] = []
+  for (const url of destinations) {
+    const [path, query] = url.hash.slice(2).split('?')
+    assert.ok(['practice', 'paths', 'paths/four-years'].includes(path) || validPage(path), path)
+    if (!query) continue
+    const model = models[path.split('/')[1]]
+    const { values } = readSettings(model, query, false)
+    const result = model.compute(values).metrics[0][1]
+    results.push(Number(Number(result).toFixed(1)))
+  }
+  assert.deepEqual(results, [100, 95, 105, 109.6, 120.6])
+})
+
+test('coating uncertainty and sensor duty-cycle conclusions follow from the actual datasets', () => {
+  const data = (id: string) => projects.find((p) => p.chapter.id === id)!.rows
+  const review = data('matter').filter(([, mass, area, rho]) => {
+    const bounds = [-2, 2].map((delta) => (10 * (mass + delta)) / (area * rho))
+    return (bounds[0] < 95 && bounds[1] >= 95) || (bounds[0] <= 105 && bounds[1] > 105)
+  })
+  assert.deepEqual(
+    review.map(([coupon]) => coupon),
+    [2, 5],
+  )
+  const cycle = data('cells')
+  const joules = cycle.reduce((sum, [, s, p]) => sum + s * p, 0)
+  const available = 3.7 * 2 * 0.8
+  assert.equal(((available * 60) / joules).toFixed(1), '109.6')
+  assert.equal(((available * 60) / (joules - cycle[2][2] + cycle[0][2])).toFixed(1), '158.2')
+})
