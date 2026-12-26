@@ -100,6 +100,21 @@ const reference: Record<string, number[]> = {
   'periodic-box': [2 - 9 + 10, Math.hypot(2 - 9 + 10, 3.5 - 7)],
   neighbours: [(2000 * 1999) / 2, (1.3 - 1) / 2],
   trajectory: [1 / Math.sqrt(2500), 0.3 / Math.sqrt(25)],
+  walk: [(16 + 4 + 4 + 16) / 4, (16 + 4 + 4 + 16) / (4 * 2 * 4)],
+  flux: [(-2e-9 * (8 - 3)) / 0.005, ((2e-9 * (8 - 3)) / 0.005) * 0.02 * 100],
+  'diffusion-grid': [(0.1 * 0.1) / (0.2 / 2) ** 2, (0.5 * (0.2 / 2) ** 2) / 0.1],
+  surface: [4 ** 3, 4 ** 3 * 6 * (4 / 4) ** 2],
+  adsorption: [1 - 0.8, 0.8 / (0.5 * (1 - 0.8))],
+  membranes: [(8 - 2) / (3000 + 9000), 8 - ((8 - 2) * 3000) / (3000 + 9000)],
+  schema: [250 * 1e-3, 20 + 273.15],
+  features: [new Set([1, 2, 5, 7, 2, 4, 5]).size, 2 / new Set([1, 2, 5, 7, 2, 4, 5]).size],
+  split: [2 * 5 * 3, (8 - 2 - 1) * 5 * 3],
+  baseline: [
+    (9 - 1) / (4 - 0),
+    (Math.abs(5 - 4) + Math.abs(5 - 6) - Math.abs(3 - 4) - Math.abs(7 - 6)) / 2,
+  ],
+  metrics: [(-1 - 1 - 1 + 3) / 4, Math.hypot(1, 1, 1, 3) / Math.sqrt(4)],
+  domain: [(100 * 160) / 200, (160 * 1.5 + 40 * 9) / 200],
 }
 
 test('the two-step cases have independent keys, targeted help and a worked response', () => {
