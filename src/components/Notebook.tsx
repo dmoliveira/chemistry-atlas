@@ -144,6 +144,10 @@ function useReviewTime(reviews: ReturnType<typeof parseRecord>['reviews']) {
 function Progress() {
   const { data } = useStudy()
   const next = resume(data)
+  const nextCase =
+    lessons.find((l) => data.investigations[l.id] === 1) ??
+    lessons.find((l) => data.done.includes(l.id) && !data.investigations[l.id]) ??
+    lessons.find((l) => !data.investigations[l.id])
   const route = planProgress(data)
   const planStep = route?.next
   const chapter = planStep
@@ -204,7 +208,7 @@ function Progress() {
       <div className="summary-grid">
         {[
           [data.done.length, lessons.length, 'Lessons completed', BookOpen],
-          [data.checks.length, lessons.length * 2, 'Questions solved', CheckCircle2],
+          [data.checks.length, lessons.length * 2, 'Quick checks solved', CheckCircle2],
           [data.visited.length, labs.length, 'Labs explored', FlaskConical],
           [data.tasks.length, course.length * 4, 'Project tasks', NotebookPen],
         ].map((row) => {
@@ -286,7 +290,7 @@ function Progress() {
                   {stages.length * checkpointSize} skills
                 </span>
               </a>
-              <a href="#/curriculum">
+              <a href={nextCase ? '#/lesson/' + nextCase.id + '?case=1' : '#/curriculum'}>
                 Lesson cases
                 <span>
                   {Object.values(data.investigations).filter((step) => step === 2).length} /{' '}

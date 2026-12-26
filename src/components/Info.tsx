@@ -227,7 +227,8 @@ function About() {
             Pause at the last step of a worked example. Predict the answer and check the units before
             revealing it. Open <a href="#/maths">Maths help</a> beside a rule when the calculation is
             unfamiliar. Compare the examples and try an experiment. Use the two quick checks to prepare
-            for the case study, then explain the outcome in your own words.
+            for the case study, then explain the outcome in your own words. Select Lesson cases in{' '}
+            <a href="#/progress">My progress</a> to pick up an unfinished case or start the next one.
           </p>
           <p>
             In a <a href="#/workshops">workshop</a>, commit to a prediction, change one variable and apply

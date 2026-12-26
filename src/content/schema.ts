@@ -10,7 +10,7 @@ export type Question = Choice | Numeric
 export type Lesson = {
   id: string
   title: string
-  session?: Session
+  session: Session
   ask: string
   idea: string
   rule: string

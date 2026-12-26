@@ -9,10 +9,15 @@ const drills = new Set(
     .flat()
     .map(([id]) => id),
 )
-type Heading = Pick<Lesson, 'id' | 'title' | 'ask' | 'lab' | 'revisit'> & { drill?: true; goal?: string }
+type Heading = Pick<Lesson, 'id' | 'title' | 'ask' | 'lab' | 'revisit'> & {
+  drill?: true
+  goal: string
+  caseTitle: string
+}
 export const outline: Heading[][] = course.map(({ lessons }) =>
   lessons.map(({ id, title, ask, lab, revisit, session }) => ({
-    goal: session?.goal,
+    goal: session.goal,
+    caseTitle: session.investigation.title,
     id,
     title,
     ask,

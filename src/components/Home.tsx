@@ -75,7 +75,7 @@ function Hero() {
           </a>
           <i />
           <a href="#/practice">
-            <PencilLine /> {lessons.length * 2} exercises
+            <PencilLine /> {lessons.length * 2} quick checks
           </a>
         </div>
       </div>

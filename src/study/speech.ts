@@ -63,6 +63,7 @@ const terms: Record<string, string> = {
   'Na⁺': 'sodium plus',
   'Cl⁻': 'chloride minus',
   '2e⁻': 'two electrons',
+  '2 A + 3 B → 4 C': 'two units of A plus three units of B yield four units of C',
   'NH₄⁺/NH₃': 'ammonium and ammonia',
   'H₂O/OH⁻': 'water and hydroxide',
   'NH₃': 'N H three',
@@ -142,6 +143,10 @@ const terms: Record<string, string> = {
   'g/mol': 'grams per mole',
   'mol/L': 'moles per litre',
   'mmol/L': 'millimoles per litre',
+  'µmol/L': 'micromoles per litre',
+  'cm⁻¹': 'inverse centimetres',
+  'nm⁻²': 'per square nanometre',
+  THz: 'terahertz',
   'M/s': 'molar per second',
   'C/mol': 'coulombs per mole',
   'J/(g·K)': 'joules per gram per kelvin',
@@ -241,7 +246,7 @@ export function spoken(text: string) {
     )
     .replace(/[→⇌×−≈+=/√½¼⅛περθλΩψσμℓ·&°]/gu, (s) => ' ' + symbols[s] + ' ')
     .replace(
-      /(?<![\d.])1\s+(mole|centimetre|millimetre|micrometre|nanometre|metre|second|volt|gram|litre|ampere|hour|watt|joule)s\b/g,
+      /(?<![\d.])1\s+(mole|centimetre|millimetre|micrometre|nanometre|metre|second|volt|gram|litre|ampere|coulomb|hour|watt|joule)s\b/g,
       'one $1',
     )
     .replace(
@@ -266,40 +271,27 @@ export const sections = [
 ]
 export function lessonScript(l: Reading) {
   const s = l.session
-  const comparison = s?.comparison
+  const comparison = s.comparison
   const paragraphs = [
-    [l.title + '. ' + l.ask, ...l.idea.split('\n\n'), ...(s ? [s.heading, ...s.explanation] : [])],
+    [l.title + '. ' + s.goal, l.ask, ...l.idea.split('\n\n'), s.heading, ...s.explanation],
     ['The rule in words. ' + inWords[l.id]],
     ['Worked example.', ...l.worked],
-    comparison
-      ? [
-          comparison.title + '.',
-          comparison.setup,
-          ...comparison.rows.map(
-            ([row, a, b]) =>
-              row +
-              '. ' +
-              comparison.columns[1] +
-              ', ' +
-              a +
-              '. ' +
-              comparison.columns[2] +
-              ', ' +
-              b +
-              '.',
-          ),
-          comparison.conclusion,
-        ]
-      : [],
-    s ? ['In the lab. ' + s.experiment.prompt] : [],
-    s
-      ? [
-          s.investigation.title + '.',
-          s.investigation.brief,
-          ...s.investigation.steps.map(({ q }) => q.prompt),
-          s.investigation.reflection,
-        ]
-      : [],
+    [
+      comparison.title + '.',
+      comparison.setup,
+      ...comparison.rows.map(
+        ([row, a, b]) =>
+          row + '. ' + comparison.columns[1] + ', ' + a + '. ' + comparison.columns[2] + ', ' + b + '.',
+      ),
+      comparison.conclusion,
+    ],
+    ['In the lab. ' + s.experiment.prompt],
+    [
+      s.investigation.title + '.',
+      s.investigation.brief,
+      ...s.investigation.steps.map(({ q }) => q.prompt),
+      s.investigation.reflection,
+    ],
     ['In engineering and computing. ' + l.connection],
   ]
   return paragraphs.flatMap((parts, section) =>

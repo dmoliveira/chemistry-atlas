@@ -1,10 +1,17 @@
-import { useRef, useState, useLayoutEffect } from 'react'
-import { ArrowDown, ArrowRight, BookOpenCheck, Check, RotateCcw } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, useLayoutEffect } from 'react'
+import { ArrowDown, ArrowRight, BookOpenCheck, Check, NotebookPen, RotateCcw } from 'lucide-react'
 import type { Session } from '../content/sessions/types'
 import { displayAnswer, solveStep } from '../study/records'
 import { useStudy } from '../study/Study'
+import { shuffle } from '../study/shuffle'
 import { Quiz } from './Questions'
 import './session.css'
+
+function jumpTo(id: string) {
+  const section = document.getElementById(id)
+  section?.focus({ preventScroll: true })
+  section?.scrollIntoView({ block: 'start' })
+}
 
 export function LessonGuide({ goal }: { goal: string }) {
   const parts = [
@@ -22,14 +29,7 @@ export function LessonGuide({ goal }: { goal: string }) {
       </p>
       <nav aria-label="Jump within the lesson">
         {parts.map(([id, title]) => (
-          <button
-            key={id}
-            onClick={() => {
-              const section = document.getElementById(id)
-              section?.focus({ preventScroll: true })
-              section?.scrollIntoView({ block: 'start' })
-            }}
-          >
+          <button key={id} onClick={() => jumpTo(id)}>
             {title}
             <ArrowDown size={14} />
           </button>
@@ -99,6 +99,13 @@ export function Investigation({ id, study }: { id: string; study: Session['inves
   const [passed, mark] = useState(false)
   const prompt = useRef<HTMLDivElement>(null)
   const active = step === 0 || step === 1 ? study.steps[step] : undefined
+  const paper = useMemo(
+    () => study.steps.map(({ q }) => (q.kind === 'choice' ? { ...q, options: shuffle(q.options) } : q)),
+    [study],
+  )
+  useEffect(() => {
+    if (new URLSearchParams(location.hash.split('?')[1]).get('case') === '1') jumpTo('case')
+  }, [])
   useLayoutEffect(() => {
     if (step !== null) prompt.current?.focus()
   }, [step])
@@ -113,7 +120,7 @@ export function Investigation({ id, study }: { id: string; study: Session['inves
       <p>{study.brief}</p>
       <div className="paper-case">
         <ol>
-          {study.steps.map(({ q }) => (
+          {paper.map((q) => (
             <li key={q.prompt}>
               {q.prompt}
               {q.kind === 'choice' ? (
@@ -185,6 +192,9 @@ export function Investigation({ id, study }: { id: string; study: Session['inves
                 <Check size={18} /> Both tasks solved
               </strong>
               <p>{study.reflection}</p>
+              <button className="text-link" onClick={() => jumpTo('note-lesson/' + id)}>
+                <NotebookPen size={16} /> Write in my notes
+              </button>
               <details>
                 <summary>Compare with a worked response</summary>
                 <p>{study.answer}</p>

@@ -42,7 +42,7 @@ export function ChapterCard({ chapter: c }: { chapter: Module }) {
               <>
                 <BookOpen size={15} />
                 {c.lessons.length} lessons <i />
-                {c.lessons.length * 2} exercises
+                {c.lessons.length} cases
               </>
             )}
             <ArrowRight size={18} />
@@ -162,8 +162,8 @@ export function Curriculum() {
       <header className="page-title">
         <h1>Curriculum</h1>
         <p>
-          Follow the chapters in order or choose a level. Each lesson builds from a worked example to a
-          lab prediction, two quick checks and an applied case.
+          Follow the chapters in order or choose a level. Compare two worked examples, test a prediction
+          in the lab and try two quick checks. Each lesson ends with an applied case to solve and explain.
         </p>
         <div className="actions">
           <a href="#/checkpoints" className="text-link">

@@ -190,7 +190,7 @@ export default function Reader({ id }: { id: string }) {
               <Share print />
             </div>
           </header>
-          {session && <LessonGuide goal={session.goal} />}
+          <LessonGuide goal={session.goal} />
           {revisit && (
             <div className="brush-up">
               <Compass size={17} />
@@ -204,14 +204,12 @@ export default function Reader({ id }: { id: string }) {
             {l.idea.split('\n\n').map((p) => (
               <p key={p}>{p}</p>
             ))}
-            {session && (
-              <section>
-                <h2>{session.heading}</h2>
-                {session.explanation.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </section>
-            )}
+            <section>
+              <h2>{session.heading}</h2>
+              {session.explanation.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </section>
             <div className="formula">
               {l.rule}
               <details className="rule-words">
@@ -221,21 +219,17 @@ export default function Reader({ id }: { id: string }) {
               <MathsHelp id={l.id} />
             </div>
             <Example lesson={l} />
-            {session && <Comparison example={session.comparison} />}
+            <Comparison example={session.comparison} />
             <div className="aside-note">
               <span className="label">In engineering & computing</span>
               <p>{l.connection}</p>
             </div>
           </div>
           <section className="lesson-experiment" id="experiment" tabIndex={-1}>
-            {session && (
-              <>
-                <h2>Test a prediction</h2>
-                <p>{session.experiment.prompt}</p>
-              </>
-            )}
+            <h2>Test a prediction</h2>
+            <p>{session.experiment.prompt}</p>
             <div className="inset-links">
-              <LessonLab lab={lab} experiment={session?.experiment} />
+              <LessonLab lab={lab} experiment={session.experiment} />
               {film && (
                 <a href={'#/film/' + film.id}>
                   <img src={'./films/' + film.id + '.jpg'} width={96} height={54} alt="" loading="lazy" />
@@ -247,12 +241,10 @@ export default function Reader({ id }: { id: string }) {
                 </a>
               )}
             </div>
-            {session && (
-              <details>
-                <summary>Check your prediction</summary>
-                <p>{session.experiment.expected}</p>
-              </details>
-            )}
+            <details>
+              <summary>Check your prediction</summary>
+              <p>{session.experiment.expected}</p>
+            </details>
           </section>
           <section className="exercises" id="checks" tabIndex={-1}>
             <h2>Check your understanding</h2>
@@ -261,7 +253,7 @@ export default function Reader({ id }: { id: string }) {
             ))}
             <CheckSummary lesson={l} />
           </section>
-          {session && <Investigation id={l.id} study={session.investigation} />}
+          <Investigation id={l.id} study={session.investigation} />
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">
             <button
@@ -293,7 +285,7 @@ export default function Reader({ id }: { id: string }) {
             </small>
           </div>
           <PlanNav page={key}>
-            <Next lesson={l} />
+            <Next id={l.id} />
             {prev && (
               <a className="text-link previous" href={'#/lesson/' + prev.id}>
                 <ArrowLeft size={16} /> {prev.title}

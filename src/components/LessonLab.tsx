@@ -9,7 +9,7 @@ import { Note } from './Common'
 
 const Experiment = lazy(() => import('../labs/Labs').then(({ Experiment }) => ({ default: Experiment })))
 
-type Props = { lab: Lab; experiment?: Session['experiment'] }
+type Props = { lab: Lab; experiment: Session['experiment'] }
 function LabWindow({ lab, close, experiment }: Props & { close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -32,11 +32,7 @@ function LabWindow({ lab, close, experiment }: Props & { close: () => void }) {
         </button>
       </header>
       <div className="lab-body">
-        {experiment ? (
-          <ExperimentPrompt experiment={experiment} />
-        ) : (
-          <p className="lab-prompt">{lab.activity}</p>
-        )}
+        <ExperimentPrompt experiment={experiment} />
         <Suspense fallback={<p role="status">Opening the lab…</p>}>
           <Experiment lab={lab} />
         </Suspense>

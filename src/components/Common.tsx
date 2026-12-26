@@ -208,7 +208,7 @@ export function LessonLink({
         <span className="grow">
           {detail && <small>{lesson.chapter.title}</small>}
           <strong>{lesson.title}</strong>
-          {detail && lesson.goal && <small>{lesson.goal}</small>}
+          {detail && <small>{lesson.goal}</small>}
           {!detail && <small>{lesson.ask}</small>}
           {caseStep && (
             <small className="case-status">
@@ -242,8 +242,8 @@ export function Empty({ title, children }: { title: string; children: ReactNode 
     </div>
   )
 }
-export function Next({ lesson }: { lesson: Entry }) {
-  const next = lessons[lessons.findIndex((l) => l.id === lesson.id) + 1]
+export function Next({ id }: { id: string }) {
+  const next = lessons[lessons.findIndex((l) => l.id === id) + 1]
   return (
     <a className="next" href={next ? '#/lesson/' + next.id : '#/projects'}>
       <span>
