@@ -6,7 +6,7 @@ Chemistry Atlas contains original explanations, exercises, schematic drawings an
 
 | Area | Main references and uses |
 | --- | --- |
-| Foundations and core | [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e), particularly chapters 1–9, 12–14 and 16–17. The [shape and polarity section](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) supports the geometry exercises. |
+| Foundations and core | [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e), particularly chapters 1–9 and 12–17. The [shape and polarity section](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) supports the geometry exercises. |
 | Materials, polymers and crystallography | [MIT 3.091SC](https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/), [OpenStax crystal structures](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids) and [semiconductors](https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping). The energy comparison uses rounded [room-temperature device data](https://my.ece.ucsb.edu/Mishra/classfiles/data1.pdf). |
 | Spectra and measurements | [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/), [LibreTexts on absorption](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Spectroscopy/Electronic_Spectroscopy/Electronic_Spectroscopy_Basics/The_Beer-Lambert_Law). |
 | Quantum chemistry and atomistic modelling | [MIT 5.61](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/), [GROMACS on interactions](https://manual.gromacs.org/current/reference-manual/functions/nonbonded-interactions.html) and [integration algorithms](https://manual.gromacs.org/current/reference-manual/algorithms/molecular-dynamics.html). |
@@ -14,6 +14,17 @@ Chemistry Atlas contains original explanations, exercises, schematic drawings an
 | Data and prediction | [scikit-learn on evaluation pitfalls and leakage](https://scikit-learn.org/stable/common_pitfalls.html). The regressions are short original implementations, for teaching. |
 
 The [chapter map](../src/content/chapters.ts) links each topic to reading suggestions. Linked textbooks, websites and datasets retain their own terms. No chapter reproduces a textbook page.
+
+### Reading for the case studies
+
+| Follow the calculation | Reference |
+| --- | --- |
+| Distinguish repeatability from an offset, then test a correction against a second standard. | [OpenStax on measurement](https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision) · [NIST on calibration](https://www.itl.nist.gov/div898/handbook/mpc/section3/mpc3.htm) |
+| Balance inventories, compare initial rates and connect voltage to a free energy change. | [Stoichiometry](https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry) · [Rate laws](https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws) · [Cell potential and equilibrium](https://openstax.org/books/chemistry-2e/pages/17-4-potential-free-energy-and-equilibrium) |
+| Check a titration endpoint and calculate the ion product after mixing. | [Titrations](https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations) · [Precipitation and dissolution](https://openstax.org/books/chemistry-2e/pages/15-1-precipitation-and-dissolution) |
+| Count vacancies and follow the effect of isotope mass on a vibrating bond. The carbon monoxide problem uses rounded masses and an illustrative starting band. | [MIT on defects](https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/19-point-and-line-defects/) · [LibreTexts on infrared absorption](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Instrumental_Analysis_%28LibreTexts%29/16%253A_An_Introduction_to_Infrared_Spectrometry/16.01%253A_Theory_of_Infrared_Absorption_Spectrometry) |
+| Compare an analytic mode with a discrete grid. Track a displacement across a periodic boundary and estimate diffusion. | [OpenStax on the particle in a box](https://openstax.org/books/university-physics-volume-3/pages/7-4-the-quantum-particle-in-a-box) · [GROMACS on periodic boundaries](https://manual.gromacs.org/current/reference-manual/algorithms/periodic-boundary-conditions.html) · [Mean square displacement](https://manual.gromacs.org/current/reference-manual/analysis/mean-square-displacement.html) |
+| Group related observations before splitting the data. Compare the fitted model with a baseline on unseen cases. | [Cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) · [Evaluation metrics](https://scikit-learn.org/stable/modules/model_evaluation.html) |
 
 ## How the teaching activities are organised
 

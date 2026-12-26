@@ -2,7 +2,37 @@
 
 The course runs as a static site. Use the production preview for release checks. The development server deliberately leaves offline storage disabled.
 
-See the [v1.1.0 release notes](learning-review.md) for the learning update, review links, measurements and known limitations. The first edition results below describe the earlier build.
+## Expanded lessons
+
+[Review the lesson changes since v1.1.0](https://github.com/dmoliveira/chemistry-atlas/compare/v1.1.0...f587bf0) · [Earlier release notes](learning-review.md)
+
+Each lesson now includes an explanation, a worked comparison, a lab prediction and a case with two tasks and a written response. The [session checks](../tests/sessions.test.ts) independently calculate all 179 numerical answers. The other 13 tasks use multiple choice. Each of the 96 cases includes a worked response for students to compare with their own reasoning.
+
+The average length of the explanation, original worked example and engineering application rose from 168 to 356 words. This counts whitespace-separated words in the lesson’s `idea`, `worked` and `connection` fields and the new `session.explanation`. Tables, lab instructions, exercises and feedback are additional.
+
+| Try a lesson | What to look for |
+| --- | --- |
+| [Matter and measurement](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles) | Follow the same molecules through two different system boundaries. Answer the first case task, reload and resume it from My progress. |
+| [Acid–base titration](https://dmoliveira.github.io/chemistry-atlas/#/lesson/titration) | Predict the equivalence volume, then inspect each side of the crossing. Use the case to estimate the error in a reported concentration. |
+| [Infrared absorption](https://dmoliveira.github.io/chemistry-atlas/#/lesson/vibration) | Compare reduced masses and calculate a shift for carbon-13. Explain why both atoms move. |
+| [Diffusion on a grid](https://dmoliveira.github.io/chemistry-atlas/#/lesson/diffusion-grid) | Set the diffusion number to 0.60 and take one step. The sum stays at one while the minimum drops to −0.20. |
+| [Prediction coverage](https://dmoliveira.github.io/chemistry-atlas/#/lesson/domain) | Compare two policies. Calculate the average error when predictions are forced on all 200 requests. |
+
+### Lesson checks and offline update
+
+On macOS 26.4.1 with Apple silicon, Node.js 26.15.1, npm 11.21.3 and Python 3.9.6, `npm run check` passed 78 course checks, TypeScript and the production build. All 60 browser tests passed in each of Chromium, Firefox and WebKit with Playwright 1.66.1, for 180 runs with no retries. The [case test](../e2e/sessions.spec.ts) solves both tasks in every lesson at 320 pixels, checks the explanations and opens the worked response. It also checks resuming a case, writing a note and printing an unanswered case sheet.
+
+```sh
+npm run check
+npm run test:browser -- --browser=all --workers=2 --trace off --timeout=120000 --retries=0
+node scripts/measure-edition.mjs ../previous-build/dist --verify-upgrade
+```
+
+For the third command, use a separate copy of the built v1.1.0 site. The new edition `bf94ef5a0b658e4f` contains 151 offline files totalling 4,083,553 bytes. The compressed entry script is 111,644 bytes. The [loading test](../e2e/performance.spec.ts) checks that opening a lesson loads only its chapter and that searching for a case defers downloading the full lesson until the student opens it.
+
+The Chromium upgrade reused 103 of the 151 files and fetched 1,307,762 bytes. With the server blocked, it recovered an earlier note and opened a maths diagram, checkpoint, workshop, quantum lesson and 3D lab. The eight optional media files account for another 13,798,673 bytes.
+
+The first edition results below describe the earlier build.
 
 ## Review the first edition by topic
 

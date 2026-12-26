@@ -17,6 +17,7 @@ npm run dev
 | Change | Start here | What to check |
 | --- | --- | --- |
 | Lesson | `src/content/<chapter>.ts`, `schema.ts` and `glossary.ts` | Earlier refresher, worked arithmetic, pause before the final step, two independent questions with strategy hints, recall card and linked model |
+| Full session | `src/content/sessions/<chapter>.ts`, `src/content/sessions/types.ts` and `tests/sessions.test.ts` | A unique goal, an explanation, a comparison, a lab prediction, two linked tasks and a question with a worked response |
 | Reading | `src/content/chapters.ts` and [source notes](docs/sources.md) | Stable public URL, edition, section and original wording |
 | Model | `src/labs/` and `src/content/labs.ts` | Pure equations, units, a known case, limits, keyboard access and small screens |
 | Project | `src/content/projects.ts` and `scripts/notebooks.ts` | Synthetic dataset, four tasks, independent numerical check and extension |
@@ -29,6 +30,15 @@ npm run dev
 | Study records | `src/study/records.ts` | Preserve old identifiers and existing notes. Test valid and invalid backups. |
 
 Use one small branch per learning objective. Explain the assumptions in the text and cite a primary reference or a reliable textbook. Make diagrams readable without colour alone. Keep learning activities virtual, and leave real laboratory protocols out of the course. Please do not add tracking code or send student input to a remote service.
+
+### Build a session around one idea
+
+Start with the lesson ID. Add the session to the matching chapter in `src/content/sessions/` and link it from the lesson. Keep the two quick checks focused on the core idea.
+
+- Use the comparison to change one assumption or input. Show the arithmetic in the table or work one row through in the conclusion.
+- Open the linked lab. Check the exact settings, the displayed quantities and what the model leaves out. Describe the observation a student can make before reading the prediction check.
+- Give the first case task a numerical result. Use that result in a decision, a second calculation or a choice. Include a strategy hint and an explanation for each task. Derive every numerical key separately in `tests/sessions.test.ts`.
+- Ask for a written explanation, a test or a design decision. Include a worked response that shows the reasoning. Try the case at phone width, resume halfway through and check the printed questions and spoken units.
 
 ### Design a practice question
 

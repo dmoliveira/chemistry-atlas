@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 import { plans } from '../src/content/plans'
+import { byId } from '../src/content/catalogue'
 import { validPage } from '../src/study/records'
 import { readSet } from '../src/study/drills'
 import { stripe } from '../src/content/chapters'
@@ -49,6 +50,10 @@ test('README links resolve to local files and existing course destinations', () 
       const path = link.slice(prefix.length + 2).split('?')[0]
       assert.ok(menu.has(path) || validPage(path), link)
       if (path === 'practice' && link.includes('?')) assert.ok(readSet(link.split('?')[1]), link)
+      if (path.startsWith('lesson/') && link.includes('?')) {
+        assert.equal(link.split('?')[1], 'case=1')
+        assert.ok(doc.includes(byId.get(path.split('/')[1])!.caseTitle), link)
+      }
     }
   }
   assert.ok(links.includes('./public/art/banner.png'))

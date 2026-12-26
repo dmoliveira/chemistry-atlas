@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
-import { course } from '../src/content/course'
+import { byId, course } from '../src/content/course'
 import { projects } from '../src/content/projects'
 import { validPage } from '../src/study/records'
 import { readSet } from '../src/study/drills'
@@ -30,6 +30,12 @@ test('the teaching guide reaches all projects and its example links reproduce th
         readSet(query)?.map((d) => d.q.correct),
         [4, 0.7, -4, 1, 9, 2],
       )
+      continue
+    }
+    if (path.startsWith('lesson/')) {
+      assert.equal(query, 'case=1')
+      const lesson = byId.get(path.split('/')[1])!
+      assert.ok(guide.includes(lesson.session.investigation.title))
       continue
     }
     const model = models[path.split('/')[1]]

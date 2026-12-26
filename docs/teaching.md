@@ -20,6 +20,32 @@ A checkpoint samples four skills. Use a missed item to choose a discussion or a 
 
 In a later meeting, let students explain the idea without their notes, then return to the [checkpoints](https://dmoliveira.github.io/chemistry-atlas/#/checkpoints) for the other version of each unresolved skill. With three completed lessons they can select **Mix completed lessons** in the practice room. Ask which method they chose and why it fits this question.
 
+### A full session · Can two correct totals hide a bug?
+
+**Allow 45 minutes.** Use [Matter, from drops to particles](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles). The class will trace water across a boundary, then write a test for a simulator. A sheet of paper with two columns is enough for the inventory.
+
+1. **Five minutes.** Draw the drop, the air around it and the boundary of a closed container. Ask a partner to point to a molecule that has left the drop but stayed inside the container.
+2. **Ten minutes.** Work through the example and open **Compare**. Cover the last row and calculate the two totals. Ask which observation would distinguish the sealed and vented boxes if both drops ended the same size.
+3. **Ten minutes.** Open **Experiment** and record a prediction for the particle count. Switch between solid, liquid and gas. Explain one change in motion and one count that survives the change. Try both quick checks.
+4. **Fifteen minutes.** Open [A leaking cooling loop](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles?case=1). Give each partner one compartment to audit. Compute the two final counts independently, then compare their sum with the simulation. Write a test that could fail even if the total is right.
+5. **Five minutes.** Exchange tests. Try a run with the valve closed and the same phase transfers. Use the worked response to revise one test and mark the lesson complete for later recall.
+
+<details>
+<summary>Worked inventory and follow-up</summary>
+
+| Event | Liquid molecules | Vapour molecules | Total inside |
+| --- | ---: | ---: | ---: |
+| Start | 80 | 20 | 100 |
+| 18 evaporate | 62 | 38 | 100 |
+| 7 condense | 69 | 31 | 100 |
+| 4 escape | 69 | 27 | 96 |
+
+The second program reports 73 and 23. Its total passes, but the liquid count is four high and the vapour count is four low. A test for the liquid inventory can use the balance 80 − 18 + 7 = 69. With the valve closed, the expected final counts are 69 and 31. Changing only the valve should affect the vapour count alone in this model.
+
+On a later visit, use [the diffusion grid](https://dmoliveira.github.io/chemistry-atlas/#/lesson/diffusion-grid). Ask which additional test would catch a negative concentration while the total stays at one. Start from a single pulse and compare diffusion numbers 0.25 and 0.60 after one step. The centre reads 0.50 and −0.20 respectively. The second result fails a nonnegativity check.
+
+</details>
+
 ### First encounter · Count what stays the same
 
 **Allow ten minutes.** Show the first question from [Matter, from drops to particles](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles). Ask what happened to a water droplet on a warm surface. Sketch a boundary around the surface and the air above it.

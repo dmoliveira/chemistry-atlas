@@ -40,7 +40,23 @@ New to chemistry? [Follow a drop of water as it evaporates](https://dmoliveira.g
 
 Select **Begin this plan** to follow its order across lessons and projects. Home and My progress resume at the first unfinished step. Return to course order from the plan page at any time. Your completed work carries across all five plans.
 
-The [16 chapters](https://dmoliveira.github.io/chemistry-atlas/#/curriculum) progress from foundations through core chemistry, applications and advanced modelling. Each of the **96 lessons** has a step-by-step example, a question to consider before the final step, two exercises with hints and explanations, a linked lab and a recall card.
+The [16 chapters](https://dmoliveira.github.io/chemistry-atlas/#/curriculum) progress from foundations through core chemistry, applications and advanced modelling.
+
+## 📖 Work through a lesson
+
+Each of the **96 lessons** starts with a question and a goal. Follow the reasoning, pause before the final step of a worked example and compare two cases side by side. Make a prediction, open the lab in the lesson and check what changed.
+
+Try the two quick checks, then use the idea in a new situation. The **96 case studies** add **192 tasks** with hints and worked feedback. Each ends with a question to explain in your own words. Write a response in your notes before opening the worked answer.
+
+| Level | Try a case | What you will investigate |
+| --- | --- | --- |
+| Foundations | [A leaking cooling loop](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles?case=1) | Two programs agree on the number of molecules left. Which one put them in the right places? |
+| Core | [Calibrate an automatic endpoint](https://dmoliveira.github.io/chemistry-atlas/#/lesson/titration?case=1) | How much does stopping a titration one millilitre early bias the concentration estimate? |
+| Applied | [Identify an isotope shift](https://dmoliveira.github.io/chemistry-atlas/#/lesson/vibration?case=1) | Predict how replacing carbon-12 with carbon-13 shifts a model infrared band. |
+| Advanced | [Choose a time step for a finer mesh](https://dmoliveira.github.io/chemistry-atlas/#/lesson/diffusion-grid?case=1) | A solver conserves the total but produces negative concentrations. Find a stable time step. |
+| Advanced | [Audit a prediction service](https://dmoliveira.github.io/chemistry-atlas/#/lesson/domain?case=1) | Measure coverage and error when the service declines to predict an unfamiliar material family. |
+
+Search for a case by name or select **Lesson cases** in [My progress](https://dmoliveira.github.io/chemistry-atlas/#/progress) to resume your next task. Case progress records the furthest solved task. Your written explanation stays in your notes.
 
 ## 🧪 Predict, explore and apply
 
@@ -92,7 +108,7 @@ Before travelling, open [Films & audio](https://dmoliveira.github.io/chemistry-a
 
 ## 🎓 Teach a class
 
-The [teaching guide](docs/teaching.md) includes a first lesson on counting atoms, a numerical debugging exercise, a 20-minute wafer-coating exercise, a 50-minute sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric.
+The [teaching guide](docs/teaching.md) includes a full session on a leaking cooling loop, a numerical debugging exercise, a 20-minute wafer-coating exercise, a 50-minute sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric.
 
 ## 💬 Learn with others
 
@@ -121,7 +137,7 @@ npm run test:browser
 
 React and TypeScript provide the reader. SVG and Canvas draw the models. Vite builds a static site in `dist/`. [GitHub Actions](.github/workflows/pages.yml) checks the course, notebooks, models and browser behaviour before publishing the main branch to GitHub Pages.
 
-[Release notes for v1.1.0](docs/learning-review.md) · [First edition by topic](docs/validation.md#review-the-first-edition-by-topic) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
+[Lesson review and checks](docs/validation.md#expanded-lessons) · [Release notes for v1.1.0](docs/learning-review.md) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
 
 ## 💛 Support the course
 
