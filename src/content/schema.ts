@@ -11,7 +11,12 @@ export type Lesson = {
   ask: string
   idea: string
   rule: string
+  /** Earlier lesson for a targeted refresher. Only the first lesson has no predecessor. */
+  revisit?: string
+  /** Ask just before revealing the final step of the example. */
+  pause: string
   worked: string[]
+  hints: [string, string]
   connection: string
   checks: [Question, Question]
   recall: [string, string]

@@ -6,6 +6,9 @@ export const bonds: Lesson[] = [
     ask: 'Why does copper conduct as a solid while crystalline table salt needs mobile ions?',
     idea: 'A bond forms when attractions lower the energy enough to offset repulsions. An ionic solid is held together by attractions between oppositely charged ions throughout a lattice. A covalent bond concentrates shared electron density between nuclei. In a metal, electrons can occupy states extending through the solid. Real materials often combine these descriptions.\n\nFor steady conduction, charges must be able to move. In solid salt the ions occupy lattice sites. Dissolving the salt frees them to move through water. In copper, mobile electronic carriers can move even while the metal atoms stay near their sites.',
     rule: 'A neutral formula unit has total ionic charge zero.',
+    revisit: 'identity',
+    pause:
+      'How would you write this ratio in a formula? Why would counting individual molecules of this crystal be misleading?',
     worked: [
       'Magnesium ions carry +2 and chloride ions carry −1. Start with one magnesium ion.',
       'Two chloride ions balance that positive charge. The smallest neutral ratio is one to two.',
@@ -13,6 +16,10 @@ export const bonds: Lesson[] = [
     ],
     connection:
       'When selecting a substrate for an electrical contact, distinguish mobile electrons from mobile ions. Either can carry current, but they respond differently to an electrode interface.',
+    hints: [
+      'Add the positive charges first. Each oxide ion cancels two positive units.',
+      'For a current you need charged particles free to move. Picture what happens to a salt lattice in water.',
+    ],
     checks: [
       number(
         'How many O²⁻ ions balance two Al³⁺ ions?',
@@ -40,13 +47,20 @@ export const bonds: Lesson[] = [
     ask: 'How can you check a molecular drawing before worrying about its shape?',
     idea: 'A Lewis structure accounts for valence electrons. Sum the contributions from the atoms, add an electron for each negative charge and subtract one for each positive charge. Spend two electrons per single bond. Place lone pairs to complete outer shells and revisit the central atom.\n\nHydrogen needs only two electrons. Carbon, nitrogen and oxygen often follow the octet rule in stable molecules. If a central carbon still lacks an octet, a neighbouring lone pair can become a shared pair. Odd-electron species and electron-deficient compounds require other patterns.',
     rule: 'One bond line represents two shared electrons.',
+    revisit: 'configuration',
+    pause:
+      'Carbon is short of an octet. Can a pair already in your drawing serve two atoms without adding electrons?',
     worked: [
-      'For CO₂, count 4 + 2 × 6 = 16 valence electrons. Start with O–C–O.',
+      'For CO₂, carbon supplies four outer electrons and each oxygen supplies six. Count 4 + 2 × 6 = 16 valence electrons. Start with O–C–O.',
       'Two bonds cost four electrons. Give each oxygen three lone pairs. All 16 are assigned but carbon sees only four.',
       'Convert one lone pair on each oxygen to a bonding pair. O=C=O gives each atom eight electrons around it.',
     ],
     connection:
       'A molecular graph stores bond order on each edge. An editor can flag a five-bond neutral carbon by summing incident bond orders before exporting a structure.',
+    hints: [
+      'Each hydrogen contributes one valence electron. Look up oxygen’s group and add its contribution once.',
+      'After drawing both single bonds, subtract the electrons in them from the total. Group the remainder into pairs.',
+    ],
     checks: [
       number(
         'How many valence electrons are in neutral H₂O?',
@@ -72,6 +86,9 @@ export const bonds: Lesson[] = [
     ask: 'When two valid drawings disagree about a double bond, which should a program store?',
     idea: 'Formal charge allocates half of every bonding pair to each participating atom. Subtract that allocation and all nonbonding electrons from the free atom’s valence count. Formal charges must sum to the total charge. They are bookkeeping quantities and need not match measured partial charges.\n\nEquivalent Lewis drawings that move only electrons can describe a delocalised structure. Such resonance contributors are ways to represent a single electronic state. The atoms do not jump back and forth between separate structures.',
     rule: 'Formal charge = valence electrons − nonbonding electrons − sum of bond orders',
+    revisit: 'lewis',
+    pause:
+      'If the three oxygen labels trade places, what stays unchanged in both the drawing and the real ion?',
     worked: [
       'In one carbonate drawing, CO₃²⁻ has a central carbon with one double and two single C–O bonds. Carbon has formal charge 4 − 0 − 4 = 0.',
       'The double-bonded oxygen has 6 − 4 − 2 = 0. Each singly bonded oxygen has 6 − 6 − 1 = −1.',
@@ -79,6 +96,10 @@ export const bonds: Lesson[] = [
     ],
     connection:
       'Two strings can encode equivalent resonance drawings. Normalise the representation before counting unique structures or splitting a data set.',
+    hints: [
+      'Begin with the five valence electrons of a free nitrogen atom. Assign one electron from each single bond to nitrogen.',
+      'Imagine pinning all nuclei to the page. Which marks can you move while keeping the ion and its total charge the same?',
+    ],
     checks: [
       number(
         'Nitrogen in NH₄⁺ has four single bonds and no lone pairs. What is its formal charge?',
@@ -105,6 +126,9 @@ export const bonds: Lesson[] = [
     ask: 'Why is water bent while carbon dioxide is straight?',
     idea: 'The valence shell electron pair repulsion model, VSEPR, places regions of electron density around a central atom as far apart as possible. Count each bonded direction once, even if it contains a double or triple bond. Count each lone pair as another region.\n\nTwo regions prefer a line. Three favour a flat triangle and four favour a tetrahedron. Molecular shape names describe atom positions. A lone pair still occupies space and can compress the angle between bonds. The model predicts approximate geometry, especially for small main-group molecules.',
     rule: '2 regions → 180°     ·     3 → 120°     ·     4 → about 109.5°',
+    revisit: 'lewis',
+    pause:
+      'Hide the lone pairs in the water drawing. Do the directions to the two visible atoms form a straight line?',
     worked: [
       'For CO₂, carbon has two double bonds and no lone pairs. Its two regions give a linear molecule.',
       'For H₂O, oxygen has two bonds and two lone pairs. The four regions have approximately tetrahedral directions.',
@@ -112,6 +136,10 @@ export const bonds: Lesson[] = [
     ],
     connection:
       'To measure a bond angle from coordinates, form two vectors starting at the central atom. Divide their dot product by the product of their lengths and take the inverse cosine.',
+    hints: [
+      'Count directions of bonding electron density and add a region for each lone pair on the central atom.',
+      'Count outer atoms first. Four electron regions can include a lone pair, which does not appear as an outer atom.',
+    ],
     checks: [
       number(
         'How many regions surround nitrogen in NH₃, with three bonds and one lone pair?',
@@ -138,6 +166,9 @@ export const bonds: Lesson[] = [
     ask: 'Can a molecule contain polar bonds but have no net dipole?',
     idea: 'When atoms attract shared electrons unequally, a bond has partial charges. A chemistry dipole arrow points towards the more electronegative end and has a crossed tail at the positive end. To predict a molecular dipole qualitatively, combine the directed contributions in three dimensions.\n\nSymmetry may force exact cancellation. A molecular dipole is a property of the whole charge distribution, so tabulated bond values only approximate it. Bond angles, lone pairs and the surrounding medium matter.',
     rule: 'Equal and opposite vectors sum to zero.',
+    revisit: 'geometry',
+    pause:
+      'Picture the two O–H arrows head-to-tail. Which components cancel and which point the same way?',
     worked: [
       'Draw the C=O arrows from carbon towards each oxygen in linear CO₂. They have equal lengths and opposite directions.',
       'Now draw both O–H arrows towards oxygen in bent water. Components across the molecule cancel.',
@@ -145,6 +176,10 @@ export const bonds: Lesson[] = [
     ],
     connection:
       'In a graphics engine, rotating a neutral molecule rotates its dipole vector but preserves its magnitude. That gives a useful test for a coordinate transformation.',
+    hints: [
+      'Draw each molecule’s shape. Look for bond arrows that cannot cancel by symmetry.',
+      'Walk three steps in one direction and the same distance back. Measure the displacement from your starting point.',
+    ],
     checks: [
       choice(
         'Which molecule has a permanent dipole?',
@@ -171,6 +206,9 @@ export const bonds: Lesson[] = [
     ask: 'Why does liquid water resist evaporation more than its small size might suggest?',
     idea: 'Every atom and molecule exhibits London dispersion attractions from fluctuating electron distributions. More easily distorted electron clouds often produce stronger dispersion. Permanent dipoles can also attract in favourable orientations. Hydrogen bonding is especially important when a hydrogen attached to oxygen, nitrogen or fluorine approaches a suitable electron-rich site.\n\nBoiling separates molecules from their neighbours. It generally leaves the internal covalent skeleton intact. At a fixed pressure, stronger cohesive attractions often raise boiling temperature when comparing otherwise similar substances.',
     rule: 'Boiling occurs when the equilibrium vapour pressure reaches the external pressure.',
+    revisit: 'polarity',
+    pause:
+      'Only one of these molecules has a hydrogen bonded directly to oxygen. How might that affect boiling?',
     worked: [
       'Ethanol and dimethyl ether have formula C₂H₆O and the same molar mass.',
       'Ethanol has an O–H group, which can donate a hydrogen bond. Ether oxygen can accept one, but a pure dimethyl ether sample lacks O–H donors.',
@@ -178,6 +216,10 @@ export const bonds: Lesson[] = [
     ],
     connection:
       'An interaction model that only uses molar mass gives both isomers the same prediction. A hydrogen-bond donor feature supplies missing structural information.',
+    hints: [
+      'Even a neutral atom with a spherical average electron cloud has momentary fluctuations. Consider the effect on its neighbour.',
+      'Which change separates neighbouring molecules while leaving the atoms within each molecule connected?',
+    ],
     checks: [
       choice(
         'Which attraction is present even between two argon atoms?',

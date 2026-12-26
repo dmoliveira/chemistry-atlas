@@ -6,6 +6,9 @@ export const data: Lesson[] = [
     ask: 'Two files report a boiling point of 100 and 373.15. Is either one wrong?',
     idea: 'A property record needs a chemical identity, measured quantity, units, conditions, method and source. Temperature values can refer to different scales and boiling temperatures depend on pressure. Two records with the same formula may also describe different isomers. Keep original values alongside normalised fields.\n\nDistinguish missing observations, below-detection results and numerical zero. Treat repeated measurements as related evidence. A reliable join uses stable identifiers plus relevant conditions and flags ambiguous matches for review.',
     rule: 'A measurement belongs to a particular substance, method and set of conditions.',
+    revisit: 'isomers',
+    pause:
+      'Matching converted temperatures is only one check. Which original details would you retain to audit the comparison?',
     worked: [
       'One record gives 100.00 °C and another gives 373.15 K. Convert the first by adding 273.15.',
       'The numbers now match. Verify compound identity, pressure, method and precision before merging anything.',
@@ -13,6 +16,10 @@ export const data: Lesson[] = [
     ],
     connection:
       'Use a typed schema with a unit field or unit-specific column names. Add tests for unsupported units, duplicate identifiers and measurements recorded only as upper limits.',
+    hints: [
+      'The freezing point of water at ordinary pressure is near 0 °C, or 273.15 K. The step size is the same on the two scales.',
+      'Think back to ethanol and dimethyl ether. Does counting atoms tell you which atoms are connected?',
+    ],
     checks: [
       number(
         'Convert 25.00 °C to kelvin.',
@@ -40,6 +47,9 @@ export const data: Lesson[] = [
     ask: 'What molecular information survives when a graph becomes a vector?',
     idea: 'A descriptor turns a chemical structure into a number. Examples include molar mass, count of heavy atoms and number of hydrogen-bond donors. A binary fingerprint records the presence of chosen structural patterns. Distinct structures can share the same descriptor vector. The representation sets a ceiling on what the model can distinguish.\n\nFor binary fingerprints the Tanimoto similarity counts shared active bits divided by the number active in either vector. A value of one means the chosen bit sets match. Collisions and omitted features can still hide structural differences.',
     rule: 'T(A,B) = |A ∩ B| / |A ∪ B| for a nonempty union',
+    revisit: 'schema',
+    pause:
+      'Could a different descriptor distinguish two molecules with the same fingerprint? Name a chemical detail it could encode.',
     worked: [
       'Let A activate bits {1, 2, 5, 8} and B activate {2, 5, 7}.',
       'Their intersection contains two bits and the union contains five. The similarity is 2 / 5 = 0.40.',
@@ -47,6 +57,10 @@ export const data: Lesson[] = [
     ],
     connection:
       'Test features for invariance to atom renumbering and rigid rotation when the target is a scalar molecular property. Decide explicitly how to handle two empty bit sets.',
+    hints: [
+      'The denominator is already the union. Avoid counting the shared bits a second time.',
+      'Draw the bonds around the oxygen in each structure. Which descriptor records that local difference?',
+    ],
     checks: [
       number(
         'Two fingerprints share 3 active bits out of 6 in their union. What is their Tanimoto similarity?',
@@ -72,8 +86,11 @@ export const data: Lesson[] = [
     id: 'split',
     title: 'Splitting by chemical family',
     ask: 'A model scores well on a random split. Will it predict a new family of compounds?',
-    idea: 'The split defines the question. A random row split may place repeats of one molecule in training and test. A group split by identity probes unseen molecules. Holding out entire structural families can pose a harder extrapolation task. A time split tests future observations under historical training.\n\nChoose a split resembling the intended use. Fit scalers, feature selectors and imputation on training records within each fold. Use validation data to choose settings and reserve an untouched test set for a final comparison.',
+    idea: 'Imagine a spreadsheet with several measurements for each molecule. Training data fit the model. Validation data help choose settings. A final test estimates performance after those decisions are fixed. Allowing test information to influence a decision is a form of leakage.\n\nThe split defines the question. A random row split may place repeats of one molecule in training and test. A group split by identity probes unseen molecules. Holding out entire structural families can pose a harder extrapolation task. A time split tests future observations under historical training.\n\nChoose a split resembling the intended use. Fit scalers, feature selectors and imputation on training records within each fold. Use validation data to choose settings and reserve an untouched test set for a final comparison.',
     rule: 'For disjoint groups     groups(train) ∩ groups(test) = ∅',
+    revisit: 'schema',
+    pause:
+      'When every molecule has five repeats, how many genuinely new molecular identities support the test score?',
     worked: [
       'There are 100 measurements from 20 molecules with five repeats each. A row shuffle can put the same molecule on both sides.',
       'Hold out four whole molecules. This gives 20 test rows and 80 training rows with no shared identity.',
@@ -81,6 +98,10 @@ export const data: Lesson[] = [
     ],
     connection:
       'Persist group IDs and a split manifest. Compare candidate models on exactly the same test records, preprocessing rules and metric definitions.',
+    hints: [
+      'Count only the held-out identities. Include every repeat of each one on the same side of the split.',
+      'Imagine a new molecule arriving tomorrow. Which observations would already have been available when you fitted the preprocessing?',
+    ],
     checks: [
       number(
         'A data set contains 30 molecules with 3 readings each. How many test rows come from holding out 6 entire molecules?',
@@ -107,6 +128,9 @@ export const data: Lesson[] = [
     ask: 'How much does a fitted line improve on predicting one constant?',
     idea: 'A baseline gives a meaningful reference score. The training mean minimises squared training error among constant predictions. The training median minimises absolute training error. Choose the loss before comparing models. A physically motivated approximation can be a more demanding baseline.\n\nFor a simple least-squares line, the slope is the sum of paired centred products divided by the sum of squared centred inputs. The intercept passes the line through the two means. If all inputs are identical the slope is unidentified.',
     rule: 'm = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²     ·     b = ȳ − m x̄',
+    revisit: 'split',
+    pause:
+      'How could you tell whether a fitted slope adds value over the constant prediction? Choose data outside the fit.',
     worked: [
       'Use calibration points (1, 3), (2, 5) and (3, 7). The input and output means are 2 and 5.',
       'The centred product sum is 4 and squared input sum is 2. The line is y = 2x + 1.',
@@ -114,6 +138,10 @@ export const data: Lesson[] = [
     ],
     connection:
       'Include the baseline in the same evaluation function. A one-feature regression can be inspected by plotting the fitted line, observed points and residuals side by side.',
+    hints: [
+      'Multiply the new input by the slope before adding the constant intercept.',
+      'Move a constant prediction a little to the right. For absolute loss the number of observations to either side determines the change.',
+    ],
     checks: [
       number(
         'For y = 1.5x + 2, what is the prediction at x = 4?',
@@ -138,8 +166,11 @@ export const data: Lesson[] = [
     id: 'metrics',
     title: 'Error metrics & residuals',
     ask: 'Two models have the same average absolute error. Can one still make much larger mistakes?',
-    idea: 'A residual compares prediction and observation. Here use predicted minus observed, so positive means overprediction. Mean absolute error treats deviations linearly. Root mean squared error gives larger deviations extra influence and returns to the target units. A mean signed error can conceal cancellation.\n\nInspect residuals by chemical family, target range, source and date. Systematic patterns can indicate missing chemistry or a change in measurement protocol. Small groups need uncertainty estimates, ideally resampled at the level of independent units.',
+    idea: 'To judge predictions on boiling temperatures, put predictions and observations on the same scale and pair them by sample. A residual compares prediction and observation. Here use predicted minus observed, so positive means overprediction. Mean absolute error treats deviations linearly. Root mean squared error gives larger deviations extra influence and returns to the target units. A mean signed error can conceal cancellation.\n\nInspect residuals by chemical family, target range, source and date. Systematic patterns can indicate missing chemistry or a change in measurement protocol. Small groups need uncertainty estimates, ideally resampled at the level of independent units.',
     rule: 'MAE = mean(|e|)     ·     RMSE = √mean(e²)',
+    revisit: 'baseline',
+    pause:
+      'Redistribute the same total absolute error into one large miss. Which score will penalise that more?',
     worked: [
       'For errors −2, 0 and +2 K, signed mean error is zero. MAE is 4/3 ≈ 1.33 K.',
       'The squared errors sum to eight. RMSE is √(8/3) ≈ 1.63 K.',
@@ -147,6 +178,10 @@ export const data: Lesson[] = [
     ],
     connection:
       'An evaluation report should include units, sample count, per-group results and a residual plot. Never compare MAE in kelvin directly with a score calculated on a logarithmic target.',
+    hints: [
+      'For each pair take the distance between prediction and observation. Average the distances, keeping both cases.',
+      'Square each error before taking their mean. Only then undo the square with a root.',
+    ],
     checks: [
       number(
         'Predicted values are 4 and 10. Observations are 1 and 9. What is MAE?',
@@ -165,8 +200,11 @@ export const data: Lesson[] = [
     id: 'domain',
     title: 'Knowing when to abstain',
     ask: 'How should a model respond to a new molecule far outside the training set?',
-    idea: 'An applicability domain describes the region where you have evidence for a model’s use. Check whether features, conditions and chemical families resemble training examples. A distance or similarity threshold is a warning heuristic. Validate it on known held-out results. Close neighbours can have quite different properties.\n\nAn abstaining model trades coverage for error on the accepted set. Report both and look at the rejected group. Choose a threshold on validation data, then evaluate it once on untouched examples. Attach a reason to each rejection so a person can inspect the limitation.',
+    idea: 'An applicability domain describes the region where you have evidence for a model’s use. Check whether features, conditions and chemical families resemble training examples. A distance or similarity threshold is a warning heuristic. Choose the threshold using validation data, then freeze it. Measure coverage and error together on a separate final test set. Close neighbours can have quite different properties.\n\nAn abstaining model trades coverage for error on the accepted set. Report both and look at the rejected group. Choose a threshold on validation data, then evaluate it once on untouched examples. Attach a reason to each rejection so a person can inspect the limitation.',
     rule: 'Coverage = accepted predictions / eligible examples',
+    revisit: 'metrics',
+    pause:
+      'If you require an answer for every case, how should you combine errors from two groups of different sizes?',
     worked: [
       'A model is offered 200 test molecules and accepts 150. Its coverage is 75%.',
       'Accepted cases have MAE 2 K. A retrospective audit of the 50 rejected cases gives MAE 10 K if predictions are forced.',
@@ -174,6 +212,10 @@ export const data: Lesson[] = [
     ],
     connection:
       'Return a structured result with prediction, units, domain checks, model version and a reason for abstention. Log missing data separately from out-of-domain inputs. Publish a small model card with failure examples.',
+    hints: [
+      'Begin with the eligible population. Remove the declined cases before computing the percentage served.',
+      'The threshold is a tunable choice. Which partition can support tuning while keeping a final independent assessment?',
+    ],
     checks: [
       number(
         'A model declines 24 of 120 eligible samples. What percentage does it cover?',

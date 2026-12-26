@@ -113,3 +113,20 @@ test('each compact rule has a distinct plain-language explanation', () => {
     assert.doesNotMatch(text, /[=≈⇌⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻₀-₉]/, lesson.id)
   }
 })
+
+test('every example invites reasoning, every check has a specific hint and refreshers only point back', () => {
+  const seen = new Set<string>()
+  const guidance = new Set<string>()
+  for (const l of lessons) {
+    if (seen.size) assert.ok(l.revisit && seen.has(l.revisit), l.id)
+    else assert.equal(l.revisit, undefined)
+    assert.equal(l.hints.length, l.checks.length)
+    for (const text of [l.pause, ...l.hints]) {
+      assert.ok(text.length > 40 && !guidance.has(text), l.id)
+      assert.ok(!l.checks.some((q) => text === q.why), l.id)
+      guidance.add(text)
+    }
+    seen.add(l.id)
+  }
+  assert.equal(guidance.size, 288)
+})

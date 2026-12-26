@@ -6,6 +6,8 @@ export const acids: Lesson[] = [
     ask: 'How can the same water molecule play either role in a proton transfer?',
     idea: 'In the Brønsted–Lowry model an acid donates a proton and a base accepts one. What remains after an acid donates is its conjugate base. Adding a proton to a base produces its conjugate acid. Conjugate partners differ by one H⁺, so both atom count and charge change.\n\nWater can accept a proton to become hydronium, H₃O⁺, or donate one to become hydroxide, OH⁻. The other participant helps determine which role dominates. In aqueous equations H⁺ often abbreviates the hydrated proton.',
     rule: 'HA + H₂O ⇌ H₃O⁺ + A⁻',
+    revisit: 'bond-types',
+    pause: 'If the water donates a proton, how must its charge change for total charge to balance?',
     worked: [
       'In NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, ammonia gains H⁺ and acts as a base.',
       'Water donates H⁺ and acts as an acid. The pairs are NH₄⁺/NH₃ and H₂O/OH⁻.',
@@ -13,6 +15,10 @@ export const acids: Lesson[] = [
     ],
     connection:
       'A program that enumerates protonation states must update the charge alongside the hydrogen count. Keeping the old charge silently breaks both electrostatic energy and mass spectra.',
+    hints: [
+      'Remove one H⁺. Track both the hydrogen count and the change in charge of the remaining species.',
+      'Add one proton to water. Count the new hydrogens and update the charge before matching the formula.',
+    ],
     checks: [
       choice(
         'What is the conjugate base of HCO₃⁻?',
@@ -35,8 +41,10 @@ export const acids: Lesson[] = [
     id: 'ph',
     title: 'Reading the pH scale',
     ask: 'What does a two-unit drop in pH actually measure?',
-    idea: 'The pH is the negative base-ten logarithm of hydrogen ion activity. Activity is dimensionless. For a dilute ideal solution, use the numerical hydronium concentration in mol/L as an approximation. A lower pH corresponds to greater hydrogen ion activity.\n\nAt 25 °C the water ion product Kw is about 10⁻¹⁴. This gives pH + pOH ≈ 14. Neutrality means equal activities of hydronium and hydroxide in the usual model. Its pH changes with temperature. Concentrated solutions need activity corrections.',
+    idea: 'The pH is the negative base-ten logarithm of hydrogen ion activity. Activity is dimensionless. For a dilute ideal solution, use the numerical hydronium concentration in mol/L as an approximation. A lower pH corresponds to greater hydrogen ion activity.\n\nA base-ten logarithm answers a question. What power of ten gives this value? For 0.001 the exponent is minus three. The leading minus sign in the pH definition changes that to positive three. Moving down one pH unit multiplies activity by ten. Moving down two units multiplies it by a hundred.\n\nAt 25 °C the water ion product Kw is about 10⁻¹⁴. This gives pH + pOH ≈ 14. Neutrality means equal activities of hydronium and hydroxide in the usual model. Its pH changes with temperature. Concentrated solutions need activity corrections.',
     rule: 'pH = −log₁₀ a(H⁺)     ·     a(H⁺) = 10⁻ᵖᴴ',
+    revisit: 'molarity',
+    pause: 'Would tenfold dilution change this pH by ten units or one? Predict the direction as well.',
     worked: [
       'A dilute solution has [H₃O⁺] = 2.0 × 10⁻⁴ M. Split the logarithm into log₁₀ 2 and −4.',
       'The pH is 4 − 0.301 = 3.699, about 3.70.',
@@ -44,6 +52,10 @@ export const acids: Lesson[] = [
     ],
     connection:
       'A pH sensor signal is logarithmic in activity. An average of pH readings represents a geometric mean of activities. Mixing solutions can also cause reactions, so a simple average rarely predicts the result.',
+    hints: [
+      'The base-ten logarithm of a power of ten is its exponent. Remember the sign in front of the logarithm.',
+      'Each one-unit drop in pH multiplies the activity by ten. Count the steps and combine their factors.',
+    ],
     checks: [
       number(
         'Estimate pH for [H₃O⁺] = 10⁻⁵ mol/L under dilute ideal conditions.',
@@ -69,6 +81,9 @@ export const acids: Lesson[] = [
     ask: 'Can a weak acid produce a lower pH than a much more dilute strong acid?',
     idea: 'Acid strength describes the position of a proton-transfer equilibrium in a particular solvent. A strong acid transfers its proton nearly completely in dilute water. A weak acid reaches equilibrium with an appreciable amount of unreacted acid. Concentration describes how much was introduced per volume. These are independent ideas.\n\nFor weak HA at initial concentration C, set x equal to the concentration dissociated. Ignoring background ions and approximating activities with concentrations gives Kₐ ≈ x²/(C−x) using molar numerical values. Check that x is small relative to C before dropping it from the denominator.',
     rule: 'When x ≪ C and water contributes negligibly, x ≈ √(Kₐ C).',
+    revisit: 'ph',
+    pause:
+      'A second sample is a strong acid at only 0.00010 M. Does the stronger acid necessarily give the lower pH?',
     worked: [
       'Let Kₐ = 1.0 × 10⁻⁵ and C = 0.10 M. The square-root estimate is 0.0010 M.',
       'This is only 1% of the original amount, so neglecting x in C−x is reasonable. The estimated pH is 3.00.',
@@ -76,6 +91,10 @@ export const acids: Lesson[] = [
     ],
     connection:
       'Use a cheap approximation as a first guess. Compare its predicted dissociation fraction with the allowed error, then solve the full equation if needed.',
+    hints: [
+      'Look for an equilibrium property of the acid in its solvent that persists when you change sample size.',
+      'Multiply the numerical values of Kₐ and C in the stated convention. Take a square root, then compare with C.',
+    ],
     checks: [
       choice(
         'Which parameter describes acid strength at fixed conditions?',
@@ -104,6 +123,9 @@ export const acids: Lesson[] = [
     ask: 'Why can two solutions have the same pH but respond differently to added acid?',
     idea: 'A buffer contains appreciable amounts of a weak acid and its conjugate base. Added strong acid consumes some conjugate base. Added strong base consumes some weak acid. The ratio of the two components changes gradually while both inventories remain large compared with the addition.\n\nThe Henderson–Hasselbalch relationship follows from the acid equilibrium. In dilute buffer calculations use concentration ratios, or mole ratios in a common final volume. Apply neutralisation first. When a component runs out the simple buffer estimate fails.',
     rule: 'pH ≈ pKₐ + log₁₀([A⁻] / [HA])',
+    revisit: 'strength',
+    pause:
+      'After the added acid is consumed, is the base-to-acid ratio above or below one? Which side of pKₐ follows?',
     worked: [
       'A buffer starts with 10 mmol A⁻ and 10 mmol HA, pKₐ = 4.76. The ratio is one and pH ≈ 4.76.',
       'In the model, 2 mmol of added strong acid convert 2 mmol A⁻ into HA. The new ratio is 8 / 12.',
@@ -111,6 +133,10 @@ export const acids: Lesson[] = [
     ],
     connection:
       'A control algorithm needs both the measured pH and an estimate of buffer capacity. The same correction applied to two different inventories can produce very different responses.',
+    hints: [
+      'Find the base-ten logarithm of the base-to-acid ratio. Apply that signed offset to pKₐ.',
+      'Imagine converting the same number of base particles into acid in each sample. Which ratio moves less?',
+    ],
     checks: [
       number(
         'A buffer has pKₐ = 6.2 and a base-to-acid ratio of 10. Estimate pH.',
@@ -139,6 +165,9 @@ export const acids: Lesson[] = [
     ask: 'Why can one small step in added volume create a large jump in pH?',
     idea: 'In a strong monoprotic acid and strong base model, each hydroxide consumes one hydronium. Before equivalence the excess acid determines pH. At equivalence, ideal spectator ions leave water to set the pH. Beyond equivalence use the excess base to calculate pOH. Include the total mixed volume in both outer regions.\n\nAn indicator endpoint is an observed colour change. An equivalence point is a stoichiometric condition. They can differ. Weak acid titrations have additional equilibria and can reach equivalence above pH seven at 25 °C.',
     rule: 'For 1:1 neutralisation at equivalence     cₐVₐ = cᵦVᵦ',
+    revisit: 'limiting',
+    pause:
+      'Use the excess amount to decide what sets the pH exactly at the meeting point in this strong pair.',
     worked: [
       'A virtual sample contains 25.0 mL of 0.10 M strong acid. Its amount is 2.50 mmol.',
       'With 20.0 mL of 0.10 M strong base added, excess acid is 0.50 mmol in 45.0 mL. The pH is about 1.95.',
@@ -146,6 +175,10 @@ export const acids: Lesson[] = [
     ],
     connection:
       'Adaptive sampling can use smaller virtual volume increments near a steep slope. Estimate the derivative with adjacent data and check how the inferred endpoint changes when the grid is refined.',
+    hints: [
+      'Convert the initial acid volume to mmol using the given molarity. How many mL of base supply the same mmol?',
+      'Draw a balance of the two reacting ions. After they cancel in pairs, which one remains unpaired?',
+    ],
     checks: [
       number(
         'How many mL of 0.20 M base reach equivalence with 30 mL of 0.10 M monoprotic acid in a 1:1 reaction?',
@@ -172,6 +205,9 @@ export const acids: Lesson[] = [
     ask: 'Will a clear solution stay clear when a second dissolved salt is present?',
     idea: 'A sparingly soluble solid in contact with a saturated solution establishes a dissolution equilibrium. Its solubility product Kₛₚ contains the dissolved ion activities raised to stoichiometric powers. Use the current ion product Q to test for supersaturation.\n\nIf Q exceeds Kₛₚ, precipitation is thermodynamically favoured. Forming the first stable solid cluster can still take time. If Q is smaller, more of an available solid can dissolve. A common ion can lower the equilibrium amount that dissolves.',
     rule: 'For MX₂(s) ⇌ M²⁺ + 2X⁻     Kₛₚ = a(M²⁺) a(X⁻)²',
+    revisit: 'solubility',
+    pause:
+      'How many powers of s appear in the expression? Choose the inverse operation that will recover s.',
     worked: [
       'A hypothetical MX₂ solid dissolves in pure water with molar solubility s. The ion concentrations are s and 2s.',
       'Under a dilute approximation, Kₛₚ ≈ s(2s)² = 4s³ with s expressed numerically in mol/L.',
@@ -179,6 +215,10 @@ export const acids: Lesson[] = [
     ],
     connection:
       'Scale in cooling channels changes heat transfer. Track an ion product alongside temperature and concentration. Supersaturation flags a possibility, while deposits depend on kinetic and surface effects.',
+    hints: [
+      'Each formula unit releases one of each ion. Express both concentrations as s, then multiply them in the dilute approximation.',
+      'If the ion product is too large, which process could reduce the dissolved ion activities?',
+    ],
     checks: [
       number(
         'For a 1:1 salt MX with Kₛₚ = 10⁻⁸, estimate its molar solubility in pure water.',

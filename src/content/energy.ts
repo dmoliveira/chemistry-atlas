@@ -6,6 +6,8 @@ export const energy: Lesson[] = [
     ask: 'A chip and its heat sink reach the same temperature. Will they cool by the same amount if each loses ten joules?',
     idea: 'Temperature helps predict the direction of heat transfer. Heat is energy crossing a boundary because of a temperature difference. A sample’s heat capacity tells us how much energy changes its temperature by one kelvin along a specified process. Divide by mass to obtain specific heat capacity.\n\nFor a modest temperature range with no phase change, treat the specific heat as constant. Give q a positive sign for heat received by the sample. A temperature difference of one kelvin has the same size as a difference of one degree Celsius.',
     rule: 'q = mcΔT     ·     ΔT = Tfinal − Tinitial',
+    revisit: 'units',
+    pause: 'If you shared that heat between two such blocks, what would happen to the temperature rise?',
     worked: [
       'A 50 g aluminium block with c ≈ 0.90 J/(g·K) absorbs 450 J with negligible losses.',
       'The heat capacity is 50 × 0.90 = 45 J/K.',
@@ -13,6 +15,10 @@ export const energy: Lesson[] = [
     ],
     connection:
       'A 5 W chip supplies 5 J every second. Estimate an initial temperature slope from power divided by heat capacity. Over longer times a heat-loss term becomes essential.',
+    hints: [
+      'Multiply the specific heat by the mass for the energy needed per kelvin. Then account for the full temperature rise.',
+      'Decide whether the object warms or cools. Divide its signed heat input by its heat capacity in J/K.',
+    ],
     checks: [
       number(
         'How much heat raises 100 g of material with c = 2 J/(g·K) by 3 K?',
@@ -38,6 +44,9 @@ export const energy: Lesson[] = [
     ask: 'Can a gas cool while receiving heat?',
     idea: 'Internal energy includes microscopic motion and interactions. For a closed system with no change in bulk kinetic or gravitational energy, its change equals the energy crossing as heat plus work. Here work done on the system is positive. Other disciplines may use positive work out, so state the convention.\n\nA gas that expands against an external pressure transfers energy to its surroundings. With a constant external pressure, pressure–volume work follows directly from the volume change. The final internal energy depends on the state, while the split into heat and work depends on the path.',
     rule: 'ΔU = q + w     ·     w = −Pext ΔV     ·     1 kPa·L = 1 J',
+    revisit: 'heat',
+    pause:
+      'Which transfer is larger, the energy entering as heat or the energy leaving as work? Predict the sign of ΔU.',
     worked: [
       'A gas absorbs 100 J and expands by 2 L against 75 kPa.',
       'The expansion work on the gas is −75 × 2 = −150 J.',
@@ -45,6 +54,10 @@ export const energy: Lesson[] = [
     ],
     connection:
       'At each simulation step, calculate an energy residual from the new state and the recorded transfers. A growing residual often reveals a sign error or missing flux.',
+    hints: [
+      'Draw a boundary around the system. Assign a positive sign to energy crossing inward and a negative sign to energy leaving.',
+      'Compression means final volume minus initial volume is negative. Include the minus sign in −PΔV. One kPa·L equals one joule.',
+    ],
     checks: [
       number(
         'A system receives 80 J of work and loses 30 J as heat. What is ΔU?',
@@ -71,6 +84,9 @@ export const energy: Lesson[] = [
     ask: 'Can two measured energy changes give a third one that is hard to measure?',
     idea: 'Enthalpy H combines internal energy with the product of pressure and volume. For a closed system at constant pressure with only pressure–volume work, the heat absorbed equals the enthalpy change. A negative value means heat leaves the system.\n\nEnthalpy is a state function. Hess’s law lets you add equations and their enthalpy changes as long as temperatures, pressures and physical states are consistent. Reversing a reaction changes the sign. Scaling its coefficients scales its energy change.',
     rule: 'H = U + PV     ·     ΔH(A → C) = ΔH(A → B) + ΔH(B → C)',
+    revisit: 'first-law',
+    pause:
+      'Which intermediate should cancel when the two paths are added? Predict the sign before summing.',
     worked: [
       'A model has ΔH(A → B) = −40 kJ/mol and ΔH(C → B) = −15 kJ/mol for one-to-one changes.',
       'Reverse the second step to obtain B → C, with ΔH = +15 kJ/mol.',
@@ -78,6 +94,10 @@ export const energy: Lesson[] = [
     ],
     connection:
       'A network of thermochemical measurements should sum to zero around a closed cycle within uncertainty. Nonzero loop sums flag inconsistent reference states or suspect measurements.',
+    hints: [
+      'Use the system’s point of view. Energy released leaves the system. Scale the signed change by the number of moles.',
+      'Draw a height difference between the two states. Now walk the same path backwards.',
+    ],
     checks: [
       number(
         'A reaction releases 12 kJ per mole converted at constant pressure. What is ΔH for 3 mol?',
@@ -102,8 +122,10 @@ export const energy: Lesson[] = [
     id: 'entropy',
     title: 'Counting microstates',
     ask: 'Why does gas spread into an empty compartment even if the total energy stays fixed?',
-    idea: 'A macrostate specifies coarse quantities such as total energy and volume. A microstate specifies one microscopic arrangement consistent with them. For equally probable microstates the entropy grows with the logarithm of their count. The symbol Ω counts the microstates and k is the Boltzmann constant, 1.380649 × 10⁻²³ J/K. The logarithm makes entropy additive when independent counts multiply.\n\nIf particles can move into either half of a box, many more arrangements put roughly half on each side than put all on the left. Microscopic reversibility still allows rare fluctuations. Their relative likelihood becomes tiny for a macroscopic sample.',
+    idea: 'A macrostate specifies coarse quantities such as total energy and volume. A microstate specifies one microscopic arrangement consistent with them. For equally probable microstates the entropy grows with the logarithm of their count. The natural logarithm, written ln, asks what power of the number e gives its argument. It turns multiplication into addition. For example, two independent choices with three and four outcomes give twelve combinations. The logarithm of twelve is the sum of the logarithms of three and four.\n\nThe symbol Ω counts the microstates and k is the Boltzmann constant, 1.380649 × 10⁻²³ J/K. The logarithm makes entropy additive when independent counts multiply.\n\nIf particles can move into either half of a box, many more arrangements put roughly half on each side than put all on the left. Microscopic reversibility still allows rare fluctuations. Their relative likelihood becomes tiny for a macroscopic sample.',
     rule: 'S = k ln Ω     ·     ΔS = k ln(Ω₂ / Ω₁)',
+    revisit: 'particles',
+    pause: 'Which overall split has more ways to occur? How does that count enter the logarithm?',
     worked: [
       'Label four independent particles. Each can be left or right, giving 2⁴ = 16 equally likely side assignments.',
       'Only one assignment has all four on the left. Six have exactly two on each side.',
@@ -111,6 +133,10 @@ export const energy: Lesson[] = [
     ],
     connection:
       'Information entropy often uses logarithms base two and reports bits. Physical entropy carries units of J/K. Both quantify multiplicity under suitable probability assumptions.',
+    hints: [
+      'Give each labelled particle a two-way choice. Multiply the number of choices for successive particles.',
+      'Write the change as k times the logarithm of the ratio of final to initial counts.',
+    ],
     checks: [
       number(
         'How many side assignments are possible for six labelled particles in two compartments?',
@@ -138,6 +164,8 @@ export const energy: Lesson[] = [
     ask: 'Why can an endothermic change become favourable as temperature rises?',
     idea: 'At fixed temperature and pressure, a spontaneous change in a closed system with only pressure–volume work lowers Gibbs energy. For a reaction, the sign of its reaction Gibbs energy at the current composition indicates the favoured direction. At equilibrium that driving force vanishes.\n\nWhen both the enthalpy and entropy changes are positive, the temperature term may outweigh the energy cost. Use the same energy units for both terms. A favourable sign says nothing about the time needed to cross a kinetic barrier.',
     rule: 'ΔG = ΔH − TΔS     ·     T in kelvin',
+    revisit: 'entropy',
+    pause: 'At what temperature could the entropy term exactly offset the enthalpy? Check your units.',
     worked: [
       'Suppose ΔH = 24 kJ/mol and ΔS = 80 J/(mol·K). Convert the entropy change to 0.080 kJ/(mol·K).',
       'At 250 K the result is 24 − 20 = +4 kJ/mol. At 350 K it is 24 − 28 = −4 kJ/mol.',
@@ -145,6 +173,10 @@ export const energy: Lesson[] = [
     ],
     connection:
       'A screening routine can discard unfavourable states under chosen conditions. It still needs a rate model before estimating device lifetime or processing time.',
+    hints: [
+      'Put both energy terms in kJ per mole. Keep the sign of ΔS when subtracting TΔS.',
+      'Ask which way Gibbs energy decreases. Activation barriers and heat transfer require additional information.',
+    ],
     checks: [
       number(
         'With ΔH = −10 kJ/mol, ΔS = −20 J/(mol·K) and T = 300 K, find ΔG.',
@@ -172,6 +204,9 @@ export const energy: Lesson[] = [
     ask: 'How can a material absorb energy while a temperature sensor reports a plateau?',
     idea: 'At a fixed pressure, two phases of a pure substance can coexist at their transition temperature. Added energy changes the fraction in each phase. The latent heat records the energy per mass for the transition. Once it finishes, additional heat again changes the temperature.\n\nBuild a heating curve in segments. Use heat capacity within a single phase and a latent-heat term during a change. A mixture or a sample with temperature gradients can show a range rather than a sharp plateau.',
     rule: 'qtransition = mL     ·     qtotal = Σ qsegment',
+    revisit: 'heat',
+    pause:
+      'Does the energy spent melting the ice also increase the temperature? Identify the separate contributions.',
     worked: [
       'Consider 10 g of ice at 0 °C under ordinary atmospheric pressure. Use L = 334 J/g to melt it.',
       'Melting takes 3,340 J. Warming the liquid to 10 °C adds 10 × 4.18 × 10 = 418 J.',
@@ -179,6 +214,10 @@ export const energy: Lesson[] = [
     ],
     connection:
       'A phase-change heat buffer can absorb a short power spike. Divide the available transition energy by excess power to estimate how long the buffer lasts in an ideal model.',
+    hints: [
+      'The latent heat quotes the energy for each gram that changes phase. Count how many grams undergo the transition.',
+      'Rewrite watts as joules per second. How many seconds of the stated power fit in the energy store?',
+    ],
     checks: [
       number(
         'A 30 g block has a latent heat of 80 J/g. What energy completes the transition?',
