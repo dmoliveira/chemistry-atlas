@@ -1,5 +1,6 @@
 import { PlanMarker, PlanNav } from './PlanNav'
-import { useState } from 'react'
+import { isTopic } from '../content/workshops'
+import { lazy, Suspense, useState } from 'react'
 import { ArrowRight, BookOpen, Download, FlaskConical, NotebookText, MessagesSquare } from 'lucide-react'
 import { levels } from '../content/chapters'
 import { serial } from '../content/catalogue'
@@ -11,6 +12,7 @@ import { download, csv } from '../study/export'
 import { Crumbs, Meter, Note, Save, Share, ReadingList } from './Common'
 import { Quiz } from './Questions'
 import './projects.css'
+const Debugger = lazy(() => import('../formulas/Debugger'))
 function count(project: Project, tasks: string[]) {
   return project.tasks.filter((_, i) => tasks.includes(project.chapter.id + '/' + i)).length
 }
@@ -23,8 +25,8 @@ function Gallery() {
       <div className="page-title">
         <h1>Engineering projects</h1>
         <p>
-          Turn a chapter into a small investigation. Work in a spreadsheet, write your own program or
-          download a self-contained Python notebook.
+          Debug a formula in the browser, then run a small investigation. Work in a spreadsheet, write
+          your own program or download a self-contained Python notebook.
         </p>
       </div>
       <div className="shelf">
@@ -37,7 +39,8 @@ function Gallery() {
             ))}
           </div>
           <small>
-            {data.tasks.length} of {projects.length * 4} tasks complete
+            {data.tasks.length} of {projects.length * 4} tasks complete · {data.debugged.length} of{' '}
+            {projects.length} formulas passed
           </small>
         </div>
       </div>
@@ -58,7 +61,12 @@ function Gallery() {
                       Project {serial(c.index)} · {c.level}
                     </span>
                     <h2>{p.title}</h2>
-                    <p>{c.title}</p>
+                    <p>
+                      {c.title}
+                      {data.debugged.includes(c.id) && (
+                        <span className="formula-passed"> · Formula passed</span>
+                      )}
+                    </p>
                     <div className="project-meter">
                       <Meter n={n} total={4} name={p.title + ' tasks'} />
                       <small>{n} / 4</small>
@@ -105,6 +113,11 @@ function Brief({ project: p }: { project: Project }) {
       </header>
       <div className="split">
         <article className="project-brief">
+          {isTopic(c.id) && (
+            <Suspense fallback={<p role="status">Preparing the formula…</p>}>
+              <Debugger id={c.id} />
+            </Suspense>
+          )}
           <h2>Working data</h2>
           <p>
             These small, synthetic datasets are designed for calculation and discussion. Each column name

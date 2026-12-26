@@ -1,3 +1,4 @@
+import { exercises } from '../formulas/exercises'
 import { mathsTitles, mathsIds } from '../content/maths'
 import { applications } from '../maths/links'
 import { stages } from '../content/checkpoints'
@@ -46,6 +47,12 @@ const index = [
   ]),
   ...course.map((c) => ['chapter/' + c.id, c.title, 'Chapter ' + c.index, c.description]),
   ...course.map((c) => ['project/' + c.id, projectTitles[c.id], 'Project', c.title]),
+  ...topics.map((topic) => [
+    'project/' + topic + '?debug=1',
+    exercises[topic].title,
+    'Debug a formula',
+    projectTitles[topic] + ' calculation model test',
+  ]),
   ...plans.map((p) => ['paths/' + p.id, p.title, 'Study plan', p.label + ' ' + p.description]),
   ...labs.map((l) => ['lab/' + l.id, l.title, l.mode + ' lab', l.question + ' ' + l.model]),
   ...lessons.map((l) => [

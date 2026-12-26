@@ -1,0 +1,289 @@
+.debug {
+  margin-bottom: 34px;
+  border: 1px solid #b7c9c8;
+  border-radius: var(--radius);
+  background: var(--white);
+  --indent: clamp(15px, 2vw, 26px);
+  overflow-wrap: anywhere;
+}
+.debug-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 18px var(--indent);
+  border-radius: var(--radius);
+  background-color: #e7f1f2;
+  background-image:
+    linear-gradient(90deg, #e7f1f2 42%, transparent), linear-gradient(#3e76840e 1px, transparent 1px),
+    linear-gradient(90deg, #3e76840e 1px, transparent 1px);
+  background-size:
+    auto,
+    14px 14px,
+    14px 14px;
+  text-align: left;
+  gap: 14px;
+  font: 585 1.5rem/1.15 var(--serif);
+  letter-spacing: -0.02em;
+}
+.debug-toggle:hover {
+  color: var(--blue);
+}
+.debug-toggle[aria-expanded='true'] {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.debug-toggle[aria-expanded='true'] > svg {
+  transform: rotate(180deg);
+}
+.debug-toggle .label {
+  letter-spacing: 0.085em;
+  color: #245576;
+  margin-bottom: 6px;
+}
+.debug-icon {
+  border: 1px solid #b6cbcf;
+  background: #f8fcfb;
+  padding: 9px;
+  color: var(--blue);
+  border-radius: 10px;
+}
+.debug-done {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font: 640 0.85rem var(--sans);
+  color: var(--green);
+}
+#debug-panel {
+  padding: 20px var(--indent) 23px;
+}
+.debug-guide {
+  font-size: 0.94rem;
+  margin-top: 7px;
+}
+.debug-vars,
+.debug-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.debug-vars {
+  margin: 13px 0 18px;
+}
+.debug-vars button {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f9f8f3;
+  text-align: left;
+  font-size: 0.855rem;
+}
+.debug-vars code {
+  padding-right: 4px;
+}
+.debug-vars button:hover {
+  border-color: var(--blue);
+}
+.debug code {
+  font: 500 0.9rem var(--mono);
+  color: var(--blue);
+}
+.debug label {
+  font-weight: 630;
+  font-size: 0.94rem;
+}
+.debug label span {
+  font-weight: 450;
+  color: var(--muted);
+}
+.debug-editor {
+  border-radius: 9px;
+  padding: 5px;
+  margin: 5px 0;
+  background: var(--ink);
+}
+.debug-editor textarea {
+  background: transparent;
+  color: #ffefbd;
+  border: 1px solid transparent;
+  min-height: 68px;
+  height: auto;
+  padding: 9px 10px;
+  font: 500 1rem/1.52 var(--mono);
+}
+.debug-editor textarea:focus-visible {
+  outline: 2px solid #96cbe9;
+  outline-offset: 0;
+}
+.debug-keys {
+  padding: 6px;
+  gap: 5px;
+}
+.debug-keys button {
+  font: 500 1rem var(--mono);
+  color: white;
+  border-radius: 5px;
+  background: #31485b;
+  width: 37px;
+  height: 33px;
+}
+.debug-keys button:hover {
+  background: #44657e;
+}
+.debug-keys button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+.debug summary {
+  cursor: pointer;
+  font: 600 0.9rem/1.5 var(--sans);
+  color: var(--blue);
+  padding: 5px 0;
+}
+.debug-syntax {
+  margin: 5px 0 12px;
+}
+.debug details p {
+  font-size: 0.92rem;
+  margin: 8px 0 12px;
+}
+.debug .text-link {
+  font-size: 0.91rem;
+}
+.debug-message {
+  font-size: 0.94rem;
+  padding: 12px 14px;
+  margin: 18px 0 14px;
+  border-left: 3px solid var(--blue);
+  background: #eef3f5;
+}
+.debug-message strong {
+  display: block;
+}
+.debug-message.invalid {
+  background: #ffefe9;
+  color: #882c1a;
+  border-color: var(--accent);
+}
+.debug-message.success {
+  background: #e8f4ed;
+  color: #1e5b43;
+  border-color: var(--green);
+}
+.debug-results {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.debug-results caption {
+  text-align: left;
+  font-weight: 600;
+  margin-bottom: 10px;
+  font-size: 0.94rem;
+}
+.debug-results th,
+.debug-results td {
+  padding: 9px 5px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.debug-results th:first-child {
+  text-align: left;
+  width: 51%;
+  padding-left: 0;
+}
+.debug-results thead th {
+  font-size: 0.835rem;
+  color: var(--muted);
+  font-weight: 550;
+  border-top: 1px solid var(--line);
+}
+.debug-results tbody th,
+.debug-results tbody td {
+  font: 500 0.84rem/1.55 var(--mono);
+}
+.debug-results tbody th span {
+  display: inline-block;
+  max-width: 100%;
+  margin-right: 0.7em;
+}
+.debug-results strong {
+  font: 650 0.805rem var(--sans);
+}
+.debug-results th strong {
+  margin-right: 12px;
+  color: var(--muted);
+}
+.debug-results td strong {
+  display: block;
+}
+.debug-results tr.extra {
+  border-top: 2px solid #9eb3be;
+}
+.debug-results .ok {
+  color: var(--green);
+}
+.debug-results .miss {
+  color: var(--accent);
+}
+.debug-help {
+  margin: 16px 0 12px;
+}
+.debug-help details code {
+  display: block;
+  padding: 10px;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.debug-help p {
+  font-size: 0.94rem;
+}
+@media (max-width: 620px) {
+  .debug-toggle {
+    gap: 9px;
+    font-size: 1.3rem;
+  }
+  .debug-icon {
+    display: none;
+  }
+  .debug-toggle .label {
+    font-size: 0.68rem;
+  }
+  .debug .actions {
+    gap: 12px;
+  }
+  .debug .actions button {
+    font-size: 0.855rem;
+  }
+  .debug .btn {
+    padding: 10px 12px;
+  }
+  .debug-keys button {
+    flex: 1;
+    width: auto;
+    min-width: 23px;
+  }
+  .debug-results th:first-child {
+    width: 36%;
+  }
+  .debug-results th,
+  .debug-results td {
+    padding-inline: 2px;
+  }
+  .debug-results th strong {
+    display: block;
+  }
+  .debug-results tbody th span {
+    display: block;
+    margin: 0;
+  }
+  .debug-results tbody td,
+  .debug-results tbody th,
+  .debug-results thead th {
+    font-size: clamp(0.76rem, 3.45vw, 0.85rem);
+  }
+}
+@media print {
+  .debug {
+    display: none;
+  }
+}

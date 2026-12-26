@@ -179,3 +179,8 @@
     font-size: 0.8rem;
   }
 }
+
+.formula-passed {
+  color: var(--green);
+  font-weight: 550;
+}

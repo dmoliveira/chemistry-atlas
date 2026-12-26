@@ -302,14 +302,15 @@ small {
 }
 .skip {
   position: fixed;
-  top: -100px;
+  top: 16px;
   left: 20px;
   padding: 10px;
   background: white;
   z-index: 100;
 }
-.skip:focus {
-  top: 16px;
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 .hero {
   display: grid;
