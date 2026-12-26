@@ -168,13 +168,13 @@ export function Quiz({
             </strong>
             <p>{q.why}</p>
             {right && record && data.attempts[record]?.result === 'assisted' && (
-              <p className="retry-message">
-                Solved with help. <a href="#/practice?retry=1">Try it independently later.</a>
-              </p>
+              <p className="retry-message">Solved with help. This question stays in your retry queue.</p>
             )}
-            <button type="button" className="text-link" onClick={() => select('')}>
-              <RotateCcw size={15} /> Try again
-            </button>
+            {(!right || !onGrade) && (
+              <button type="button" className="text-link" onClick={() => select('')}>
+                <RotateCcw size={15} /> Try again
+              </button>
+            )}
           </div>
         )}
       </div>

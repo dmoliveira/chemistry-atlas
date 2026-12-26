@@ -20,13 +20,22 @@ export default function Practice() {
   const topics = new Set(shared?.map(({ lesson }) => lesson.chapter.id))
   const skills = new Set(shared?.map(({ lesson }) => lesson.id))
   const chosen = course.find((c) => c.id === params.get('chapter'))?.id
+  const lesson = byId.get(params.get('lesson') ?? '')
+  const scope = lesson ? [lesson.id + '/0', lesson.id + '/1'] : undefined
+  const drill = lesson?.drill && !params.has('retry')
   const [chapter, select] = useState(
-    shared ? (topics.size === 1 ? shared[0].lesson.chapter.id : 'all') : (chosen ?? suggestedTopic(data)),
+    shared
+      ? topics.size === 1
+        ? shared[0].lesson.chapter.id
+        : 'all'
+      : (lesson?.chapter.id ?? chosen ?? suggestedTopic(data)),
   )
-  const [mode, setMode] = useState(shared || chosen ? 'drill' : 'quiz')
-  const [skill, focus] = useState(shared && skills.size === 1 ? shared[0].lesson.id : 'all')
+  const [mode, setMode] = useState(shared || chosen || drill ? 'drill' : 'quiz')
+  const [skill, focus] = useState(
+    shared ? (skills.size === 1 ? shared[0].lesson.id : 'all') : drill ? lesson.id : 'all',
+  )
   const [deck, set] = useState<Problem[]>(
-    () => shared ?? (params.get('retry') === '1' ? retrySet(data) : []),
+    () => shared ?? (params.get('retry') === '1' ? retrySet(data, scope) : []),
   )
   const region = useRef<HTMLDivElement>(null)
   const [score, record] = useState<number[]>([])
@@ -55,6 +64,10 @@ export default function Practice() {
   }
   const current = deck[i]
   const reading = current?.record ? use(loadReading(current.lesson.id)) : undefined
+  const roundRetries = retrySet(
+    data,
+    deck.flatMap((p, n) => (p.record && score[n] !== 2 ? [p.record] : [])),
+  )
   const mistakes = [...new Set(deck.filter((_, n) => score[n] !== 2).map((p) => p.lesson.id))]
   return (
     <div className={'inner page study-page' + (shared ? ' numerical-practice' : '')}>
@@ -224,8 +237,8 @@ export default function Practice() {
                     Practise missed skills <ArrowRight size={17} />
                   </button>
                 ) : (
-                  queue.length > 0 && (
-                    <button className="btn" onClick={() => start(retrySet(data))}>
+                  roundRetries.length > 0 && (
+                    <button className="btn" onClick={() => start(roundRetries)}>
                       Retry missed questions <ArrowRight size={17} />
                     </button>
                   )

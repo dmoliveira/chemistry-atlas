@@ -309,3 +309,21 @@
     display: none;
   }
 }
+
+.check-summary {
+  margin-top: 16px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #eaf0ec;
+  color: var(--green);
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 0.92rem;
+}
+.check-summary .text-link {
+  color: var(--blue);
+}

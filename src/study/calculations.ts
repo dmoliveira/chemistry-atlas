@@ -1,4 +1,4 @@
-import { number, type Numeric } from '../content/schema'
+import { number, type Numeric } from '../content/schema.ts'
 
 type Recipe = [lesson: string, make: (a: number, b: number, c: number) => Numeric]
 // a = 2…10, b = 2…7, c = 1…5. Within each recipe the prompt identifies a

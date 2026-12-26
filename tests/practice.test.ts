@@ -60,3 +60,32 @@ test('worksheet corrections exercise only missed skills and retain a valid six-q
     }
   }
 })
+
+test('a retry tied to this lesson or set cannot pull in unrelated older mistakes', () => {
+  let d = initial()
+  for (const [index, key] of [
+    'identity/0',
+    'density/1',
+    'density/0',
+    'limiting/1',
+    'waves/0',
+    'bands/1',
+    'particles/0',
+  ].entries())
+    d = recordAttempt(d, key, 'missed', index + 1)
+  assert.deepEqual(
+    retrySet(d, ['particles/0', 'particles/1']).map((q) => q.record),
+    ['particles/0'],
+  )
+  const deck = ['particles/0', 'density/0', 'density/1']
+  assert.deepEqual(
+    retrySet(d, deck).map((q) => q.record),
+    ['density/1', 'density/0', 'particles/0'],
+  )
+  d = recordAttempt(d, 'density/0', 'independent', 10)
+  assert.deepEqual(
+    retrySet(d, deck).map((q) => q.record),
+    ['density/1', 'particles/0'],
+  )
+  assert.deepEqual(retrySet(d, []), [])
+})

@@ -20,8 +20,9 @@ export function suggestedTopic(data: StudyRecord) {
 
 // Never insert a new chapter into a catch-up session. A missed item goes to
 // the back when attempted again, so the next six don't starve older questions.
-export function retrySet(data: StudyRecord) {
+export function retrySet(data: StudyRecord, scope?: readonly string[]) {
   return retries(data)
+    .filter((key) => !scope || scope.includes(key))
     .slice(0, 6)
     .map((key) => {
       const [id, index] = key.split('/')

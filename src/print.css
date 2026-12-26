@@ -32,6 +32,9 @@
   .plate-art,
   .iconbutton,
   .quiz button,
+  .check-summary,
+  .quiz .solved,
+  .reader .feedback,
   .measure-label,
   .range-field input[type='range'],
   .range-field > div:last-child {

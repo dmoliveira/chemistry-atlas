@@ -80,6 +80,43 @@ function Example({ lesson }: { lesson: Reading }) {
   )
 }
 
+function CheckSummary({ lesson }: { lesson: Reading }) {
+  const { data } = useStudy()
+  const checks = lesson.checks.map((_, index) => lesson.id + '/' + index)
+  const solved = checks.filter((key) => data.checks.includes(key)).length
+  const pending = checks.filter(
+    (key) => data.attempts[key] && data.attempts[key].result !== 'independent',
+  )
+  const independent = checks.filter((key) => data.attempts[key]?.result === 'independent').length
+  const drill = byId.get(lesson.id)?.drill
+  if (!pending.length && !solved) return null
+  return (
+    <div className="check-summary">
+      <span role="status">
+        <strong>
+          {solved} of {checks.length} solved
+        </strong>
+        {independent > 0 && ' · ' + independent + ' independently'}
+      </span>
+      {pending.length > 0 ? (
+        <a className="text-link" href={'#/practice?retry=1&lesson=' + lesson.id}>
+          <RotateCcw size={15} />
+          Retry {pending.length === 1
+            ? 'question ' + (checks.indexOf(pending[0]) + 1)
+            : 'both questions'}{' '}
+          without help
+        </a>
+      ) : drill && solved === checks.length ? (
+        <a className="text-link" href={'#/practice?lesson=' + lesson.id}>
+          Practise with new numbers <ArrowRight size={16} />
+        </a>
+      ) : independent === checks.length ? (
+        <span>Explain the idea from memory below.</span>
+      ) : null}
+    </div>
+  )
+}
+
 export default function Reader({ id }: { id: string }) {
   const l = use(loadReading(id))
   const { data, update, notify } = useStudy()
@@ -172,6 +209,7 @@ export default function Reader({ id }: { id: string }) {
             {l.checks.map((q, i) => (
               <Quiz key={i} index={i + 1} q={q} record={l.id + '/' + i} hint={l.hints[i]} />
             ))}
+            <CheckSummary lesson={l} />
           </section>
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">

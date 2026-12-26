@@ -94,6 +94,7 @@ test('typed and typeset scientific notation both work without evaluating express
   assert.equal(numericValue('10'), 10)
   for (const text of [
     '1e-400',
+    '1' + ' '.repeat(5000) + '×10²',
     'NaN',
     '2+2',
     '0/1',

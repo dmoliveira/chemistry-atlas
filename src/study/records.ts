@@ -115,6 +115,7 @@ export function retries(d: StudyRecord) {
 }
 
 export function numericValue(input: string) {
+  if (input.length > 128) return null
   const raw = input.trim().replaceAll('−', '-')
   // Accept plain numbers, calculator notation and the powers of ten used in the text.
   const s = raw.replace(
