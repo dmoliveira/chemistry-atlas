@@ -1,0 +1,44 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, existsSync } from 'node:fs'
+import { plans } from '../src/content/plans'
+import { validPage } from '../src/study/records'
+import { stripe } from '../src/content/chapters'
+
+const doc = readFileSync('README.md', 'utf8')
+const links = [...doc.matchAll(/(?:\]\(|(?:href|src)=")([^)"\s]+)/g)].map((m) => m[1])
+test('README links resolve to local files and existing course destinations', () => {
+  const prefix = 'https://dmoliveira.github.io/chemistry-atlas/'
+  const menu = new Set([
+    'curriculum',
+    'labs',
+    'projects',
+    'table',
+    'films',
+    'reference',
+    'saved',
+    'notes',
+    'progress',
+    'review',
+    'practice',
+    'community',
+    ...plans.map((plan) => 'paths/' + plan.id),
+  ])
+  for (const link of links) {
+    if (!link.startsWith('https://')) {
+      assert.ok(existsSync(link), link)
+    } else if (link.startsWith(prefix + '#/')) {
+      const path = link.slice(prefix.length + 2)
+      assert.ok(menu.has(path) || validPage(path), link)
+    }
+  }
+  assert.ok(links.includes('./public/art/banner.png'))
+  for (const plan of plans) assert.ok(links.includes(prefix + '#/paths/' + plan.id), plan.id)
+})
+test('funding links use the same optional payment destination throughout', () => {
+  assert.ok(links.includes(stripe))
+  for (const file of ['README.md', '.github/FUNDING.yml', 'docs/support-the-project.md']) {
+    const matches = readFileSync(file, 'utf8').match(/https:\/\/buy\.stripe\.com\/[a-zA-Z0-9]+/g)
+    assert.ok(matches && matches.every((link) => link === stripe), file)
+  }
+})
