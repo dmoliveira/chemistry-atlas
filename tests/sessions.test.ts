@@ -1,0 +1,96 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { lessons } from '../src/content/course'
+import { byId } from '../src/content/catalogue'
+import { isCorrect, displayAnswer } from '../src/study/records'
+import { lessonScript } from '../src/study/speech'
+import { fit, heldOut, standards } from '../src/labs/simulation'
+
+// One independent calculation for each new numeric task, in the order in
+// which the student encounters it. Use the quantities in the case, not the
+// answer key or the model under study.
+const reference: Record<string, number[]> = {
+  particles: [80 - 18 + 7 + (20 + 18 - 7 - 4)],
+  substances: [(200 * 15 + 300 * 5) / 500, ((200 * 0.15 + 300 * 0.05) / 500) * 40],
+  units: [2.5 * 10 ** 2 * 400 * 1e-6],
+  uncertainty: [(5.08 + 5.1 + 5.12) / 3 - 5, 20.4 - 20 - (5.1 - 5)],
+  density: [(270e-6 / 2.16 / 10) * 1e7],
+  moles: [5.844 / 58.44, (2 * 5.844) / 58.44],
+  identity: [17 - -1],
+  isotopes: [(100 * (28.6 - 28)) / (30 - 28), (500 * (286 - 280)) / (300 - 280)],
+  photons: [1240 / 400, 4 - 1240 / 620 - (4 - 1240 / 400)],
+  orbitals: [1 + 3 + 5 + 7, 2 * (1 + 3 + 5 + 7)],
+  configuration: [10 + 2 + 3],
+  periodicity: [(7.646 + 8.152) / 2, (7.646 + 8.152) / 2 - 5.986],
+  'bond-types': [(8 * 3) / 2],
+  lewis: [1 + 4 + 5],
+  'formal-charge': [6 - 2 - (1 + 2)],
+  geometry: [1 * 0 + 0 * 1 + 1 * 1, (180 / Math.PI) * Math.acos(1 / Math.hypot(1, 1) ** 2)],
+  polarity: [Math.abs(4 * Math.cos((2 * Math.PI) / 3)), Math.abs(3 + 4 * Math.cos((2 * Math.PI) / 3))],
+  attraction: [40 + ((50 - 30) * (60 - 40)) / (70 - 30)],
+  formulas: [3 * 2 * 4, 3 * 2],
+  balancing: [(2 * 3) / 2],
+  ratios: [(5.4 / 27) * (2 / 4), 5.4 + (5.4 / 27) * (3 / 4) * 32],
+  limiting: [Math.min(7 / 2, 9 / 3) * 4, 7 - 2 * Math.min(7 / 2, 9 / 3)],
+  yield: [25.2 * 0.9, ((25.2 * 0.9) / 24) * 100],
+  redox: [0.4 * (3 - 2), (0.4 * (3 - 2)) / (1 - 0)],
+}
+
+test('the two-step cases have independent keys, targeted help and a worked response', () => {
+  const prompts = new Set(lessons.flatMap((l) => l.checks.map((q) => q.prompt)))
+  const goals = new Set()
+  const runs = new Set()
+  for (const lesson of lessons) {
+    const s = lesson.session
+    if (!s) continue
+    assert.equal(byId.get(lesson.id)?.goal, s.goal)
+    assert.ok(s.heading && s.explanation.length >= 2 && s.explanation.every(Boolean))
+    assert.ok(s.comparison.setup && s.comparison.conclusion && s.comparison.rows.length >= 2)
+    assert.equal(new Set(s.comparison.columns).size, 3)
+    assert.ok(s.comparison.rows.every((row) => row.length === 3 && row.every(Boolean)))
+    assert.ok(s.experiment.prompt && s.experiment.expected && !runs.has(s.experiment.prompt))
+    runs.add(s.experiment.prompt)
+    assert.ok(!goals.has(s.goal))
+    goals.add(s.goal)
+    const { steps, reflection, answer } = s.investigation
+    assert.ok(reflection && answer && reflection !== answer)
+    const narration = lessonScript(lesson)
+      .map((x) => x.text)
+      .join(' ')
+    assert.ok(!narration.includes(answer), lesson.id)
+    assert.equal(steps.length, 2)
+    assert.equal(steps[0].q.kind, 'numeric')
+    const values = reference[lesson.id]
+    let numeric = 0
+    for (const { q, hint } of steps) {
+      assert.ok(!prompts.has(q.prompt), q.prompt)
+      prompts.add(q.prompt)
+      assert.ok(hint && q.why && q.why !== hint)
+      if (q.kind === 'numeric') {
+        const expected = values[numeric++]
+        assert.ok(isCorrect(q, String(expected)), q.prompt + ' expected ' + expected)
+        assert.ok(isCorrect(q, displayAnswer(q).split(' ')[0]), q.prompt)
+        assert.ok(q.tolerance <= Math.abs(expected) * 0.02, q.prompt)
+        assert.ok(
+          !isCorrect(
+            q,
+            String(expected + Math.max(q.tolerance * 5, Math.abs(expected) * 0.1, 0.00000001)),
+          ),
+          q.prompt,
+        )
+      } else {
+        assert.equal(new Set(q.options).size, 3)
+        assert.equal(q.options.filter((v) => isCorrect(q, v)).length, 1)
+      }
+    }
+    assert.equal(numeric, values.length, lesson.id)
+  }
+  assert.equal(goals.size, Object.keys(reference).length)
+})
+
+test('an outlier at the end of the calibration series changes both the prediction and the held-out error', () => {
+  const original = fit(standards, heldOut)
+  const modified = fit([...standards.slice(0, -1), [5, 25]], heldOut)
+  assert.ok(modified.predict(2.5) > original.predict(2.5))
+  assert.ok(modified.mae > original.mae)
+})

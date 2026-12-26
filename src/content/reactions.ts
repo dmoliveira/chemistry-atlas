@@ -1,8 +1,10 @@
+import { sessions } from './sessions/reactions.ts'
 import { type Lesson, choice, number } from './schema.ts'
 
 export const reactions: Lesson[] = [
   {
     id: 'formulas',
+    session: sessions.formulas,
     title: 'Reading a chemical formula',
     ask: 'How many oxygen atoms does 2Al₂(SO₄)₃ represent?',
     idea: 'An uppercase letter starts an element symbol. A following lowercase letter belongs to it. Co means cobalt, while CO contains carbon and oxygen. A subscript counts the preceding atom or parenthesised group. An omitted subscript means one. A coefficient multiplies the whole formula.\n\nA molecular formula counts atoms in a molecule. An ionic formula gives the smallest neutral ratio of ions. An empirical formula gives only the simplest whole-number ratio of elements. That ratio alone cannot tell you how the atoms connect.',
@@ -43,6 +45,7 @@ export const reactions: Lesson[] = [
   },
   {
     id: 'balancing',
+    session: sessions.balancing,
     title: 'Balancing equations',
     ask: 'How do you tell a valid reaction equation from a plausible-looking one?',
     idea: 'A chemical equation describes reactants on the left and products on the right. Each element must have the same total atom count on both sides. Total charge must also agree. Choose coefficients that satisfy all these constraints at once and leave the formulas unchanged.\n\nStart with an element that occurs in few species. Carry a fraction if necessary, then scale the entire equation to small whole numbers. A balanced equation checks conservation. It gives no guarantee about the speed or feasibility of the reaction.',
@@ -82,6 +85,7 @@ export const reactions: Lesson[] = [
   },
   {
     id: 'ratios',
+    session: sessions.ratios,
     title: 'Stoichiometry in three steps',
     ask: 'What mass of a product corresponds to a measured mass of reactant?',
     idea: 'Stoichiometry turns coefficients into ratios of amounts in moles. A pair of coefficients applies to particles or moles of those particles. Using it directly as a ratio of grams would ignore molar masses. Convert the given quantity to moles, use the equation, then convert to the requested unit.\n\nMake the assumption about conversion explicit. For a theoretical maximum, assume the chosen reactant is consumed fully in the stated reaction and all other reactants are available in sufficient amounts.',
@@ -121,6 +125,7 @@ export const reactions: Lesson[] = [
   },
   {
     id: 'limiting',
+    session: sessions.limiting,
     title: 'The limiting reactant',
     ask: 'Can the reactant with more moles run out first?',
     idea: 'Each unit of reaction extent consumes reactants in a fixed proportion. Divide every available amount by the corresponding positive reactant coefficient. The smallest result sets the maximum extent. It may belong to the larger inventory if that substance is consumed more quickly.\n\nAfter finding the extent, multiply it by each coefficient to obtain the amount consumed or produced. Subtract consumption from the input and check that no inventory is negative. Two reactants can reach zero together.',
@@ -160,6 +165,7 @@ export const reactions: Lesson[] = [
   },
   {
     id: 'yield',
+    session: sessions.yield,
     title: 'Yield, purity & waste',
     ask: 'An analysis reports a yield of 106%. Did the reaction outperform mass conservation?',
     idea: 'Theoretical yield follows from the limiting reactant and the balanced equation. Actual yield measures recovered product. Losses during separation, competing reactions and incomplete conversion can all lower the recovered amount. An apparent yield above 100% is a reason to check units, moisture, contamination and assumptions.\n\nPurity asks what fraction of the collected material is the intended substance. Atom economy asks a different question. It measures how much reactant mass in the ideal equation ends up in the desired product, including the coefficients.',
@@ -200,6 +206,7 @@ export const reactions: Lesson[] = [
   },
   {
     id: 'redox',
+    session: sessions.redox,
     title: 'Tracking electron transfer',
     ask: 'What passes between two species when their oxidation states change?',
     idea: 'An oxidation state assigns bonding electrons to the more electronegative partner for bookkeeping. An uncombined element has oxidation state zero. A monatomic ion has its own charge as its oxidation state. In a compound, the sum across all atoms equals the overall charge.\n\nOxidation raises oxidation state and corresponds to electron loss. Reduction lowers it and corresponds to electron gain. Write half-reactions to check that electrons released by one process are accepted by the other. In a covalent compound the oxidation state can differ greatly from the actual charge distribution.',

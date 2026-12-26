@@ -1,8 +1,10 @@
+import { sessions } from './sessions/atoms.ts'
 import { type Lesson, choice, number } from './schema.ts'
 
 export const atoms: Lesson[] = [
   {
     id: 'identity',
+    session: sessions.identity,
     title: 'Protons, neutrons & electrons',
     ask: 'What could change inside a silicon atom while it stays silicon?',
     idea: 'An atom has a very small nucleus of positively charged protons and neutral neutrons, surrounded by electrons with negative charge. The proton count Z is the atomic number. Change Z and you change the element. The mass number A counts both kinds of particle in the nucleus.\n\nFor a neutral atom the electron count equals Z. An atom that loses electrons becomes a positive ion, or cation. Gaining electrons makes a negative ion, or anion. The number of protons stays fixed during ordinary chemical reactions. A shell drawing keeps track of electrons, while an orbital model describes where their density is concentrated.',
@@ -42,6 +44,7 @@ export const atoms: Lesson[] = [
   },
   {
     id: 'isotopes',
+    session: sessions.isotopes,
     title: 'Isotopes & weighted means',
     ask: 'Why does the periodic table list 35.45 for chlorine when a nucleus contains whole particles?',
     idea: 'Isotopes of an element have the same Z but different neutron counts. A sample can contain several isotopes. Its mean atomic mass depends on the fraction of atoms of each kind. A standard atomic weight summarises typical terrestrial material and can include an interval for natural variation.\n\nA mass number counts particles. An isotope’s measured mass in unified atomic mass units, u, is generally close to that integer. Use the measured masses when precision matters. To form a weighted mean, use fractions by number of atoms and check that they sum to one. The capital Greek letter sigma in the rule tells you to add one contribution for each isotope.',
@@ -81,6 +84,7 @@ export const atoms: Lesson[] = [
   },
   {
     id: 'photons',
+    session: sessions.photons,
     title: 'Light & atomic spectra',
     ask: 'Why does a gas emit a set of sharp colours instead of every possible wavelength?',
     idea: 'A photon is one quantum, or packet, of light. Its energy is proportional to frequency. Wavelength measures the distance between successive crests. An electronvolt, abbreviated eV, is a convenient unit of energy at this scale. Frequency measures the number of wave cycles passing per second. In vacuum the product of frequency and wavelength equals the speed of light. Shorter wavelengths therefore carry more energy per photon.\n\nAn isolated atom has discrete electronic energies. When it drops to a lower allowed level, the emitted photon carries the difference. Many atoms taking the same transition produce a spectral line. Moving atoms, collisions and the instrument can broaden a line.',
@@ -123,6 +127,7 @@ export const atoms: Lesson[] = [
   },
   {
     id: 'orbitals',
+    session: sessions.orbitals,
     title: 'Shells, subshells & orbitals',
     ask: 'If electrons have no fixed tracks around a nucleus, what does an orbital picture show?',
     idea: 'A shell groups electron states by a principal number. To describe a single state in space, use an orbital, a one-electron wavefunction. Imagine repeating a position measurement on many identically prepared atoms. The cloud of results would be denser in some places than others. The squared magnitude of the orbital gives a probability density. Artists often draw a boundary enclosing a chosen fraction of that probability. An s orbital has spherical symmetry. A real p orbital has two lobes with opposite signs of the wavefunction, separated by a nodal plane.\n\nA shell is identified by its principal quantum number n. Each shell contains subshells. The s, p, d and f subshells contain 1, 3, 5 and 7 orbitals respectively. At most two electrons can share an orbital, with opposite spin projections.',
@@ -164,6 +169,7 @@ export const atoms: Lesson[] = [
   },
   {
     id: 'configuration',
+    session: sessions.configuration,
     title: 'Electron configurations',
     ask: 'How can a short string of symbols predict the behaviour of an atom?',
     idea: 'An electron configuration lists occupied subshells. In the usual ground-state model for the first 18 elements, fill 1s, 2s, 2p, 3s and then 3p. Each superscript counts electrons. Within equal-energy orbitals, one electron enters each with parallel spins before pairing, in accordance with Hund’s rule.\n\nThe outer electrons of main-group elements dominate many reactions. Square brackets abbreviate a closed-shell core. The filling order is a useful guide. Heavier atoms and transition-metal ions require attention to close energies and exceptions.',
@@ -200,6 +206,7 @@ export const atoms: Lesson[] = [
   },
   {
     id: 'periodicity',
+    session: sessions.periodicity,
     title: 'Reading periodic trends',
     ask: 'Why is sodium easier to ionise than chlorine even though both have three occupied shells?',
     idea: 'Across a period, nuclear charge increases. Electrons in the same outer shell shield one another imperfectly, so the effective attraction generally grows. Main-group atoms usually shrink across a period and require more energy to remove their first electron. Subshell energies and pairing introduce exceptions.\n\nDown a group, an additional occupied shell increases distance and shielding. Atomic radius usually grows and first ionisation energy usually falls. Electronegativity describes attraction for shared electron density in a bond. It is distinct from the energy required to remove an electron from a gaseous atom.',
