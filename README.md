@@ -68,7 +68,9 @@ For a longer investigation, [audit a coating](https://dmoliveira.github.io/chemi
 
 [Progress](https://dmoliveira.github.io/chemistry-atlas/#/progress), [bookmarks](https://dmoliveira.github.io/chemistry-atlas/#/saved) and [notes](https://dmoliveira.github.io/chemistry-atlas/#/notes) stay in the current browser profile. **Export a JSON backup before changing devices or clearing site data.** Import it on another device to merge your work. You can also export notes as Markdown.
 
-Once the offline edition finishes loading on a supported browser, the lessons, labs, reference and notebooks work without a connection. Go to [Films & audio](https://dmoliveira.github.io/chemistry-atlas/#/films) and choose **Save for offline use** to keep all four videos and audio tracks on your device. Individual MP3, MP4 and caption files are also available. Discussion links and external readings require a connection.
+Once the offline edition finishes loading on a supported browser, the lessons, labs, reference and notebooks work without a connection. Discussion links and external readings require a connection.
+
+Before travelling, open [Films & audio](https://dmoliveira.github.io/chemistry-atlas/#/films) while online. Choose **Save for offline use** to download the four films and their audio tracks (13.8 MB). This can take several minutes on a slow connection. Wait for **Ready offline** before disconnecting. You can also download individual MP3, MP4 and caption files.
 
 ## 🎓 Teach a class
 
@@ -82,7 +84,7 @@ A useful post includes a prediction, the setting you changed, the result with un
 
 ## 🛠️ Run and contribute
 
-Use Node.js 24 or 26 and npm. The notebook checks also use Python 3.10 or newer.
+Use Node.js 24 or 26 and npm. The notebook checks also use Python 3. Choose a maintained release.
 
 ```sh
 git clone https://github.com/dmoliveira/chemistry-atlas.git
@@ -101,7 +103,7 @@ npm run test:browser
 
 React and TypeScript provide the reader. SVG and Canvas draw the models. Vite builds a static site in `dist/`. [GitHub Actions](.github/workflows/pages.yml) checks the course, notebooks, models and browser behaviour before publishing the main branch to GitHub Pages.
 
-[Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
+[Review commits by topic](docs/validation.md#review-the-first-edition-by-topic) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
 
 ## 💛 Support the course
 

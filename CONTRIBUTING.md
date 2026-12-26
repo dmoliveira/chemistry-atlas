@@ -4,7 +4,7 @@ Start with a [question](https://github.com/dmoliveira/chemistry-atlas/discussion
 
 ## Run the course locally
 
-Use Node.js 24 or 26, npm and Python 3.10 or newer. Python runs the project notebook checks. Browser visitors need only JavaScript.
+Use Node.js 24 or 26, npm and a maintained version of Python 3. Python runs the project notebook checks. Browser visitors need only JavaScript.
 
 ```sh
 npm ci
@@ -21,6 +21,8 @@ npm run dev
 | Model | `src/labs/` and `src/content/labs.ts` | Pure equations, units, a known case, limits, keyboard access and small screens |
 | Project | `src/content/projects.ts` and `scripts/notebooks.ts` | Synthetic dataset, four tasks, independent numerical check and extension |
 | Media | `src/content/films.ts`, `public/films/` and `scripts/films.mjs` | Use original media with English captions. Check transcript timing and audio-only playback. |
+| Practice | `src/study/calculations.ts`, `src/study/drills.ts` | Independent reference cases, unique prompts, printable answers and versioned shared links |
+| Narration | `src/content/inWords.ts`, `src/study/speech.ts` | Correct spoken units, powers and charges, a readable fallback and no private data |
 | Study records | `src/study/records.ts` | Preserve old identifiers and existing notes. Test valid and invalid backups. |
 
 Use one small branch per learning objective. Explain the assumptions in the text and cite a primary reference or a reliable textbook. Make diagrams readable without colour alone. Keep learning activities virtual, and leave real laboratory protocols out of the course. Please do not add tracking code or send student input to a remote service.
@@ -32,6 +34,8 @@ npm run notebooks
 npm run check
 npm run test:browser
 ```
+
+The [validation guide](docs/validation.md) covers cross-browser checks, release verification and a short manual review.
 
 The first command regenerates the checked-in teaching notebooks. It is needed when a project or notebook template changes. The second runs content, mathematics, progress and notebook tests, checks TypeScript and builds the static site. Playwright starts a local production preview for the last command. Keep generated build output out of Git.
 

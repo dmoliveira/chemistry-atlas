@@ -27,7 +27,21 @@ test('README links resolve to local files and existing course destinations', () 
   ])
   for (const link of links) {
     if (!link.startsWith('https://')) {
-      assert.ok(existsSync(link), link)
+      const [file, anchor] = link.split('#')
+      assert.ok(existsSync(file), link)
+      if (anchor) {
+        const headings = readFileSync(file, 'utf8')
+          .split('\n')
+          .filter((line) => line.startsWith('#'))
+          .map((line) =>
+            line
+              .replace(/^#+ /, '')
+              .toLowerCase()
+              .replace(/[^a-z0-9 -]/g, '')
+              .replaceAll(' ', '-'),
+          )
+        assert.ok(headings.includes(anchor), link)
+      }
     } else if (link.startsWith(prefix + '#/')) {
       const path = link.slice(prefix.length + 2).split('?')[0]
       assert.ok(menu.has(path) || validPage(path), link)
