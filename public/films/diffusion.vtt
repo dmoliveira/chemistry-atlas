@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.250
+Picture a tiny particle suspended in water. Molecules jostle it from every side.
+
+00:00:06.250 --> 00:00:12.650
+Each step seems unpredictable. Can we say anything about a thousand particles?
+
+00:00:12.650 --> 00:00:19.400
+Start them together. After a while, some move left. Others move right.
+
+00:00:19.400 --> 00:00:26.250
+Their average position stays close to the start, even as the cloud spreads.
+
+00:00:26.250 --> 00:00:32.549
+To measure that spread, square each displacement before taking the average.
+
+00:00:32.549 --> 00:00:39.150
+For ordinary diffusion, this average grows in proportion to time.
+
+00:00:39.150 --> 00:00:45.650
+Take the square root, and you have a typical distance.
+
+00:00:45.650 --> 00:00:53.300
+So, to double that distance, you'll need four times as long.
+
+00:00:53.300 --> 00:01:00.000
+Test that idea in the lab. How long would it take to go three times as far?

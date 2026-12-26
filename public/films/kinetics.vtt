@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.200 --> 00:00:06.220
+Imagine a sample containing eighty molecules of a reactant.
+
+00:00:06.220 --> 00:00:12.650
+Each molecule has the same chance of reacting in the next second.
+
+00:00:12.650 --> 00:00:19.650
+Suppose the half-life is ten seconds. How many molecules will remain?
+
+00:00:19.650 --> 00:00:26.150
+After ten seconds, we expect forty. After another ten, just twenty.
+
+00:00:26.150 --> 00:00:32.400
+Wait ten seconds more. Now we expect ten.
+
+00:00:32.400 --> 00:00:39.150
+Each interval takes away the same fraction, but a smaller number.
+
+00:00:39.150 --> 00:00:45.650
+That's why the curve flattens, even though the rate constant hasn't changed.
+
+00:00:45.650 --> 00:00:53.150
+With just a few molecules, the actual count will jump around that prediction.
+
+00:00:53.150 --> 00:01:00.000
+Try doubling the initial amount. What happens to the half-life?
