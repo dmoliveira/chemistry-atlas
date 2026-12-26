@@ -173,6 +173,10 @@ test('the offline edition includes lazy pages, illustrations and scripts', async
     await expect(page.locator('.exercises legend')).toHaveCount(2)
     await page.goto('./#/project/matter')
     await expect(page.locator('h1')).toHaveText(projectTitles.matter)
+    await page.getByRole('button', { name: /Debug a formula/ }).click()
+    await page.locator('#expression').fill('mass * 10 / (rho * area)')
+    await page.locator('#expression').press('Enter')
+    await expect(page.locator('#debug-message')).toContainText('5 of 5 passed')
     await page.goto('./#/reference')
     await expect(page.locator('.reference-grid article')).toHaveCount(lessons.length)
   } finally {

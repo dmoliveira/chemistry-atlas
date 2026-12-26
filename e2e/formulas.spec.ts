@@ -1,0 +1,103 @@
+import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { exercises } from '../src/formulas/exercises'
+import { topics } from '../src/content/workshops'
+import { storageKey } from '../src/study/records'
+
+test('debug all 16 project calculations on a small phone using the keyboard', async ({ page }) => {
+  test.setTimeout(135000)
+  await page.setViewportSize({ width: 320, height: 790 })
+  const field = page.getByRole('textbox', { name: /Your formula/ })
+  const message = page.locator('#debug-message')
+  for (const id of topics) {
+    const entry = exercises[id]
+    await page.goto('./#/project/' + id + '?debug=1')
+    await expect(field).toHaveValue(entry.starter)
+    await field.press('Enter')
+    await expect(message).toContainText(/Check case [1-3]/)
+    await expect(page.locator('.debug-results tbody tr')).toHaveCount(3)
+    await field.fill(entry.solution)
+    await expect(message).toContainText('Run again')
+    await field.press('Enter')
+    await expect(message).toContainText('5 of 5 passed')
+    await expect(page.locator('.debug-results .ok')).toHaveCount(5)
+    await page.getByText('See one solution and why it works').click()
+    await expect(page.locator('.debug-help code')).toHaveText(entry.solution)
+    const width = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(width, id).toBe(320)
+  }
+  const record = await page.evaluate((k) => JSON.parse(localStorage.getItem(k)!), storageKey)
+  expect(record.debugged).toEqual(topics)
+  expect(record.tasks).toEqual([])
+  expect(record.done).toEqual([])
+  await page.goto('./#/progress')
+  await expect(page.getByText('16 / 16 formulas passed')).toBeVisible()
+  await page.goto('./#/projects')
+  await expect(page.locator('.formula-passed')).toHaveCount(16)
+})
+
+test('a shortcut fails on new inputs, equivalent repairs pass and the expression remains private', async ({
+  page,
+}) => {
+  await page.goto('./#/project/matter')
+  const field = page.locator('#expression')
+  const message = page.locator('#debug-message')
+  const toggle = page.getByRole('button', { name: /Debug a formula/ })
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await toggle.press('Enter')
+  await field.fill('10 * mass / (2.7 * area)')
+  await page.getByRole('button', { name: 'Run tests' }).click()
+  await expect(message).toContainText('4 of 5 passed')
+  await expect(message).toContainText('Check case 4')
+  await expect(message).toContainText('density has changed')
+  await field.fill('rho/mass')
+  await field.press('Enter')
+  await expect(message).toContainText('Division by zero')
+  await field.fill('Mass * 10')
+  await field.press('Enter')
+  await expect(message).toContainText('Unknown name')
+  await expect(field).toHaveAttribute('aria-invalid', 'true')
+  await field.fill('rho * (')
+  await page.getByRole('button', { name: /Insert area coated area/ }).click()
+  await page.getByRole('button', { name: 'Insert )', exact: true }).click()
+  await expect(field).toHaveValue('rho * (area)')
+  await expect(field).toHaveAttribute('aria-invalid', 'false')
+  const fix = '(mass / area) * 10 / rho'
+  await field.fill(fix)
+  await toggle.click()
+  await toggle.click()
+  await expect(field).toHaveValue(fix)
+  await field.press('Enter')
+  await expect(message).toContainText('5 of 5 passed')
+  const saved = await page.evaluate((k) => localStorage.getItem(k)!, storageKey)
+  expect(JSON.parse(saved).debugged).toEqual(['matter'])
+  expect(saved).not.toContain(fix)
+  await page.emulateMedia({ media: 'print' })
+  await expect(field).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+  await page.getByRole('button', { name: 'Start over' }).click()
+  await expect(field).toHaveValue(exercises.matter.starter)
+  await expect(page.locator('.debug-results tbody tr')).toHaveCount(3)
+  await page.reload()
+  await expect(toggle).toContainText('Passed before')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await page.getByRole('button', { name: 'Search', exact: true }).click()
+  const finder = page.getByLabel('Search lessons, labs and elements')
+  await finder.fill('Euler drift')
+  await finder.press('Enter')
+  await expect(page).toHaveURL(/#\/project\/simulation\?debug=1$/)
+  await expect(field).toHaveValue(exercises.simulation.starter)
+})
+
+test('a calculator with an error and its feedback has accessible controls and headings', async ({
+  page,
+}) => {
+  await page.goto('./#/project/acids?debug=1')
+  await page.locator('#expression').press('Enter')
+  await page.getByText('Get a hint', { exact: true }).click()
+  await page.getByText('How to enter a formula', { exact: true }).click()
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(result.violations.map((v) => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])).toEqual([])
+})
