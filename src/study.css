@@ -219,3 +219,51 @@
 .plan-marker + .label {
   display: flex;
 }
+
+.practice-wrap:focus {
+  outline: none;
+}
+.worksheet {
+  display: none;
+}
+.worksheet-tools {
+  border-top: 1px solid var(--line);
+  margin-top: 25px;
+  padding-top: 19px;
+}
+.worksheet-tools .actions {
+  gap: 12px 24px;
+}
+.worksheet-tools label:not(.field) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.worksheet-tools input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.worksheet-link {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 20px;
+  background: #e7eff1;
+}
+.worksheet-link .field {
+  flex: 1 1 300px;
+  margin: 0;
+}
+.worksheet-link input {
+  min-width: 0;
+  width: 100%;
+  font: 500 0.85rem var(--mono);
+}
+.worksheet-link small {
+  width: 100%;
+}

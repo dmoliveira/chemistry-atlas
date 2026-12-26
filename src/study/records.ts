@@ -74,6 +74,14 @@ export function isCorrect(q: Question, input: string) {
   const rounding = 2 * Number.EPSILON * Math.max(Math.abs(value), Math.abs(q.correct))
   return Number.isFinite(value) && error <= q.tolerance + rounding
 }
+// Avoid exposing binary rounding noise. Only shorten an answer if the
+// displayed value still passes the same grading rule used by the quiz.
+export function displayAnswer(q: Question) {
+  if (q.kind === 'choice') return q.correct
+  const concise = String(Number(q.correct.toPrecision(6)))
+  const value = isCorrect(q, concise) ? concise : String(q.correct)
+  return value + (q.unit ? ' ' + q.unit : '')
+}
 export function validPage(key: string) {
   const [kind, id, extra] = key.split('/')
   if (extra !== undefined || !id) return false

@@ -8,7 +8,6 @@ import { Header, Footer } from './components/Navigation'
 import { Curriculum, Chapter } from './components/Curriculum'
 import { titleFor } from './components/Common'
 import { Notebook, Review } from './components/Notebook'
-import { Practice } from './components/Practice'
 import './styles.css'
 import './study.css'
 import './print.css'
@@ -17,6 +16,7 @@ import { bySymbol } from './content/elements'
 import { films } from './content/films'
 import { labById } from './content/labs'
 import { plans } from './content/plans'
+const Practice = lazy(() => import('./components/Practice'))
 const Info = lazy(() => import('./components/Info'))
 const Reference = lazy(() => import('./components/Reference'))
 const Paths = lazy(() => import('./components/Paths'))

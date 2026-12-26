@@ -1,18 +1,10 @@
 import { useState, useId, useMemo } from 'react'
 import { Check, CheckCircle2, CircleHelp, RotateCcw } from 'lucide-react'
 import type { Question } from '../content/schema'
-import { add, isCorrect, today } from '../study/records'
+import { add, displayAnswer, isCorrect, today } from '../study/records'
 import { useStudy } from '../study/Study'
+import { shuffle } from '../study/shuffle'
 import { Hint } from './Common'
-
-export function shuffle<T>(data: readonly T[]) {
-  const a = [...data]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
 
 export function Quiz({
   q,
@@ -130,7 +122,7 @@ export function Quiz({
               ) : (
                 'Solution'
               )}{' '}
-              · {q.correct} {q.kind === 'numeric' && q.unit}
+              · {displayAnswer(q)}
             </strong>
             <p>{q.why}</p>
             <button type="button" className="text-link" onClick={() => select('')}>

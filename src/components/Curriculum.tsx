@@ -2,6 +2,7 @@ import { projectTitles } from '../content/projectTitles'
 import { useState } from 'react'
 import {
   ArrowRight,
+  Calculator,
   BookOpen,
   CheckCircle2,
   ChevronRight,
@@ -181,6 +182,16 @@ export function Chapter({ chapter: c }: { chapter: Module }) {
             <p>{labById.get(c.lab)?.question}</p>
             <a href={'#/lab/' + c.lab} className="text-link">
               Open lab <ArrowRight size={16} />
+            </a>
+          </div>
+          <div className="panel">
+            <span className="label">
+              <Calculator size={17} /> Practice room
+            </span>
+            <h3>Try six calculations</h3>
+            <p>Mix three skills from this chapter, or choose one to practise with new numbers.</p>
+            <a className="text-link" href={'#/practice?chapter=' + c.id}>
+              Practise this chapter <ArrowRight size={16} />
             </a>
           </div>
           <ReadingList chapter={c} />

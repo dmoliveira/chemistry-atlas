@@ -85,6 +85,7 @@ test('practice generates six unique calculation prompts and a useful summary', a
   await page.goto('./#/practice')
   await page.getByRole('combobox', { name: 'Chapter' }).selectOption('matter')
   await page.getByRole('combobox', { name: 'Question type' }).selectOption('drill')
+  await page.getByRole('combobox', { name: 'Calculation skill' }).selectOption('density')
   await page.getByRole('button', { name: 'Begin practice' }).click()
   const seen = new Set()
   for (let i = 0; i < 6; i++) {

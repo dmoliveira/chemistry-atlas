@@ -1,222 +1,62 @@
-import { number } from '../content/schema'
+import { shuffle } from './shuffle'
 import { byId, course } from '../content/course'
+import { calculations } from './calculations'
 
-/** Each question draws fresh input values. Passing an RNG makes every variant testable. */
-export function drill(chapter: string, rng = Math.random) {
-  const pick = (n: number) => 1 + Math.floor(rng() * n)
-  const a = pick(9) + 1,
-    b = pick(6) + 1,
-    c = pick(5)
-  const data = {
-    matter: [
-      'density',
-      number(
-        'A film has a mass of ' + a * b + ' g and volume ' + b + ' cm³. Calculate its density.',
-        a,
-        'g/cm³',
-        'Divide the mass ' + a * b + ' g by ' + b + ' cm³.',
-      ),
-    ],
-    atoms: [
-      'identity',
-      number(
-        'An isotope has ' + a + ' protons and mass number ' + (2 * a + c) + '. How many neutrons?',
-        a + c,
-        'neutrons',
-        'Subtract ' + a + ' protons from ' + (2 * a + c) + ' nucleons.',
-      ),
-    ],
-    bonds: [
-      'lewis',
-      number(
-        'An alkane has ' +
-          a +
-          ' carbon atoms and ' +
-          (2 * a + 2) +
-          ' hydrogen atoms. How many valence electrons are available for its Lewis structure?',
-        6 * a + 2,
-        'electrons',
-        'Each carbon supplies four electrons and each hydrogen supplies one. Add 4 × ' +
-          a +
-          ' and ' +
-          (2 * a + 2) +
-          '.',
-      ),
-    ],
-    reactions: [
-      'limiting',
-      number(
-        'For 2A + B → 3C, a model starts with ' +
-          2 * a +
-          ' mol A and ' +
-          b +
-          ' mol B. Find the maximum amount of C.',
-        3 * Math.min(a, b),
-        'mol',
-        'The extent is the lesser of ' + a + ' and ' + b + ' mol. Multiply by three.',
-      ),
-    ],
-    mixtures: [
-      'dilution',
-      number(
-        'A ' +
-          a +
-          ' mM stock of volume ' +
-          c * 10 +
-          ' mL is diluted to ' +
-          b * c * 10 +
-          ' mL. Estimate the new concentration.',
-        a / b,
-        'mM',
-        'The dilution factor is ' + b + '. Divide ' + a + ' mM by this factor.',
-        0.005,
-      ),
-    ],
-    energy: [
-      'heat',
-      number(
-        'A ' +
-          a +
-          ' g sample has c = ' +
-          b +
-          ' J/(g·K). How much energy raises its temperature by ' +
-          c +
-          ' K?',
-        a * b * c,
-        'J',
-        'Use q = mcΔT and multiply ' + a + ' × ' + b + ' × ' + c + '.',
-      ),
-    ],
-    rates: [
-      'halflife',
-      number(
-        'A first-order sample starts at ' +
-          16 * a +
-          ' mmol with a ' +
-          b +
-          ' s half-life. Find the amount after ' +
-          b * c +
-          ' s.',
-        (16 * a) / 2 ** c,
-        'mmol',
-        'There are ' + c + ' half-lives. Divide the initial amount by ' + 2 ** c + '.',
-      ),
-    ],
-    acids: [
-      'titration',
-      number(
-        'A strong monoprotic acid sample has volume ' +
-          b * c * 10 +
-          ' mL and concentration ' +
-          a +
-          ' mM. What volume of ' +
-          b +
-          ' mM strong monobasic titrant gives equivalence?',
-        10 * a * c,
-        'mL',
-        'The volume ratio is acid concentration divided by base concentration. Multiply the acid volume by ' +
-          a +
-          ' / ' +
-          b +
-          '.',
-      ),
-    ],
-    cells: [
-      'capacity',
-      number(
-        'A model pack rated at ' +
-          a +
-          ' V and ' +
-          b +
-          ' Ah powers a ' +
-          c +
-          ' W load. Estimate ideal runtime.',
-        (a * b) / c,
-        'h',
-        'Divide ' + a * b + ' Wh by ' + c + ' W.',
-        0.005,
-      ),
-    ],
-    carbon: [
-      'chains',
-      number(
-        'A chain of ' +
-          a * 100 +
-          ' repeat units has a repeat molar mass of ' +
-          b * 10 +
-          ' g/mol. Ignore end groups. Estimate chain molar mass.',
-        a * b * 1000,
-        'g/mol',
-        'Multiply ' + a * 100 + ' by ' + b * 10 + '.',
-      ),
-    ],
-    solids: [
-      'defects',
-      number(
-        'There are ' +
-          a * b +
-          ' vacancies among ' +
-          b * 10000 +
-          ' crystal sites. What is the percentage of vacant sites?',
-        a / 100,
-        '%',
-        'Divide the number of vacancies by the original number of sites and multiply by 100.',
-        0.0001,
-      ),
-    ],
-    sensors: [
-      'calibration',
-      number(
-        'A sensor has response S = ' +
-          a +
-          'c + ' +
-          b +
-          ' with c in mM. The signal is ' +
-          (a * c + b) +
-          '. Find c.',
-        c,
-        'mM',
-        'Subtract the offset ' + b + ' and divide by the slope ' + a + '.',
-      ),
-    ],
-    quantum: [
-      'box',
-      number(
-        'Find the ratio E' + a + ' / E1 for an electron in a fixed infinite box.',
-        a * a,
-        '',
-        'Each energy scales with the square of its state number, so square ' + a + '.',
-      ),
-    ],
-    simulation: [
-      'neighbours',
-      number(
-        'A direct loop visits every unordered pair among ' + (a * b + c) + ' atoms. How many pairs?',
-        ((a * b + c) * (a * b + c - 1)) / 2,
-        'pairs',
-        'Multiply ' + (a * b + c) + ' by ' + (a * b + c - 1) + ' and divide by two.',
-      ),
-    ],
-    transport: [
-      'walk',
-      number(
-        'In one dimension, D = ' + a + ' µm²/s. Find the mean-square displacement after ' + b + ' s.',
-        2 * a * b,
-        'µm²',
-        'Use 2Dt, so multiply 2 × ' + a + ' × ' + b + '.',
-      ),
-    ],
-    data: [
-      'metrics',
-      number(
-        'Two predictions have residuals of −' + a + ' K and +' + b + ' K. Find MAE.',
-        (a + b) / 2,
-        'K',
-        'Average the magnitudes ' + a + ' and ' + b + '.',
-      ),
-    ],
-  } as const
-  const [id, q] = data[chapter as keyof typeof data]
-  return { lesson: byId.get(id)!, q, record: undefined }
+// The versioned link names the calculations and inputs, not a random seed.
+// Previously shared questions keep working when new topics or skills are added.
+const recipes = new Map(Object.values(calculations).flat())
+const topics = course.map((c) => c.id)
+export function skillsFor(topic: string) {
+  return topics.includes(topic) ? calculations[topic].map(([id]) => byId.get(id)!) : []
 }
-export const drillChapters = course.map((c) => c.id)
+function make(id: string, a: number, b: number, c: number) {
+  return {
+    lesson: byId.get(id)!,
+    q: recipes.get(id)!(a, b, c),
+    code: `${id}.${a}${b}${c}`,
+  }
+}
+export type Drill = ReturnType<typeof make>
+
+export function drawSet(topic: string, skill = 'all', rng = Math.random) {
+  const pick = (n: number) => Math.floor(n * rng())
+  const skills = skillsFor(topic).map((l) => l.id)
+  let ids: string[]
+  if (topic === 'all') {
+    ids = shuffle(topics, rng)
+      .slice(0, 6)
+      .map((name) => {
+        const list = calculations[name]
+        return list[pick(list.length)][0]
+      })
+  } else if (skills.includes(skill)) {
+    ids = Array<string>(6).fill(skill)
+  } else if (skills.length === 3) {
+    // One of each skill in each half of a chapter workout.
+    ids = [...shuffle(skills, rng), ...shuffle(skills, rng)]
+  } else {
+    throw new Error('Unknown practice chapter')
+  }
+  const inputs = shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10], rng)
+  return ids.map((id, i) => make(id, inputs[i], 2 + pick(6), 1 + pick(5)))
+}
+export function setPath(deck: Drill[]) {
+  return '#/practice?v=1&set=' + deck.map((d) => d.code).join(',')
+}
+export function readSet(search: string): Drill[] | null {
+  if (search.length > 400) return null
+  const params = new URLSearchParams(search)
+  if (params.get('v') !== '1') return null
+  const entries = params.get('set')?.split(',')
+  if (!entries || entries.length !== 6) return null
+  const result: Drill[] = []
+  for (const code of entries) {
+    const match = /^([a-z-]+)\.(10|[2-9])([2-7])([1-5])$/.exec(code)
+    if (!match || !recipes.has(match[1])) return null
+    const [, id, a, b, c] = match
+    const item = make(id, Number(a), Number(b), Number(c))
+    if (result.some((d) => d.q.prompt === item.q.prompt)) return null
+    result.push(item)
+  }
+  return result
+}

@@ -181,3 +181,57 @@
     font-size: 8pt;
   }
 }
+
+@media print {
+  .numerical-practice > :not(.practice-wrap),
+  .numerical-practice .practice-wrap > :not(.worksheet) {
+    display: none !important;
+  }
+  .numerical-practice .practice-wrap {
+    max-width: none;
+  }
+  .worksheet {
+    display: block;
+    line-height: 1.35;
+    font-size: 10.5pt;
+  }
+  .worksheet h2 {
+    font-size: 18pt;
+    margin: 0 0 9pt;
+  }
+  .worksheet p {
+    margin: 5pt 0;
+    font-size: inherit;
+  }
+  .worksheet ol {
+    padding-left: 19pt;
+    margin: 14pt 0 0;
+  }
+  .worksheet li {
+    break-inside: avoid;
+    margin: 0 0 13pt;
+    padding-left: 4pt;
+  }
+  .worksheet li::marker {
+    font-weight: 700;
+  }
+  .answer-line {
+    display: flex;
+    gap: 8pt;
+    margin: 30pt 0 0;
+    color: var(--muted);
+    font-size: 9pt;
+  }
+  .answer-line:before {
+    content: '';
+    order: 1;
+    flex: 1;
+    border-bottom: 1px solid var(--line);
+  }
+  .answer-line span:last-child {
+    order: 2;
+  }
+  .answer-key {
+    break-before: page;
+  }
+}
