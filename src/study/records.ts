@@ -1,3 +1,4 @@
+import { stages, validSkill } from '../content/checkpoints'
 import { caseCount, caseKey, isTopic, type Topic } from '../content/workshops'
 import { planById } from './itinerary'
 import { byId, course, lessons } from '../content/catalogue'
@@ -16,6 +17,7 @@ export type StudyRecord = {
   saved: string[]
   checks: string[]
   attempts: Record<string, Attempt>
+  skills: Record<string, Attempt & { form: 0 | 1 }>
   cases: string[]
   independentCases: string[]
   tasks: string[]
@@ -32,6 +34,7 @@ export const initial = (): StudyRecord => ({
   saved: [],
   checks: [],
   attempts: {},
+  skills: {},
   cases: [],
   independentCases: [],
   tasks: [],
@@ -153,6 +156,7 @@ export function validPage(key: string) {
       (query === undefined || (/^case=[2-9]$/.test(query) && Number(query.slice(5)) <= caseCount))
     )
   }
+  if (kind === 'checkpoint') return stages.some((s) => s.id === id)
   if (kind === 'lesson') return byId.has(id)
   if (kind === 'lab') return labById.has(id)
   if (kind === 'chapter' || kind === 'project') return course.some((c) => c.id === id)
@@ -165,6 +169,16 @@ const object = (x: unknown): x is Record<string, unknown> =>
   !!x && typeof x === 'object' && !Array.isArray(x)
 const parseError = 'This file is not a valid Chemistry Atlas backup. Your work is unchanged.'
 const validCheck = (key: string) => /\/[01]$/.test(key) && byId.has(key.slice(0, -2))
+function isAttempt(entry: unknown): entry is Attempt {
+  return (
+    object(entry) &&
+    (entry.result === 'missed' || entry.result === 'assisted' || entry.result === 'independent') &&
+    typeof entry.at === 'number' &&
+    Number.isSafeInteger(entry.at) &&
+    entry.at >= 0 &&
+    entry.at <= 8e15
+  )
+}
 export function parseRecord(raw: string): StudyRecord {
   if (raw.length > 6_000_000) throw Error(parseError)
   const d: unknown = JSON.parse(raw)
@@ -204,16 +218,24 @@ export function parseRecord(raw: string): StudyRecord {
     for (const [key, entry] of Object.entries(d.attempts)) {
       if (
         !validCheck(key) ||
-        !object(entry) ||
-        (entry.result !== 'missed' && entry.result !== 'assisted' && entry.result !== 'independent') ||
-        (entry.result !== 'missed' && !clean.checks.includes(key)) ||
-        typeof entry.at !== 'number' ||
-        !Number.isSafeInteger(entry.at) ||
-        entry.at < 0 ||
-        entry.at > 8e15
+        !isAttempt(entry) ||
+        (entry.result !== 'missed' && !clean.checks.includes(key))
       )
         throw Error(parseError)
       clean.attempts[key] = { result: entry.result, at: entry.at }
+    }
+  }
+  if (d.skills !== undefined) {
+    if (!object(d.skills)) throw Error(parseError)
+    for (const [key, entry] of Object.entries(d.skills)) {
+      if (
+        !validSkill(key) ||
+        !isAttempt(entry) ||
+        !('form' in entry) ||
+        (entry.form !== 0 && entry.form !== 1)
+      )
+        throw Error(parseError)
+      clean.skills[key] = { result: entry.result, at: entry.at, form: entry.form }
     }
   }
   clean.tasks = list(d.tasks, (x) => /\/[0-3]$/.test(x) && course.some((c) => c.id === x.slice(0, -2)))
@@ -242,11 +264,20 @@ export function parseRecord(raw: string): StudyRecord {
   }
   return clean
 }
+function latest<T extends Attempt>(local: Record<string, T>, other: Record<string, T>) {
+  const merged = { ...local }
+  for (const [key, entry] of Object.entries(other)) {
+    const here = merged[key]
+    if (!here || entry.at > here.at) merged[key] = entry
+  }
+  return merged
+}
 export function mergeRecords(local: StudyRecord, other: StudyRecord) {
   const data = {
     ...local,
     notes: { ...local.notes },
-    attempts: { ...local.attempts },
+    attempts: latest(local.attempts, other.attempts),
+    skills: latest(local.skills, other.skills),
     reviews: { ...local.reviews },
     last: local.last || other.last,
     plan: local.plan || other.plan,
@@ -270,10 +301,6 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     if (merged.length > 8000)
       throw Error('Combined note is too long. Export and shorten your note before merging.')
     data.notes[k] = merged
-  }
-  for (const [key, entry] of Object.entries(other.attempts)) {
-    const here = data.attempts[key]
-    if (!here || entry.at > here.at) data.attempts[key] = entry
   }
   for (const [k, r] of Object.entries(other.reviews))
     if (!data.reviews[k] || r.due > data.reviews[k].due) data.reviews[k] = r

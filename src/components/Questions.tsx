@@ -12,11 +12,13 @@ export function Quiz({
   hint,
   index,
   onGrade,
+  onMiss,
 }: {
   q: Question
   record?: string
   hint?: string
   index: number
+  onMiss?: () => void
   onGrade?: (firstTry: boolean) => void
 }) {
   const { data, update } = useStudy()
@@ -46,7 +48,10 @@ export function Quiz({
     if (pass) {
       finish(true)
       onGrade?.(first)
-    } else hintShown(true)
+    } else {
+      hintShown(true)
+      if (!solved && !attempted) onMiss?.()
+    }
     show(pass ? 'correct' : 'wrong')
     mark(true)
   }
