@@ -27,6 +27,7 @@ export function titleFor(key: string) {
   if (k === 'lab') return labById.get(id)?.title
   if (k === 'element' && e) return e.name + ' (' + e.symbol + ')'
   if (k === 'film') return films.find((f) => f.id === id)?.title
+  if (k in Object.prototype) return undefined
   return (
     {
       home: 'Overview',

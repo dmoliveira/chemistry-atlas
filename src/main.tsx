@@ -7,7 +7,10 @@ import { Home } from './components/Home'
 import { Header, Footer } from './components/Navigation'
 import { Curriculum, Chapter } from './components/Curriculum'
 import { titleFor } from './components/Common'
+import { Notebook, Review } from './components/Notebook'
+import { Practice } from './components/Practice'
 import './styles.css'
+import './study.css'
 
 function route() {
   return location.hash.slice(1).replace(/^\//, '').split('?')[0] || 'home'
@@ -16,6 +19,9 @@ function Pages({ path }: { path: string }) {
   const [type, id] = path.split('/')
   const chapter = course.find((c) => c.id === id)
   if (type === 'lesson' && byId.has(id)) return <Reader lesson={byId.get(id)!} />
+  if (path === 'progress' || path === 'notes' || path === 'saved') return <Notebook page={path} />
+  if (path === 'review') return <Review />
+  if (path === 'practice') return <Practice />
   if (path === 'home') return <Home />
   if (path === 'curriculum') return <Curriculum />
   if (type === 'chapter' && chapter) return <Chapter chapter={chapter} />
