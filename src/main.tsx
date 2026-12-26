@@ -14,6 +14,8 @@ import './study.css'
 
 import { bySymbol } from './content/elements'
 import { films } from './content/films'
+import { labById } from './content/labs'
+const Labs = lazy(() => import('./labs/Labs'))
 const Films = lazy(() => import('./components/Films'))
 const Elements = lazy(() => import('./components/Elements'))
 
@@ -30,6 +32,8 @@ function Pages({ path }: { path: string }) {
   const film = films.find((f) => f.id === id)
   if (path === 'films') return <Films />
   if (type === 'film' && film) return <Films film={film} />
+  if (path === 'labs') return <Labs />
+  if (type === 'lab' && labById.has(id)) return <Labs lab={labById.get(id)!} />
   if (path === 'table') return <Elements />
   if (type === 'element' && bySymbol.has(id)) return <Elements symbol={id} />
   if (path === 'home') return <Home />
