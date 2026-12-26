@@ -1,0 +1,181 @@
+.project-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.project-list article {
+  display: flex;
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.project-list article > a {
+  width: 100%;
+  display: flex;
+  min-width: 0;
+}
+.project-list .tile-art {
+  width: 29%;
+  display: grid;
+  place-items: center;
+}
+.project-list img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+.project-list .grow {
+  padding: 23px 22px;
+}
+.project-list .save {
+  position: absolute;
+  right: 8px;
+  top: 9px;
+}
+.project-list h2 {
+  font-size: clamp(1.5rem, 2vw, 1.85rem);
+  margin: 12px 0 6px;
+}
+.project-list .label {
+  font-size: 0.7rem;
+  max-width: calc(100% - 22px);
+}
+.project-list p {
+  font-size: 0.89rem;
+}
+.project-meter {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 13px 0 0;
+}
+.project-meter small {
+  flex: none;
+}
+.project-meter progress {
+  margin: 0;
+}
+.project-brief > p {
+  margin-top: 12px;
+}
+.data-scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 22px 0;
+}
+.dataset {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  text-align: right;
+  font: 500 0.9rem/1.5 var(--mono);
+}
+.dataset th,
+.dataset td {
+  padding: 11px 15px;
+}
+.dataset th {
+  font-weight: 500;
+  background: #e6efef;
+}
+.dataset td {
+  border-top: 1px solid var(--line);
+}
+.dataset tr:nth-child(even) {
+  background: #f6f7f3;
+}
+.project-brief > small {
+  display: block;
+  margin: 12px 0 34px;
+}
+.task-list {
+  margin: 10px 0 37px;
+}
+.task-list label {
+  display: flex;
+  gap: 16px;
+  align-items: baseline;
+  padding: 17px 0;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+}
+.task-list input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 0;
+  transform: translateY(3px);
+  accent-color: var(--green);
+}
+.task-list strong {
+  font: 500 0.79rem var(--mono);
+  color: var(--muted);
+  margin-right: 10px;
+}
+.task-list label.done strong {
+  color: var(--green);
+}
+.sample-code {
+  margin: 22px 0 40px;
+  padding: 17px 22px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.sample-code summary {
+  cursor: pointer;
+  font-weight: 620;
+  color: var(--blue);
+}
+.sample-code p {
+  margin: 14px 0;
+  font-size: 0.95rem;
+}
+.sample-code pre {
+  max-width: 100%;
+  overflow: auto;
+  background: var(--ink);
+  color: var(--white);
+  padding: 22px;
+  border-radius: 10px;
+  font: 500 0.88rem/1.75 var(--mono);
+  tab-size: 4;
+}
+.sample-code code {
+  font-family: inherit;
+}
+@media (max-width: 980px) {
+  .project-list {
+    grid-template-columns: 1fr;
+  }
+  .project-list .tile-art {
+    width: 22%;
+  }
+  .project-list .tile-art img {
+    max-width: 160px;
+  }
+}
+@media (max-width: 620px) {
+  .project-list .tile-art {
+    width: 24%;
+  }
+  .project-list .grow {
+    padding: 18px 14px;
+  }
+  .project-list .save {
+    top: 6px;
+    right: 3px;
+  }
+  .project-list .label {
+    font-size: 0.63rem;
+  }
+  .sample-code {
+    padding: 15px;
+  }
+  .sample-code pre {
+    padding: 14px;
+    font-size: 0.8rem;
+  }
+}

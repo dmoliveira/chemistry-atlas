@@ -1,3 +1,4 @@
+import { projectTitles } from '../content/projectTitles'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -165,7 +166,8 @@ export function Chapter({ chapter: c }: { chapter: Module }) {
           ))}
           <a className="next" href={'#/project/' + c.id}>
             <span>
-              <small>Apply this chapter</small>Open the project
+              <small>Apply this chapter</small>
+              {projectTitles[c.id]}
             </span>
             <ArrowRight size={20} />
           </a>

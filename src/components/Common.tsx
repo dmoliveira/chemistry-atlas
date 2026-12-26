@@ -1,3 +1,4 @@
+import { projectTitles } from '../content/projectTitles'
 import { useState, type ReactNode } from 'react'
 import {
   ArrowRight,
@@ -23,7 +24,7 @@ export function titleFor(key: string) {
   const e = bySymbol.get(id)
   if (k === 'lesson') return byId.get(id)?.title
   if (k === 'chapter') return chapter?.title
-  if (k === 'project' && chapter) return chapter.title + ' project'
+  if (k === 'project' && chapter) return projectTitles[chapter.id]
   if (k === 'lab') return labById.get(id)?.title
   if (k === 'element' && e) return e.name + ' (' + e.symbol + ')'
   if (k === 'film') return films.find((f) => f.id === id)?.title
