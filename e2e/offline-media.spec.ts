@@ -1,6 +1,14 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { films } from '../src/content/films'
+
+function cacheCount(page: Page) {
+  return page.evaluate(async () => {
+    const prefix = 'chemistry-atlas-media:' + new URL('./', location.href).href + ':'
+    const key = (await caches.keys()).find((k) => k.startsWith(prefix))
+    return key ? (await (await caches.open(key)).keys()).length : 0
+  })
+}
 
 test('optional media works offline, including byte-range seeking and playback from captions', async ({
   page,
@@ -11,16 +19,10 @@ test('optional media works offline, including byte-range seeking and playback fr
   const save = page.getByRole('button', { name: /Save for offline use/ })
   const remove = page.getByRole('button', { name: 'Remove offline media' })
   await expect(save).toBeEnabled({ timeout: 60_000 })
-  const cacheCount = () =>
-    page.evaluate(async () => {
-      const prefix = 'chemistry-atlas-media:' + new URL('./', location.href).href + ':'
-      const key = (await caches.keys()).find((k) => k.startsWith(prefix))
-      return key ? (await (await caches.open(key)).keys()).length : 0
-    })
-  expect(await cacheCount()).toBe(0)
+  expect(await cacheCount(page)).toBe(0)
   await save.click()
   await expect(remove).toBeVisible({ timeout: 60_000 })
-  expect(await cacheCount()).toBe(films.length * 2)
+  expect(await cacheCount(page)).toBe(films.length * 2)
   await context.setOffline(true)
   try {
     await page.reload({ waitUntil: 'domcontentloaded' })
@@ -65,14 +67,59 @@ test('optional media works offline, including byte-range seeking and playback fr
     await page.goto('./#/films')
     await remove.click()
     await expect(save).toBeEnabled()
-    expect(await cacheCount()).toBe(0)
+    expect(await cacheCount(page)).toBe(0)
     await page.goto('./#/lesson/particles')
     await expect(page.locator('.quiz')).toHaveCount(2)
-    await page.goto('./#/films')
-    await save.click()
-    await expect(page.locator('.media-pack [role=status]')).toContainText('Could not save')
-    expect(await cacheCount()).toBe(0)
   } finally {
     await context.setOffline(false)
   }
 })
+
+// A browser's simulated offline mode may leave worker fetches online. Exercise a
+// real HTTP failure on a separate local origin, without changing any deployed files.
+if (!process.env.ATLAS_URL)
+  test('an interrupted download leaves no partial media and can be retried', async ({ page }) => {
+    test.setTimeout(120_000)
+    const { preview } = await import('vite')
+    let fail = true,
+      blocked = 0
+    const server = await preview({
+      configFile: false,
+      preview: { host: '127.0.0.1', port: 0 },
+      plugins: [
+        {
+          name: 'missing-recording',
+          configurePreviewServer(s) {
+            s.middlewares.use((req, res, next) => {
+              if (fail && req.url === '/films/diffusion.mp3') {
+                blocked++
+                res.writeHead(503, { 'Cache-Control': 'no-store' })
+                res.end('Temporarily unavailable')
+              } else next()
+            })
+          },
+        },
+      ],
+    })
+    try {
+      const address = server.httpServer.address()
+      if (!address || typeof address === 'string') throw Error('Local test preview unavailable')
+      await page.goto('http://127.0.0.1:' + address.port + '/#/films')
+      const save = page.getByRole('button', { name: /Save for offline use/ })
+      await expect(save).toBeEnabled({ timeout: 60_000 })
+      await save.click()
+      await expect(page.locator('.media-pack [role=status]')).toContainText('Could not save', {
+        timeout: 30_000,
+      })
+      expect(blocked).toBeGreaterThan(0)
+      expect(await cacheCount(page)).toBe(0)
+      fail = false
+      await save.click()
+      await expect(page.getByRole('button', { name: 'Remove offline media' })).toBeVisible({
+        timeout: 30_000,
+      })
+      expect(await cacheCount(page)).toBe(films.length * 2)
+    } finally {
+      await server.close()
+    }
+  })
