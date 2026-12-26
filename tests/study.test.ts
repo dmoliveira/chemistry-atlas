@@ -66,3 +66,21 @@ test('bad backup cannot replace local data or inject navigation targets', () => 
   ])
     assert.throws(() => parseRecord(JSON.stringify({ ...initial(), ...invalid })))
 })
+
+test('rounding respects microscopic scales and inclusive tolerance boundaries', () => {
+  const q = number('charge', 1.602e-19, 'C', 'reason', 1e-22)
+  assert.ok(isCorrect(q, '1.601e-19'))
+  assert.ok(isCorrect(q, '1.603e-19'))
+  for (const wrong of ['0', '-1.602e-19', '1.6e-19', '1.602e-20']) assert.ok(!isCorrect(q, wrong))
+})
+
+test('a distinct short note survives a merge even if it is part of a longer sentence', () => {
+  const local = initial()
+  const remote = initial()
+  local.notes['lesson/density'] = 'Convert cm to m before calculating the volume.'
+  remote.notes['lesson/density'] = 'cm to m'
+  const once = mergeRecords(local, remote)
+  assert.ok(once.notes['lesson/density'].endsWith('\ncm to m'))
+  assert.deepEqual(mergeRecords(once, remote), once)
+  assert.deepEqual(mergeRecords(once, local), once)
+})

@@ -65,10 +65,11 @@ export function isCorrect(q: Question, input: string) {
   if (q.kind === 'choice') return input === q.correct
   const s = input.trim().replace(/^−/, '-')
   if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return false
-  return (
-    Number.isFinite(Number(s)) &&
-    Math.abs(Number(s) - q.correct) <= q.tolerance + Number.EPSILON * Math.max(1, Math.abs(q.correct)) * 2
-  )
+  const value = Number(s)
+  const error = Math.abs(value - q.correct)
+  // The allowance for floating-point subtraction must shrink with microscopic quantities.
+  const rounding = 2 * Number.EPSILON * Math.max(Math.abs(value), Math.abs(q.correct))
+  return Number.isFinite(value) && error <= q.tolerance + rounding
 }
 export function validPage(key: string) {
   const [kind, id, extra] = key.split('/')
@@ -146,7 +147,9 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     data[k] = Array.from(new Set([...local[k], ...other[k]]))
   for (const [k, note] of Object.entries(other.notes)) {
     const old = local.notes[k]
-    const merged = old && !old.includes(note) ? old + '\n\n— Imported note —\n' + note : old || note
+    const separator = '\n\n— Imported note —\n'
+    const entries = new Set([...(old ? old.split(separator) : []), ...note.split(separator)])
+    const merged = [...entries].join(separator)
     if (merged.length > 8000)
       throw Error('Combined note is too long. Export and shorten your note before merging.')
     data.notes[k] = merged
