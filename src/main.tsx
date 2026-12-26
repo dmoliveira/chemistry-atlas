@@ -1,4 +1,4 @@
-import { lazy, Suspense, StrictMode, useEffect, useState } from 'react'
+import { lazy, Suspense, StrictMode, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StudyProvider } from './study/Study'
 import { byId, course } from './content/course'
@@ -74,7 +74,8 @@ function App() {
     window.addEventListener('hashchange', go)
     return () => window.removeEventListener('hashchange', go)
   }, [])
-  useEffect(() => {
+  // Set focus before paint, so delayed route effects cannot steal the first keystroke.
+  useLayoutEffect(() => {
     document.title =
       (path === 'home' ? '' : (titleFor(path) ?? 'Page not found') + ' · ') + 'Chemistry Atlas'
     window.scrollTo(0, 0)
