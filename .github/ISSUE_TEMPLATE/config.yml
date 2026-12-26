@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a chemistry question
+    url: https://github.com/dmoliveira/chemistry-atlas/discussions/categories/q-a
+    about: Compare reasoning about a lesson or a model.
+  - name: Show a project
+    url: https://github.com/dmoliveira/chemistry-atlas/discussions/categories/show-and-tell
+    about: Share a chart, simulation or explanation with other learners.

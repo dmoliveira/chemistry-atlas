@@ -1,0 +1,12 @@
+title: "[Question] "
+body:
+  - type: markdown
+    attributes:
+      value: Link a lesson or a lab so others can reproduce the question. Omit personal details and assessment records.
+  - type: textarea
+    id: question
+    attributes:
+      label: Where did your reasoning get stuck?
+      description: Include your prediction, the steps you tried and any units. You can paste the course outline here.
+    validations:
+      required: true

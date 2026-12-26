@@ -1,0 +1,16 @@
+title: "[Project] "
+body:
+  - type: markdown
+    attributes:
+      value: Give credit to your data sources. Check that notebooks and screenshots contain no secrets or personal information.
+  - type: textarea
+    id: project
+    attributes:
+      label: What did you investigate?
+      description: Share a question, your model assumptions, a result, an independent check and a limitation.
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What feedback would be useful?

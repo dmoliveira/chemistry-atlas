@@ -1,0 +1,28 @@
+name: Chemistry correction
+description: Flag a calculation, explanation, diagram, caption or source that needs review.
+title: "[Chemistry] "
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for checking the course. Keep personal details and private study files out of this public issue.
+  - type: input
+    id: page
+    attributes:
+      label: Lesson, lab or project URL
+      placeholder: https://dmoliveira.github.io/chemistry-atlas/#/lesson/identity
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What needs correction?
+      description: Include the specific statement or the model inputs, units and result.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What should it say or show?
+      description: A worked counterexample or a public reference helps us check the correction.
+    validations:
+      required: true

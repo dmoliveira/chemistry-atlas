@@ -1,3 +1,4 @@
+import { repo } from '../content/chapters'
 import { glossary } from '../content/glossary'
 import { useEffect, useState, useRef } from 'react'
 import {
@@ -283,6 +284,18 @@ export function Reader({ lesson: l }: { lesson: Reading }) {
             </a>
           </section>
           <ReadingList chapter={chapter} />
+          <a
+            className="text-link"
+            href={
+              repo +
+              '/discussions/new?category=q-a&title=' +
+              encodeURIComponent('Question about ' + l.title)
+            }
+            target="_blank"
+            rel="noreferrer"
+          >
+            Ask about this lesson on GitHub <ArrowRight size={16} />
+          </a>
         </aside>
       </div>
     </div>

@@ -1,0 +1,37 @@
+# Sources and credits
+
+Chemistry Atlas contains original explanations, exercises, schematic drawings and software models developed with AI assistance. It is an educational resource. Numerical examples and the project datasets are synthetic or idealised unless a data source is identified. Numerical tests establish consistency for tested cases. The whole course has not been independently peer reviewed.
+
+## Reading map
+
+| Area | Main references and uses |
+| --- | --- |
+| Foundations and core | [OpenStax Chemistry 2e](https://openstax.org/details/books/chemistry-2e), particularly chapters 1–9, 12–14 and 16–17. The [shape and polarity section](https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity) supports the geometry exercises. |
+| Materials, polymers and crystallography | [MIT 3.091SC](https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/), [OpenStax crystal structures](https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids) and [semiconductors](https://openstax.org/books/university-physics-volume-3/pages/9-6-semiconductors-and-doping). The energy comparison uses rounded [room-temperature device data](https://my.ece.ucsb.edu/Mishra/classfiles/data1.pdf). |
+| Spectra and measurements | [NIST Chemistry WebBook](https://webbook.nist.gov/chemistry/), [LibreTexts on absorption](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Spectroscopy/Electronic_Spectroscopy/Electronic_Spectroscopy_Basics/The_Beer-Lambert_Law). |
+| Quantum chemistry and atomistic modelling | [MIT 5.61](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/), [GROMACS on interactions](https://manual.gromacs.org/current/reference-manual/functions/nonbonded-interactions.html) and [integration algorithms](https://manual.gromacs.org/current/reference-manual/algorithms/molecular-dynamics.html). |
+| Transport and interfaces | [MIT solid state chemistry](https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/) and the [Langmuir isotherm](https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Surface_Science_%28Nix%29/03%3A_The_Langmuir_Isotherm). |
+| Data and prediction | [scikit-learn on evaluation pitfalls and leakage](https://scikit-learn.org/stable/common_pitfalls.html). The regressions are short original implementations, for teaching. |
+
+The [chapter map](../src/content/chapters.ts) links each topic to reading suggestions. Linked textbooks, websites and datasets retain their own terms. No chapter reproduces a textbook page.
+
+## Numerical data
+
+- **Atomic weights** use [CIAAW’s 2024 abridged table](https://ciaaw.org/abridged-atomic-weights.htm). The dash means no standard atomic weight has been assigned. The formula tool uses central values in g/mol at teaching precision and omits propagation of uncertainty. It rejects a formula whose mass would require isotope-specific input.
+- **Electronic data** use selected fields of the [PubChem Periodic Table](https://pubchem.ncbi.nlm.nih.gov/periodic-table/), including [Pauling electronegativities](https://pubchem.ncbi.nlm.nih.gov/periodic-table/electronegativity) and [first ionisation energies in eV](https://pubchem.ncbi.nlm.nih.gov/periodic-table/ionization-energy). The [NIST elemental entry for lawrencium](https://physics.nist.gov/cgi-bin/Elements/elInfo.pl?context=noframes&element=103) gives a 7p ground-state assignment and 4.96 eV. These replace the older 6d assignment and missing energy in the CSV. Configurations above Z = 103 are presented as estimates. The colour families are a teaching convention.
+- **Constants** follow [NIST CODATA](https://physics.nist.gov/cuu/Constants/). The electron-in-a-box example uses the 2022 electron mass. Specific heats and film densities are rounded classroom values. See [OpenStax on energy](https://openstax.org/books/chemistry-atoms-first-2e/pages/9-1-energy-basics) and the Royal Society of Chemistry entries for [aluminium](https://periodic-table.rsc.org/element/13/Aluminium), [silicon](https://periodic-table.rsc.org/element/14/Silicon) and [copper](https://periodic-table.rsc.org/element/29/copper).
+- **Geometry** uses hand-constructed idealised Cartesian coordinates with representative lengths. The viewer is a teaching aid for symmetry, angles and coordination. Use a source such as the [NIST CCCBDB](https://cccbdb.nist.gov/) for molecule-specific experimental geometries and methods. The lattice uses coordinates in fractions of the cubic edge.
+
+To refresh the atomic data from locally saved copies of the [CIAAW page](https://ciaaw.org/abridged-atomic-weights.htm) and [PubChem CSV](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV), run the following commands. Inspect changes, including the edition and element order, before accepting them.
+
+```sh
+python3 scripts/weights.py abridged-atomic-weights.htm
+python3 scripts/trends.py periodic.csv
+npm run check
+```
+
+## Art, media and software
+
+- [Illustrations and design prompts](artwork.md) document the original GPT Image plates, site banner and model previews.
+- The four one-minute films use original scripts and synthetic English narration made with OpenAI Sound. JavaScript draws the diagrams in Canvas. The [renderer](../scripts/films.mjs) uses the included MP3 tracks, Playwright and FFmpeg. Rebuild one with `node --import tsx scripts/films.mjs silicon`. Check the actual audio, diagram sequence and WebVTT against the transcript.
+- **Newsreader**, **DM Sans** and **IBM Plex Mono** are self-hosted via Fontsource under the SIL Open Font License. **Lucide** supplies interface icons. The app uses **React** and **React DOM**. Their [licence notices](../public/licenses/) travel with the deployed files. Vite, TypeScript, Playwright and axe-core support development and testing.

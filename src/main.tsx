@@ -16,6 +16,7 @@ import { bySymbol } from './content/elements'
 import { films } from './content/films'
 import { labById } from './content/labs'
 import { plans } from './content/plans'
+const Info = lazy(() => import('./components/Info'))
 const Reference = lazy(() => import('./components/Reference'))
 const Paths = lazy(() => import('./components/Paths'))
 const Projects = lazy(() => import('./components/Projects'))
@@ -48,6 +49,7 @@ function Pages({ path }: { path: string }) {
   if (type === 'lab' && labById.has(id)) return <Labs lab={labById.get(id)!} />
   if (path === 'table') return <Elements />
   if (type === 'element' && bySymbol.has(id)) return <Elements symbol={id} />
+  if (path === 'community' || path === 'about') return <Info page={path} />
   if (path === 'home') return <Home />
   if (path === 'curriculum') return <Curriculum />
   if (type === 'chapter' && chapter) return <Chapter chapter={chapter} />
