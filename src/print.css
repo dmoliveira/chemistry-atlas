@@ -1,0 +1,183 @@
+@page {
+  margin: 16mm;
+}
+@media print {
+  :root {
+    background: white;
+    color: #172536;
+    font-size: 11pt;
+  }
+  .top,
+  footer,
+  .toast,
+  .skip,
+  .article-tools,
+  .shelf-bar,
+  .study-tabs,
+  .reader-side .note,
+  .chapter-index,
+  .note,
+  .finish,
+  .actions,
+  .btn,
+  .save,
+  .next,
+  .text-link.previous,
+  .inset-links,
+  .scene-tools,
+  .bench-actions,
+  .reference-filter,
+  .controls .text-link,
+  .quick-formulas,
+  .plate-art,
+  .iconbutton,
+  .quiz button,
+  .measure-label,
+  .range-field input[type='range'],
+  .range-field > div:last-child {
+    display: none !important;
+  }
+  .inner,
+  .page {
+    width: 100%;
+    padding: 0;
+    max-width: none;
+  }
+  main::before {
+    content: 'Chemistry Atlas';
+    display: block;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 15pt;
+    padding-bottom: 6pt;
+    font: 550 19pt var(--serif);
+  }
+  .crumbs {
+    margin: 0 0 14pt;
+  }
+  .split,
+  .reader .split,
+  .bench,
+  .lab-read {
+    display: block;
+  }
+  .split aside,
+  .reader .reader-side {
+    display: block;
+    margin-top: 24pt;
+  }
+  .reader aside .references {
+    display: block;
+  }
+  .reader .reading-title,
+  .feature,
+  .page-title,
+  .lab-title {
+    padding: 0;
+    margin: 0 0 15pt;
+  }
+  .reader h1,
+  h1,
+  .lab-title h1 {
+    font-size: 28pt !important;
+  }
+  h2,
+  .prose h2 {
+    font-size: 20pt;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  legend,
+  summary {
+    break-after: avoid;
+  }
+  p,
+  li {
+    orphans: 2;
+    widows: 2;
+  }
+  .formula,
+  .aside-note,
+  .panel,
+  .steps li,
+  .quiz,
+  .item-row,
+  .experiment,
+  .model-notes,
+  .project-list article,
+  .reference-grid article,
+  figure,
+  .chapter-card,
+  .task-list label,
+  .element-intro {
+    break-inside: avoid;
+  }
+  .bench,
+  .model-notes,
+  .data-scroll,
+  .chapter-card {
+    overflow: visible;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10pt;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .controls .title-row {
+    grid-column: 1/-1;
+  }
+  .range-field label small {
+    display: inline;
+    margin-left: 5pt;
+  }
+  .lab-drawing,
+  .spatial {
+    max-width: 145mm;
+    height: auto;
+    max-height: 95mm;
+  }
+  .plot {
+    max-width: 150mm;
+  }
+  .stage {
+    min-height: 0;
+  }
+  .reference-grid,
+  .project-list {
+    display: block;
+  }
+  .dataset {
+    font-size: 8.5pt;
+  }
+  .dataset th,
+  .dataset td {
+    padding: 5pt 7pt;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .sample-code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    background: transparent;
+    padding: 0;
+  }
+  .sample-code {
+    break-inside: avoid;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .references a[href^='http'] {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .references a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 8pt;
+  }
+}

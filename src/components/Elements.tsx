@@ -224,22 +224,19 @@ function Table() {
                     href={elementPath(e)}
                     style={{ ...style, background: tileColour(e, layer) }}
                     className="element-tile"
-                    aria-label={[
-                      e.z,
-                      e.symbol,
-                      e.name,
-                      e.family,
-                      layer === 'family' ? '' : layers[layer] + ' ' + formatValue(e, layer),
-                    ].join(' ')}
                     title={e.name + ' · ' + e.family}
                     tabIndex={e === focus ? 0 : -1}
                     onMouseEnter={() => highlight(e)}
                     onFocus={() => highlight(e)}
                     onKeyDown={(event) => stepFocus(event, e, results)}
                   >
-                    <small>{e.z}</small>
-                    <b>{e.symbol}</b>
+                    <small>{e.z} </small>
+                    <b>{e.symbol} </b>
                     <span>{layer === 'family' ? e.weight.split(' ')[0] : formatValue(e, layer)}</span>
+                    <span className="sr-only">
+                      {' '}
+                      ({layer === 'family' ? 'atomic weight' : layers[layer]}) · {e.name}, {e.family}
+                    </span>
                   </a>
                 ) : (
                   <i className="element-blank" style={style} key={e.symbol} />

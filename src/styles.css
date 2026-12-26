@@ -30,7 +30,7 @@
   --body: #3c4b57;
   --muted: #5b676d;
   --line: #d9d8cd;
-  --accent: #c34321;
+  --accent: #b73c1c;
   --orange: #d95026;
   --green: #23664c;
   --soft: #f3f0e7;
@@ -349,7 +349,7 @@ small {
 }
 .intro h1 em {
   font-weight: 470;
-  color: var(--accent);
+  color: #c34321;
   letter-spacing: -0.052em;
 }
 .intro p {
@@ -2007,4 +2007,13 @@ body:has(dialog[open]) {
   background: var(--white);
   color: var(--ink);
   box-shadow: 0 1px 4px #20292921;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

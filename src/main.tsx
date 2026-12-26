@@ -11,6 +11,7 @@ import { Notebook, Review } from './components/Notebook'
 import { Practice } from './components/Practice'
 import './styles.css'
 import './study.css'
+import './print.css'
 
 import { bySymbol } from './content/elements'
 import { films } from './content/films'
@@ -81,7 +82,7 @@ function App() {
   return (
     <StudyProvider>
       <Header path={path} />
-      <main id="main" tabIndex={-1}>
+      <main id="main" data-page={path} tabIndex={-1}>
         <Suspense
           fallback={
             <div className="inner page" role="status">

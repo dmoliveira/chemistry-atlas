@@ -65,7 +65,14 @@ export function Crumbs({ items }: { items: [string, string?][] }) {
 export function Save({ item, full = false }: { item: string; full?: boolean }) {
   const { data, update, notify } = useStudy()
   const yes = data.saved.includes(item)
-  const label = (yes ? 'Remove bookmark for ' : 'Bookmark ') + (titleFor(item) ?? item)
+  const label =
+    (full
+      ? yes
+        ? 'Saved · Remove bookmark for '
+        : 'Save bookmark for '
+      : yes
+        ? 'Remove bookmark for '
+        : 'Bookmark ') + (titleFor(item) ?? item)
   return (
     <button
       title={label}
