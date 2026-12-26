@@ -61,7 +61,8 @@ For a longer investigation, [audit a coating](https://dmoliveira.github.io/chemi
 
 - [Four one-minute films](https://dmoliveira.github.io/chemistry-atlas/#/films) cover silicon, reaction kinetics, batteries and diffusion. Jump to a line of the transcript, change playback speed or switch to MP3. Each film has English captions.
 - Use **Listen** on a lesson if your browser has a speech voice. Print a lesson to make a handout without your private notes.
-- Return to [practice](https://dmoliveira.github.io/chemistry-atlas/#/practice) for fresh numerical values. Mark a lesson complete to add its card to [spaced review](https://dmoliveira.github.io/chemistry-atlas/#/review).
+- In the [practice room](https://dmoliveira.github.io/chemistry-atlas/#/practice), choose from **48 calculation skills**. Focus on one, mix three from a chapter or draw problems from six chapters. Try [six questions on measurement](https://dmoliveira.github.io/chemistry-atlas/#/practice?v=1&set=density.421,moles.731,uncertainty.272,moles.1044,density.944,uncertainty.851). Share a set with a classmate or print a worksheet with an optional answer key.
+- Mark a lesson complete to add its card to [spaced review](https://dmoliveira.github.io/chemistry-atlas/#/review).
 
 ## 🔖 Keep your place
 

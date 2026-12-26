@@ -4,6 +4,14 @@ Run either investigation on a phone, laptop or shared classroom display. The cal
 
 [Open the course](https://dmoliveira.github.io/chemistry-atlas/) · [Study plans](https://dmoliveira.github.io/chemistry-atlas/#/paths) · [Practice room](https://dmoliveira.github.io/chemistry-atlas/#/practice)
 
+## Give a class the same six problems
+
+Open this [measurement worksheet](https://dmoliveira.github.io/chemistry-atlas/#/practice?v=1&set=density.421,moles.731,uncertainty.272,moles.1044,density.944,uncertainty.851) for a warm-up on density, amount of substance and signed bias. **Print worksheet** gives a clean copy with space for calculations. Select **Include answer key** to add a separate page of worked solutions. Leave that page out of student copies.
+
+To build another version, open a chapter and select **Practise this chapter**. Pick one skill to work on a common difficulty, or use the mixed set for two questions on each of three skills. Choose **Begin practice**, then **Share this set**. The link reproduces the questions and inputs. Each reader starts at question one with a blank response. Reopening the link restarts the set.
+
+These are self-checks. Students have access to the solutions. Invite them to compare reasoning, explain one mistake and identify a unit conversion that could have changed the result.
+
 ## First meeting · Is the wafer coating too thin?
 
 **Allow 20 minutes.** A coating team spreads 270 µg of aluminium over 10 cm². The target is 100 nm with a tolerance of ±5 nm. The same mass will have to cover twice the area on the next run. Will either coating pass?

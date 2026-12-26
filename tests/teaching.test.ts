@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { course } from '../src/content/course'
 import { projects } from '../src/content/projects'
 import { validPage } from '../src/study/records'
+import { readSet } from '../src/study/drills'
 import { readSettings } from '../src/labs/settings'
 import { models } from '../src/labs/models'
 
@@ -20,6 +21,13 @@ test('the teaching guide reaches all projects and its example links reproduce th
     const [path, query] = url.hash.slice(2).split('?')
     assert.ok(['practice', 'paths', 'paths/four-years'].includes(path) || validPage(path), path)
     if (!query) continue
+    if (path === 'practice') {
+      assert.deepEqual(
+        readSet(query)?.map((d) => d.q.correct),
+        [4, 0.7, -4, 1, 9, 2],
+      )
+      continue
+    }
     const model = models[path.split('/')[1]]
     const { values } = readSettings(model, query, false)
     const result = model.compute(values).metrics[0][1]
