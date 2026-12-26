@@ -1,3 +1,4 @@
+import { PlanMarker, PlanNav } from './PlanNav'
 import { useState } from 'react'
 import { ArrowRight, BookOpen, Download, FlaskConical, NotebookText, MessagesSquare } from 'lucide-react'
 import { levels } from '../content/chapters'
@@ -85,6 +86,7 @@ function Brief({ project: p }: { project: Project }) {
       <Crumbs items={[['Projects', 'projects'], [p.title]]} />
       <header className="feature">
         <div>
+          <PlanMarker page={key} />
           <span className="label">
             Project {serial(c.index)} · {c.level}
           </span>
@@ -203,15 +205,17 @@ function Brief({ project: p }: { project: Project }) {
           </details>
           <h2>Go further</h2>
           <p>{p.extension}</p>
-          {next && (
-            <a href={'#/project/' + next.chapter.id} className="next">
-              <span>
-                <small>Next project</small>
-                {next.title}
-              </span>
-              <ArrowRight size={22} />
-            </a>
-          )}
+          <PlanNav page={key}>
+            {next && (
+              <a href={'#/project/' + next.chapter.id} className="next">
+                <span>
+                  <small>Next project</small>
+                  {next.title}
+                </span>
+                <ArrowRight size={22} />
+              </a>
+            )}
+          </PlanNav>
         </article>
         <aside className="stack">
           <div className="panel">

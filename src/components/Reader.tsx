@@ -1,3 +1,4 @@
+import { PlanMarker, PlanNav } from './PlanNav'
 import { repo } from '../content/chapters'
 import { glossary } from '../content/glossary'
 import { useEffect, useState, useRef } from 'react'
@@ -147,6 +148,7 @@ export function Reader({ lesson: l }: { lesson: Reading }) {
       <div className="split">
         <article className={size ? 'large-type' : ''}>
           <header className="reading-title">
+            <PlanMarker page={key} />
             <div className="label">
               {chapter.level} · {serial(chapter.index)}.{serial(l.position)}
             </div>
@@ -241,12 +243,14 @@ export function Reader({ lesson: l }: { lesson: Reading }) {
               )}
             </small>
           </div>
-          <Next lesson={l} />
-          {prev && (
-            <a className="text-link previous" href={'#/lesson/' + prev.id}>
-              <ArrowLeft size={16} /> {prev.title}
-            </a>
-          )}
+          <PlanNav page={key}>
+            <Next lesson={l} />
+            {prev && (
+              <a className="text-link previous" href={'#/lesson/' + prev.id}>
+                <ArrowLeft size={16} /> {prev.title}
+              </a>
+            )}
+          </PlanNav>
         </article>
         <aside className="stack reader-side">
           <section className="chapter-index">

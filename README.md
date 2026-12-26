@@ -32,6 +32,8 @@ Start with particles, work through a calculation and change one variable in the 
 | [Computer science](https://dmoliveira.github.io/chemistry-atlas/#/paths/computing) | Represent chemical structures, test numerical methods and spot data leakage. |
 | [Engineering](https://dmoliveira.github.io/chemistry-atlas/#/paths/engineering) | Connect material properties to heat, power, devices and sensing. |
 
+Select **Begin this plan** to follow its order across lessons and projects. Home and My progress resume at the first unfinished step. Return to course order from the plan page at any time. Your completed work carries across all five plans.
+
 The [16 chapters](https://dmoliveira.github.io/chemistry-atlas/#/curriculum) progress from foundations through core chemistry, applications and advanced modelling. Each of the **96 lessons** has a worked example, a link to a model, two graded exercises with explanations and a recall card.
 
 ## 🔬 Run an experiment

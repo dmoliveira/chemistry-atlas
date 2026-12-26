@@ -1,3 +1,4 @@
+import { planProgress } from '../study/itinerary'
 import { useRef, useState, type ChangeEvent } from 'react'
 import {
   ArrowRight,
@@ -103,29 +104,60 @@ function Backup() {
 function Progress() {
   const { data } = useStudy()
   const next = resume(data)
+  const route = planProgress(data)
+  const planStep = route?.next
+  const chapter = planStep
+    ? planStep.project
+      ? course.find((c) => c.id === planStep.id)!
+      : byId.get(planStep.id)!.chapter
+    : next.chapter
   const due = Object.values(data.reviews).filter((r) => r.due <= Date.now()).length
   const all = data.done.length === lessons.length
   return (
     <>
       <div className="study-banner">
-        <div>
-          <span className="label">
-            {all
-              ? 'All lessons complete'
-              : data.last
-                ? 'Pick up where you left off'
-                : 'Your first lesson'}
-          </span>
-          <h2>{next.title}</h2>
-          <p>
-            {next.chapter.title} · Lesson {next.position}
-          </p>
-          <a className="btn" href={'#/lesson/' + next.id}>
-            {all ? 'Revisit lesson' : data.last ? 'Continue learning' : 'Start learning'}{' '}
-            <ArrowRight size={17} />
-          </a>
-        </div>
-        <img width="290" height="193" src={next.chapter.art} alt="" />
+        {route ? (
+          <div>
+            <span className="label">
+              {route.plan.label} · {route.complete} of {route.plan.steps.length} steps complete
+            </span>
+            <h2>{planStep ? titleFor(planStep.page) : route.plan.title}</h2>
+            <p>
+              {planStep
+                ? (planStep.project ? 'Project · ' : 'Lesson · ') + planStep.block.title
+                : 'All lessons and projects in this plan are complete.'}
+            </p>
+            <div className="actions">
+              {planStep && (
+                <a className="btn" href={'#/' + planStep.page}>
+                  Continue plan <ArrowRight size={17} />
+                </a>
+              )}
+              <a className="text-link" href={'#/paths/' + route.plan.id}>
+                View study plan <ArrowRight size={16} />
+              </a>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <span className="label">
+              {all
+                ? 'All lessons complete'
+                : data.last
+                  ? 'Pick up where you left off'
+                  : 'Your first lesson'}
+            </span>
+            <h2>{next.title}</h2>
+            <p>
+              {next.chapter.title} · Lesson {next.position}
+            </p>
+            <a className="btn" href={'#/lesson/' + next.id}>
+              {all ? 'Revisit lesson' : data.last ? 'Continue learning' : 'Start learning'}{' '}
+              <ArrowRight size={17} />
+            </a>
+          </div>
+        )}
+        <img width="290" height="193" src={chapter.art} alt="" />
       </div>
       <div className="summary-grid">
         {[

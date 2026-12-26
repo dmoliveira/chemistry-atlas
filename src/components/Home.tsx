@@ -1,3 +1,4 @@
+import { planProgress } from '../study/itinerary'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -31,7 +32,8 @@ const figures = [
 ]
 function Hero() {
   const { data } = useStudy()
-  const start = resume(data)
+  const route = planProgress(data)
+  const start = route ? (route.next?.page ?? 'paths/' + route.plan.id) : 'lesson/' + resume(data).id
   const [fig, change] = useState(0)
   const [img, name, lab, description] = figures[fig]
   return (
@@ -48,8 +50,14 @@ function Hero() {
           the materials inside a microchip.
         </p>
         <div className="actions">
-          <a className="btn" href={'#/lesson/' + start.id}>
-            {data.last ? 'Continue learning' : 'Start learning'}
+          <a className="btn" href={'#/' + start}>
+            {route
+              ? route.next
+                ? 'Continue plan'
+                : 'View plan'
+              : data.last
+                ? 'Continue learning'
+                : 'Start learning'}
             <ArrowRight size={19} />
           </a>
           <a className="btn secondary" href="#/labs">

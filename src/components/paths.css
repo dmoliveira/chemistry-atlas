@@ -98,3 +98,16 @@
     padding-inline: 2px;
   }
 }
+.follow-plan {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: var(--body);
+}
+.follow-plan button {
+  font-size: inherit;
+  text-decoration: underline;
+}

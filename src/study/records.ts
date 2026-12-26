@@ -1,3 +1,4 @@
+import { planById } from './itinerary'
 import { byId, course, lessons } from '../content/course'
 import { labById } from '../content/labs'
 import { bySymbol } from '../content/elements'
@@ -16,6 +17,7 @@ export type StudyRecord = {
   notes: Record<string, string>
   reviews: Record<string, Recall>
   last: string
+  plan: string
   days: string[]
 }
 export const initial = (): StudyRecord => ({
@@ -28,6 +30,7 @@ export const initial = (): StudyRecord => ({
   notes: {},
   reviews: {},
   last: '',
+  plan: '',
   days: [],
 })
 export function today(now = new Date()) {
@@ -114,6 +117,8 @@ export function parseRecord(raw: string): StudyRecord {
   clean.checks = list(d.checks, (x) => /\/[01]$/.test(x) && byId.has(x.slice(0, -2)))
   clean.tasks = list(d.tasks, (x) => /\/[0-3]$/.test(x) && course.some((c) => c.id === x.slice(0, -2)))
   clean.last = d.last
+  // Backups predating study plans still load. Unknown or retired plans fall back to the course.
+  if (typeof d.plan === 'string' && planById.has(d.plan)) clean.plan = d.plan
   for (const [key, value] of Object.entries(d.notes)) {
     if (!validPage(key) || typeof value !== 'string' || value.length > 8000) throw Error(parseError)
     if (value.trim()) clean.notes[key] = value
@@ -142,6 +147,7 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     notes: { ...local.notes },
     reviews: { ...local.reviews },
     last: local.last || other.last,
+    plan: local.plan || other.plan,
   }
   for (const k of ['done', 'saved', 'days', 'checks', 'tasks', 'visited'] as const)
     data[k] = Array.from(new Set([...local[k], ...other[k]]))

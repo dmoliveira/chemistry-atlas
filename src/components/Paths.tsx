@@ -1,3 +1,4 @@
+import { planProgress } from '../study/itinerary'
 import { ArrowRight, ChevronDown, ClipboardCheck, Video } from 'lucide-react'
 import { plans } from '../content/plans'
 import { byId, serial } from '../content/course'
@@ -6,13 +7,20 @@ import { useStudy } from '../study/Study'
 import { Crumbs, LessonLink, Meter, Share } from './Common'
 import './paths.css'
 export default function Paths({ id }: { id?: string }) {
-  const plan = plans.find((p) => p.id === id) ?? plans[0]
-  const { data } = useStudy()
+  const { data, update, notify } = useStudy()
+  const plan = plans.find((p) => p.id === (id ?? data.plan)) ?? plans[0]
+  const active = data.plan === plan.id
+  const { next, projectsLeft } = planProgress(data, plan.id)!
+  function follow() {
+    if (next && !active) {
+      update((d) => ({ ...d, plan: plan.id }))
+      notify('Following the ' + plan.label.toLowerCase() + ' plan')
+    }
+  }
   const ids = plan.blocks.flatMap((b) => b.ids)
   const briefs = plan.blocks.flatMap((b) => b.projects)
   const n = ids.filter((l) => data.done.includes(l)).length
-  const next = ids.find((l) => !data.done.includes(l))
-  const target = next ? 'lesson/' + next : 'review'
+  const target = next?.page ?? 'review'
   const four = plan.id === 'four-years'
   return (
     <div className="inner page road">
@@ -30,8 +38,8 @@ export default function Paths({ id }: { id?: string }) {
           <h2>{plan.title}</h2>
           <p>{plan.description}</p>
           <div className="actions">
-            <a className="btn" href={'#/' + target}>
-              {next ? (n ? 'Continue this plan' : 'Begin this plan') : 'Review this plan'}
+            <a className="btn" href={'#/' + target} onClick={follow}>
+              {next ? (n ? 'Continue this plan' : 'Begin this plan') : 'Review cards'}
               <ArrowRight size={17} />
             </a>
             {plan.id === 'afternoon' && (
@@ -42,6 +50,26 @@ export default function Paths({ id }: { id?: string }) {
             )}
             <Share print />
           </div>
+          <div className="follow-plan">
+            {active ? (
+              <>
+                <span>Following this plan</span>
+                <button
+                  className="text-link"
+                  onClick={() => {
+                    update((d) => ({ ...d, plan: '' }))
+                    notify('Course order restored. Progress kept.')
+                  }}
+                >
+                  Return to course order
+                </button>
+              </>
+            ) : next ? (
+              <span>Begin or continue to use this order on the home page and in lessons.</span>
+            ) : (
+              <span>All lessons and projects in this plan are complete.</span>
+            )}
+          </div>
         </div>
         <div>
           <span className="label">Your progress</span>
@@ -50,7 +78,10 @@ export default function Paths({ id }: { id?: string }) {
           </strong>
           <Meter n={n} total={ids.length} />
           <small>
-            Lessons completed{briefs.length ? ' · ' + briefs.length + ' projects in this plan' : ''}
+            Lessons completed
+            {briefs.length
+              ? ' · ' + (briefs.length - projectsLeft) + ' of ' + briefs.length + ' projects done'
+              : ''}
           </small>
         </div>
       </div>
@@ -77,7 +108,7 @@ export default function Paths({ id }: { id?: string }) {
                     </a>
                   </div>
                 )}
-                <details open={!four || (!!next && b.ids.includes(next))}>
+                <details open={!four || next?.block === b}>
                   <summary>
                     <ChevronDown size={17} />
                     {complete} of {b.ids.length} lessons complete

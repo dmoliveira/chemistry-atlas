@@ -204,3 +204,18 @@
     border-color: #d97a50;
   }
 }
+.plan-marker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--blue);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0 0 14px;
+}
+.plan-marker:hover {
+  text-decoration: underline;
+}
+.plan-marker + .label {
+  display: flex;
+}
