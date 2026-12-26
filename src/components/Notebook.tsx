@@ -16,14 +16,7 @@ import { mergeRecords, parseRecord, resume, today, nextReview, add } from '../st
 import { useStudy } from '../study/Study'
 import { Crumbs, Empty, Meter, Save, titleFor } from './Common'
 
-export function download(text: string, file: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type })),
-    a = document.createElement('a')
-  a.href = url
-  a.download = file
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(url), 5000)
-}
+import { download } from '../study/export'
 export function StudyTabs({ active }: { active: string }) {
   return (
     <nav className="study-tabs" aria-label="My study tools">

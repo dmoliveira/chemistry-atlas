@@ -3,7 +3,7 @@ import { Download, NotebookPen, RotateCcw } from 'lucide-react'
 import type { Lab } from '../content/labs'
 import { useStudy } from '../study/Study'
 import { today } from '../study/records'
-import { download } from '../components/Notebook'
+import { download, csv, type Rows } from '../study/export'
 import { clamp, fmt, type Metric, type Slider } from './model'
 export type Session = { lab: Lab; reset: () => void }
 
@@ -66,23 +66,6 @@ export function Range({
         <span>{max}</span>
       </div>
     </div>
-  )
-}
-type Cell = number | string
-export type Rows = Cell[][]
-export function csv(rows: Rows) {
-  return (
-    rows
-      .map((row) =>
-        row
-          .map((v) => {
-            if (typeof v === 'number') return String(Number(v.toPrecision(12)))
-            const safe = /^[=+@\-\t\r]/.test(v) ? "'" + v : v
-            return '"' + safe.replaceAll('"', '""') + '"'
-          })
-          .join(','),
-      )
-      .join('\r\n') + '\r\n'
   )
 }
 export function Bench({

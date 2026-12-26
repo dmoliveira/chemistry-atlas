@@ -1,0 +1,18 @@
+export const projectTitles: Record<string, string> = {
+  matter: 'Audit a wafer coating',
+  atoms: 'Validate an isotope register',
+  bonds: 'Recover a bond angle from coordinates',
+  reactions: 'Write a conservation checker',
+  mixtures: 'Design a dilution calculator',
+  energy: 'Budget heat in a sensor board',
+  rates: 'Estimate a half-life from noisy data',
+  acids: 'Map a buffer’s useful range',
+  cells: 'Schedule a remote sensor',
+  carbon: 'Compare two polymer batches',
+  solids: 'Choose a light detector',
+  sensors: 'Recover an unknown concentration',
+  quantum: 'Normalise a wave on a grid',
+  simulation: 'Test an integration algorithm',
+  transport: 'Estimate diffusion from trajectories',
+  data: 'Audit a prediction benchmark',
+}
