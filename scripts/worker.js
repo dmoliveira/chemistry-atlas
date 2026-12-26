@@ -6,15 +6,37 @@ const key = prefix + version
 // Code updates must not discard an unchanged set of films.
 const mediaPrefix = 'chemistry-atlas-media:' + scope + ':'
 const mediaKey = mediaPrefix + media.revision
-self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(key)
-      .then((cache) =>
-        cache.addAll(preload.map((file) => new Request(new URL(file, scope), { cache: 'reload' }))),
-      ),
-  )
-})
+// Keep browser connections free for the student's next lesson or experiment.
+// A new worker can activate only after every member of its edition is present.
+async function installCourse() {
+  const cache = await caches.open(key)
+  const remaining = preload.values()
+  let failed = false
+  async function download() {
+    for (const file of remaining) {
+      if (failed) return
+      const url = new URL(file, scope)
+      // Vite includes the content hash in these asset names. The reader may
+      // already have downloaded them. Public files with stable names can change.
+      const policy = file.startsWith('assets/') ? 'force-cache' : 'reload'
+      const request = (mode) => new Request(url, { cache: mode, priority: 'low' })
+      try {
+        await cache.add(request(policy))
+      } catch {
+        // One transient failure should not disable an entire offline edition.
+        await cache.add(request('reload'))
+      }
+    }
+  }
+  try {
+    await Promise.all(Array.from({ length: 4 }, download))
+  } catch (error) {
+    failed = true
+    await caches.delete(key)
+    throw error
+  }
+}
+self.addEventListener('install', (event) => event.waitUntil(installCourse()))
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {

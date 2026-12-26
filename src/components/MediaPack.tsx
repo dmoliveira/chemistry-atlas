@@ -26,15 +26,17 @@ function request(worker: ServiceWorker, action: Action): Promise<MediaState> {
 export function MediaPack() {
   const [info, setInfo] = useState<MediaState>()
   const [busy, setBusy] = useState(false)
+  const [delayed, setDelayed] = useState(false)
   const [message, tell] = useState('')
   const [supported, support] = useState(import.meta.env.PROD && 'serviceWorker' in navigator)
   useEffect(() => {
     if (!supported) return
     let active = true
     const workers = navigator.serviceWorker
+    // A slow first visit is recoverable. Keep listening for controllerchange.
     const timer = window.setTimeout(() => {
-      if (active && !workers.controller) support(false)
-    }, 60000)
+      if (active && !workers.controller) setDelayed(true)
+    }, 12000)
     async function update() {
       const worker = workers.controller
       if (!worker) return
@@ -95,7 +97,9 @@ export function MediaPack() {
                 ? info.saved
                   ? 'All four films, MP3 tracks and captions are saved in this browser.'
                   : 'Save all four films and their MP3 tracks on this device. Captions and transcripts are already in the offline course.'
-                : 'Checking availability in this browser…')}
+                : delayed
+                  ? 'The offline edition is not ready yet. You can download individual MP4 or MP3 files on each film page.'
+                  : 'Checking availability in this browser…')}
         </p>
       </div>
       {supported && info && (
