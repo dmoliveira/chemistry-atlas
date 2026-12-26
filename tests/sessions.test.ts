@@ -85,6 +85,21 @@ const reference: Record<string, number[]> = {
   calibration: [(0.88 - 0.08) / 4, ((1.08 - 0.08) * 4) / (0.88 - 0.08)],
   vibration: [(1 / 12 + 1 / 16) ** -1, 1400 * Math.sqrt((1 / 16 + 1 / 16) / (1 / 12 + 1 / 16))],
   noise: [0.012 / Math.sqrt(16), (3 * 0.012) / Math.sqrt(16) / 0.3],
+  waves: [(6.626e-34 / 6.626e-24) * 1e9, ((6.626e-34 / 6.626e-24) * 1e9) / 20],
+  probability: [
+    2 ** 2 * 0.25 + (-1) ** 2 * 0.75,
+    (100 * (2 ** 2 * 0.25)) / (2 ** 2 * 0.25 + (-1) ** 2 * 0.75),
+  ],
+  box: [0.25 * (3 ** 2 - 2 ** 2), (0.25 * (3 ** 2 - 2 ** 2)) / 2 ** 2],
+  eigen: [1 / (3 + 1), (2 - 0 - 0) * (3 + 1) ** 2],
+  mo: [(6 - 2) / 2, (6 - 2 - 1) / 2],
+  basis: [-9.83 - -9.96, Math.abs(-9.83 + 9.96 - (-9.65 + 9.8))],
+  potential: [Math.abs(-3), 4 * 3 * ((0.4 / 0.8) ** 12 - (0.4 / 0.8) ** 6)],
+  forces: [-(1.1 ** 3 - 0.9 ** 3) / (1.1 - 0.9), Math.abs(3 - (1.1 ** 3 - 0.9 ** 3) / (1.1 - 0.9))],
+  verlet: [1 - 0.2 ** 2 / 2, (-0.2 * (1 + (1 - 0.2 ** 2 / 2))) / 2],
+  'periodic-box': [2 - 9 + 10, Math.hypot(2 - 9 + 10, 3.5 - 7)],
+  neighbours: [(2000 * 1999) / 2, (1.3 - 1) / 2],
+  trajectory: [1 / Math.sqrt(2500), 0.3 / Math.sqrt(25)],
 }
 
 test('the two-step cases have independent keys, targeted help and a worked response', () => {

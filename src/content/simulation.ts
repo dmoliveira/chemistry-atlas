@@ -1,7 +1,9 @@
+import { sessions } from './sessions/simulation.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const simulation: Lesson[] = [
   {
     id: 'potential',
+    session: sessions.potential,
     title: 'A pair potential',
     ask: 'Can one curve describe both attraction at a distance and resistance to overlap?',
     idea: 'A potential energy function assigns a scalar to a configuration. In a pair model the total nonbonded energy is a sum over distinct pairs. A Lennard–Jones term uses a steep repulsive contribution at small separation and a weaker, longer-ranged attractive contribution. It is an empirical approximation for particular interactions.\n\nThe parameter ε is the depth of the energy well. The length σ is where the potential crosses zero. The minimum lies farther out at 2^(1/6)σ. A zero energy at a chosen reference does not imply zero force.',
@@ -42,6 +44,7 @@ export const simulation: Lesson[] = [
   },
   {
     id: 'forces',
+    session: sessions.forces,
     title: 'Forces from a gradient',
     ask: 'How can you test whether a coded force points in the right direction?',
     idea: 'The force on a coordinate is the negative derivative of potential energy with respect to that coordinate. A derivative is the local slope. Picture a small displacement and divide the change in energy by the distance moved along the axis. A positive slope gives a negative force. At a smooth local minimum the slope vanishes. Displacing slightly from a stable minimum typically produces a restoring force.\n\nCheck an analytic force using a symmetric finite difference. If the displacement is too large, curvature introduces error. If it is too small, nearly equal floating-point numbers cancel. Look for agreement over several step sizes.',
@@ -81,6 +84,7 @@ export const simulation: Lesson[] = [
   },
   {
     id: 'verlet',
+    session: sessions.verlet,
     title: 'One velocity Verlet step',
     ask: 'When do you recompute forces during a molecular dynamics step?',
     idea: 'Classical molecular dynamics evolves positions and velocities under a specified force model. Velocity Verlet applies a half-step velocity update using the current acceleration, advances the position with that intermediate velocity, then evaluates new forces. A second half-step uses the new acceleration.\n\nUse an integration interval small enough to resolve the fastest relevant motion. Even a stable-looking animation can have a biased trajectory. Check the behaviour of conserved quantities in a simple isolated system before adding temperature control.',
@@ -122,6 +126,7 @@ export const simulation: Lesson[] = [
   },
   {
     id: 'periodic-box',
+    session: sessions['periodic-box'],
     title: 'Periodic boundaries',
     ask: 'Why can two particles drawn on opposite sides of a box be nearest neighbours?',
     idea: 'Periodic boundaries repeat the simulation cell. When a coordinate crosses one face it reappears at the opposite face. For short-range forces in an orthorhombic cell, use the closest periodic copy along each axis. This minimum-image convention avoids a false jump in separation at the boundary.\n\nFor a unique short-range image, keep the interaction cutoff below half the shortest box length. Long-range electrostatics need a different treatment. When measuring diffusion, track unwrapped positions so boundary crossings count as ordinary steps.',
@@ -163,6 +168,7 @@ export const simulation: Lesson[] = [
   },
   {
     id: 'neighbours',
+    session: sessions.neighbours,
     title: 'Pair lists & computational cost',
     ask: 'How many distances does a direct simulation calculate at every step?',
     idea: 'With N particles, a direct calculation visits N(N−1)/2 distinct unordered pairs. For short-range interactions at fixed density, each particle has a roughly bounded number of nearby neighbours. Splitting space into cells makes it possible to find candidate pairs locally.\n\nA buffered neighbour list keeps pairs out to the force cutoff plus a margin called the skin. Rebuild it before motion could bring an omitted pair inside the force range. Truncating a potential changes the model and can introduce energy discontinuities. Compare the chosen cutoff with a reference.',
@@ -202,6 +208,7 @@ export const simulation: Lesson[] = [
   },
   {
     id: 'trajectory',
+    session: sessions.trajectory,
     title: 'Validating a trajectory',
     ask: 'Are ten thousand saved frames ten thousand independent measurements?',
     idea: 'Adjacent simulation frames usually resemble one another. A quantity with a long correlation time supplies fewer independent observations than the frame count suggests. First separate the initial relaxation from the region used for averages. Then inspect multiple observables for remaining drift.\n\nBlock averaging groups neighbouring frames into segments. Increase the block length and monitor the uncertainty estimated from block means. Very long blocks leave too few samples, so also compare independently initialised runs. Agreement is evidence about sampling under the model, not proof of physical accuracy.',
