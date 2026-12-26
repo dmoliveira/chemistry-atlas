@@ -235,18 +235,20 @@ function About() {
             you solve it on a fresh first try. Previous credit stays on your record.
           </p>
           <p>
-            Each chapter ends with an investigation using small, illustrative data. The four-year plan is
-            a suggested pace for self-study alongside another course. The atlas does not award credit or
-            certify laboratory skills.
+            Each chapter ends with an investigation using small, illustrative data. In each{' '}
+            <a href="#/projects">project</a>, try repairing a calculation and testing it on new inputs.
+            The four-year plan is a suggested pace for self-study alongside another course. The atlas does
+            not award credit or certify laboratory skills.
           </p>
           <h2>Where your work goes</h2>
           <p>
             This browser stores your plan, bookmarks, notes, completed lessons, project tasks, review
             dates and study activity. For lesson questions and checkpoint skills, it keeps the latest
             result and time. It also remembers solved maths problems, workshop cases and which
-            applications you solved independently. The record leaves out your typed answers. The course
-            has no account system, analytics or progress server. Browsers share site storage across pages
-            on the same origin. Keep confidential information out of your notes.
+            applications you solved independently. It records which project formulas passed all the tests,
+            without saving your expressions or typed answers. The course has no account system, analytics
+            or progress server. Browsers share site storage across pages on the same origin. Keep
+            confidential information out of your notes.
           </p>
           <p>
             Private browsing, storage limits and clearing site data can remove your work. Use{' '}

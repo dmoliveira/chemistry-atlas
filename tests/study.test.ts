@@ -133,3 +133,18 @@ test('independent retries clear only the right check, keep solved credit and sur
   ])
     assert.throws(() => parseRecord(JSON.stringify({ ...initial(), attempts })))
 })
+
+test('formula checks merge without changing project tasks and old backups start with no passed formulas', () => {
+  const earlier = JSON.parse(JSON.stringify(initial()))
+  delete earlier.debugged
+  earlier.tasks = ['matter/1']
+  assert.deepEqual(parseRecord(JSON.stringify(earlier)).debugged, [])
+  const local = { ...initial(), debugged: ['matter', 'simulation'] }
+  const other = parseRecord(JSON.stringify({ ...earlier, debugged: ['matter', 'atoms'] }))
+  const merged = mergeRecords(local, other)
+  assert.deepEqual(merged.debugged, ['matter', 'simulation', 'atoms'])
+  assert.deepEqual(merged.tasks, earlier.tasks)
+  assert.deepEqual(parseRecord(JSON.stringify(merged)), merged)
+  for (const debugged of [['__proto__'], ['unknown'], ['p - e'], '[1]', null])
+    assert.throws(() => parseRecord(JSON.stringify({ ...initial(), debugged })))
+})

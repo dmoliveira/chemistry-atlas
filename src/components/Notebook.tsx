@@ -57,7 +57,9 @@ function Backup() {
             Object.keys(backup.skills).length +
             ' checkpoint skills, ' +
             backup.maths.length +
-            ' maths problems and ' +
+            ' maths problems, ' +
+            backup.debugged.length +
+            ' formula exercises and ' +
             Object.keys(backup.notes).length +
             ' notes with this browser? Existing progress and notes will be kept.',
         )
@@ -290,7 +292,9 @@ function Progress() {
               </a>
               <a href="#/projects">
                 Projects
-                <ArrowRight size={15} />
+                <span>
+                  {data.debugged.length} / {course.length} formulas passed
+                </span>
               </a>
             </div>
             <small>

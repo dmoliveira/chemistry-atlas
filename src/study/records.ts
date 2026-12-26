@@ -22,6 +22,7 @@ export type StudyRecord = {
   cases: string[]
   independentCases: string[]
   maths: string[]
+  debugged: string[]
   tasks: string[]
   visited: string[]
   notes: Record<string, string>
@@ -40,6 +41,7 @@ export const initial = (): StudyRecord => ({
   cases: [],
   independentCases: [],
   maths: [],
+  debugged: [],
   tasks: [],
   visited: [],
   notes: {},
@@ -244,6 +246,7 @@ export function parseRecord(raw: string): StudyRecord {
       clean.skills[key] = { result: entry.result, at: entry.at, form: entry.form }
     }
   }
+  if (d.debugged !== undefined) clean.debugged = list(d.debugged, (id) => course.some((c) => c.id === id))
   clean.tasks = list(d.tasks, (x) => /\/[0-3]$/.test(x) && course.some((c) => c.id === x.slice(0, -2)))
   clean.last = d.last
   // Backups predating study plans still load. Unknown or retired plans fall back to the course.
@@ -294,6 +297,7 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     'days',
     'checks',
     'tasks',
+    'debugged',
     'visited',
     'cases',
     'independentCases',
