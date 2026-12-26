@@ -18,7 +18,7 @@ export const energy: Lesson[] = [
         'How much heat raises 100 g of material with c = 2 J/(g·K) by 3 K?',
         600,
         'J',
-        'Multiply 100 × 2 × 3.',
+        'The heat capacity is 100 × 2 = 200 J/K. Multiply by the change of 3 K to get 600 J.',
       ),
       number(
         'A 20 J/K object loses 60 J as heat with no other energy changes. What is its signed temperature change?',

@@ -1,0 +1,78 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync, statSync } from 'node:fs'
+import { course, byId, lessons } from '../src/content/course'
+import { labs, labById } from '../src/content/labs'
+import { films } from '../src/content/films'
+import { elements, bySymbol } from '../src/content/elements'
+import { isCorrect, validPage } from '../src/study/records'
+
+test('all chapters have six original, addressable lessons with examples and retrieval questions', () => {
+  assert.equal(course.length, 16)
+  assert.equal(lessons.length, 96)
+  assert.equal(byId.size, lessons.length)
+  for (const c of course) {
+    assert.equal(c.lessons.length, 6)
+    assert.ok(statSync(c.art.replace('./', 'public/')).size > 1000)
+    assert.ok(validPage('chapter/' + c.id))
+    assert.ok(labById.has(c.lab))
+  }
+  const prompts = new Set()
+  for (const l of lessons) {
+    assert.match(l.id, /^[a-z-]+$/)
+    assert.ok(validPage('lesson/' + l.id))
+    assert.ok(l.idea.length > 300, l.id)
+    assert.ok(l.rule && l.connection && l.worked.length >= 3 && l.recall.every(Boolean))
+    assert.ok(labById.has(l.lab))
+    assert.equal(l.checks.length, 2)
+    for (const q of l.checks) {
+      assert.ok(!prompts.has(q.prompt), q.prompt)
+      prompts.add(q.prompt)
+      assert.ok(q.why.length > 10)
+      assert.equal(isCorrect(q, String(q.correct)), true)
+      assert.equal(isCorrect(q, ''), false)
+      if (q.kind === 'choice') {
+        assert.equal(new Set(q.options).size, 3)
+        assert.equal(q.options.filter((a) => isCorrect(q, a)).length, 1)
+      } else {
+        assert.ok(Number.isFinite(q.correct) && q.tolerance >= 0)
+        assert.equal(isCorrect(q, String(q.correct + q.tolerance + 1)), false)
+      }
+    }
+  }
+  assert.equal(prompts.size, 192)
+})
+test('all lab and film destinations point to course content', () => {
+  assert.equal(labs.length, 28)
+  assert.equal(labById.size, labs.length)
+  for (const l of labs) {
+    assert.ok(byId.has(l.lesson))
+    assert.ok(validPage('lab/' + l.id))
+  }
+  for (const f of films) {
+    assert.equal(byId.get(f.lesson)?.lab, f.lab)
+    assert.ok(validPage('film/' + f.id))
+    for (const ext of ['vtt', 'jpg', 'mp4', 'mp3'])
+      assert.ok(statSync('public/films/' + f.id + '.' + ext).size > 500)
+    const text = readFileSync('public/films/' + f.id + '.vtt', 'utf8')
+    assert.ok(text.startsWith('WEBVTT'))
+    assert.ok(text.includes('00:01:00.000'))
+    f.cues.forEach(([t, s], i) => {
+      assert.ok(t < 60 && t > (f.cues[i - 1]?.[0] ?? -1))
+      assert.ok(text.includes(s))
+    })
+  }
+})
+test('element positions and atomic weights', () => {
+  assert.equal(bySymbol.size, 118)
+  assert.equal(new Set(elements.map((e) => e.row + '-' + e.column)).size, 118)
+  assert.deepEqual(
+    [1, 2, 3, 4, 5, 6, 7].map((p) => elements.filter((e) => e.period === p).length),
+    [2, 8, 8, 18, 18, 32, 32],
+  )
+  assert.equal(bySymbol.get('Si')?.z, 14)
+  assert.equal(bySymbol.get('Si')?.mass, 28.085)
+  assert.equal(bySymbol.get('Au')?.group, 11)
+  assert.ok(Number.isNaN(bySymbol.get('Tc')?.mass))
+  for (const e of elements) assert.ok(e.family && validPage('element/' + e.symbol))
+})

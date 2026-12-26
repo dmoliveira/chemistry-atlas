@@ -18,7 +18,7 @@ export const transport: Lesson[] = [
         'In one dimension with D = 3 µm²/s, what is the mean-square displacement after 6 s?',
         36,
         'µm²',
-        '2 × 3 × 6 = 36.',
+        'For a single coordinate use 2Dt. Multiplying 2 × 3 × 6 gives 36 square micrometres.',
       ),
       number(
         'By what factor must time increase to triple the RMS distance?',
@@ -113,7 +113,12 @@ export const transport: Lesson[] = [
     connection:
       'A voxel model can estimate exposed area by counting faces adjacent to empty space. A coarse grid overestimates some tilted surfaces, so test resolution against a known shape.',
     checks: [
-      number('What is the area-to-volume ratio of a 3 cm cube?', 2, 'cm⁻¹', '6 / 3 = 2.'),
+      number(
+        'What is the area-to-volume ratio of a 3 cm cube?',
+        2,
+        'cm⁻¹',
+        'The six faces have area 54 cm² in total. Divide by the 27 cm³ volume to get 2 cm⁻¹.',
+      ),
       choice(
         'With fixed total volume, why can aggregation slow a surface-controlled process?',
         'Contact between particles can hide accessible area',

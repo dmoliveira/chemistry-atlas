@@ -154,7 +154,7 @@ export const matter: Lesson[] = [
         'A 54 g sample occupies 20 cm³. What is its density?',
         2.7,
         'g/cm³',
-        'Divide 54 by 20.',
+        'Density equals mass per volume. Divide 54 g by 20 cm³ to get 2.7 g/cm³.',
         0.01,
       ),
       choice(

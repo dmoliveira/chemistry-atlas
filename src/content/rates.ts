@@ -54,7 +54,12 @@ export const rates: Lesson[] = [
         '',
         'Three to the first power is three.',
       ),
-      number('What is the overall order for rate = k[A]²[B]?', 3, '', 'Add two and one.'),
+      number(
+        'What is the overall order for rate = k[A]²[B]?',
+        3,
+        '',
+        'The exponent for A is two. B has an implicit exponent of one. Their sum is three.',
+      ),
     ],
     recall: [
       'Why hold the other concentrations fixed in an initial-rate comparison?',
@@ -79,7 +84,7 @@ export const rates: Lesson[] = [
         'A sample starts at 96 mmol. How much remains after four half-lives?',
         6,
         'mmol',
-        'Divide by 2⁴ = 16.',
+        'Each interval halves the previous amount. Divide 96 mmol by 2⁴ = 16.',
       ),
       number(
         'For k = 0.231 s⁻¹ use ln 2 ≈ 0.693. Find the half-life.',

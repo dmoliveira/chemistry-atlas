@@ -18,7 +18,7 @@ export const mixtures: Lesson[] = [
         'A 2 L ideal gas at 120 kPa expands to 3 L at fixed amount and temperature. What is its final pressure?',
         80,
         'kPa',
-        '120 × 2 / 3 = 80 kPa.',
+        'The volume grows by 3/2. Multiply the initial pressure by the inverse ratio, 120 × 2 / 3 = 80 kPa.',
       ),
       number(
         'A gauge reads −20 kPa relative to a 101 kPa room. What is the absolute pressure?',
@@ -149,7 +149,7 @@ export const mixtures: Lesson[] = [
         'A 2.0 M solution goes from 10 mL to a final 80 mL. What is the final molarity?',
         0.25,
         'mol/L',
-        'Use 2.0 × 10 / 80.',
+        'The final volume is eight times greater for the same solute amount. Divide 2.0 M by eight.',
       ),
       choice(
         'Which condition can break c₁V₁ = c₂V₂ for a particular solute?',

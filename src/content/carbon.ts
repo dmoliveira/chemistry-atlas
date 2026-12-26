@@ -18,7 +18,7 @@ export const carbon: Lesson[] = [
         'How many hydrogens occur in an acyclic alkane with seven carbons?',
         16,
         'atoms',
-        '2 × 7 + 2 = 16.',
+        'Insert the carbon count into the acyclic alkane rule. Two times seven plus two gives sixteen.',
       ),
       number(
         'A neutral carbon has one double and one single bond to non-hydrogen neighbours. How many hydrogens complete its valence?',
@@ -126,7 +126,7 @@ export const carbon: Lesson[] = [
         'Each simulated bead represents five units. How many beads represent 800 units?',
         160,
         'beads',
-        'Divide 800 by five.',
+        'The number of beads is the total repeat count divided by units per bead, 800 / 5.',
       ),
     ],
     recall: [
@@ -152,7 +152,7 @@ export const carbon: Lesson[] = [
         'The mass average is 60 kg/mol and the number average is 40 kg/mol. Find dispersity.',
         1.5,
         '',
-        '60 / 40 = 1.5.',
+        'Divide the mass average by the number average. The kg/mol units cancel to leave 1.5.',
       ),
       choice(
         'What is the dispersity of a population of equal-mass chains?',

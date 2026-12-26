@@ -119,7 +119,7 @@ export const cells: Lesson[] = [
         'How many moles of electrons correspond to 9,648.5 C at F = 96,485 C/mol?',
         0.1,
         'mol',
-        'Use Q/F.',
+        'One mole of electrons carries 96,485 C in magnitude. Dividing the measured charge by that value gives 0.1 mol.',
         0.0001,
       ),
     ],
@@ -143,7 +143,12 @@ export const cells: Lesson[] = [
     connection:
       'Firmware sleep modes reduce average power. Estimate it from the fraction of time spent in each state and compare with a recorded current trace.',
     checks: [
-      number('What is the nominal energy of a 5 V, 3 Ah ideal source?', 15, 'Wh', 'Multiply 5 by 3.'),
+      number(
+        'What is the nominal energy of a 5 V, 3 Ah ideal source?',
+        15,
+        'Wh',
+        'Multiply voltage by charge capacity. Volts times ampere-hours give watt-hours.',
+      ),
       number(
         'A system delivers 12 Wh of usable energy to a 4 W load. Estimate its runtime.',
         3,

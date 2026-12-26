@@ -88,7 +88,12 @@ export const quantum: Lesson[] = [
         'nodes',
         'The sine crosses zero at three interior positions. Wall nodes are excluded.',
       ),
-      number('What is E₃ / E₁ for the same box and particle?', 9, '', 'The ratio is 3² / 1².'),
+      number(
+        'What is E₃ / E₁ for the same box and particle?',
+        9,
+        '',
+        'The mass and length factors cancel. Only the squared quantum numbers remain, 3² / 1².',
+      ),
     ],
     recall: [
       'How does a fixed state’s energy scale with box length?',
@@ -132,7 +137,7 @@ export const quantum: Lesson[] = [
     id: 'mo',
     title: 'Combining atomic orbitals',
     ask: 'Why can adding an electron sometimes weaken a bond?',
-    idea: 'When two atomic orbitals of compatible symmetry interact, combinations can increase or reduce electron density between the nuclei. A bonding combination is usually lower in energy, while an antibonding one has a node between the centres and is higher in energy. Two input orbitals give two independent combinations.\n\nIn a simple molecular orbital diagram, fill lower states first subject to spin restrictions. A useful bond-order estimate counts bonding and antibonding occupations. Nonbonding electrons do not enter the difference. This model is an interpretation of electronic structure, not a direct measurement of bond strength.',
+    idea: 'When two atomic orbitals of compatible symmetry interact, combinations can increase or reduce electron density between the nuclei. A bonding combination is usually lower in energy, while an antibonding one has a node between the centres and is higher in energy. Two input orbitals give two independent combinations.\n\nIn a simple molecular orbital diagram, fill lower states first subject to spin restrictions. A useful bond-order estimate counts bonding and antibonding occupations. Nonbonding electrons do not enter the difference. Use this model to interpret electronic structure. Measuring bond strength requires separate evidence.',
     rule: 'Bond order = (bonding electrons − antibonding electrons) / 2',
     worked: [
       'In H₂, two electrons fill the bonding combination of the two 1s functions. Bond order is (2 − 0) / 2 = 1.',

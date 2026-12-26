@@ -85,7 +85,7 @@ export const atoms: Lesson[] = [
         'Using 1,240 eV·nm, what is the energy of a 400 nm photon?',
         3.1,
         'eV',
-        'Divide 1,240 by 400.',
+        'Divide 1,240 eV·nm by 400 nm. The nanometres cancel and 3.1 eV remains.',
         0.01,
       ),
       choice(

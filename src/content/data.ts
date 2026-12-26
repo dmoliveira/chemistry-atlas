@@ -14,7 +14,13 @@ export const data: Lesson[] = [
     connection:
       'Use a typed schema with a unit field or unit-specific column names. Add tests for unsupported units, duplicate identifiers and measurements recorded only as upper limits.',
     checks: [
-      number('Convert 25.00 °C to kelvin.', 298.15, 'K', 'Add 273.15.', 0.001),
+      number(
+        'Convert 25.00 °C to kelvin.',
+        298.15,
+        'K',
+        'The kelvin and Celsius scales have the same increment. Add the offset of 273.15.',
+        0.001,
+      ),
       choice(
         'Why can molecular formula be an unsafe join key?',
         'Different isomers can share a formula',
@@ -46,7 +52,7 @@ export const data: Lesson[] = [
         'Two fingerprints share 3 active bits out of 6 in their union. What is their Tanimoto similarity?',
         0.5,
         '',
-        'Divide 3 by 6.',
+        'Divide the intersection size by the union size. Three shared bits out of six give 0.5.',
       ),
       choice(
         'Which feature distinguishes ethanol from dimethyl ether?',
@@ -109,7 +115,12 @@ export const data: Lesson[] = [
     connection:
       'Include the baseline in the same evaluation function. A one-feature regression can be inspected by plotting the fitted line, observed points and residuals side by side.',
     checks: [
-      number('For y = 1.5x + 2, what is the prediction at x = 4?', 8, '', '1.5 × 4 + 2 = 8.'),
+      number(
+        'For y = 1.5x + 2, what is the prediction at x = 4?',
+        8,
+        '',
+        'The slope contributes 1.5 × 4 = 6. Add the intercept of 2 to obtain 8.',
+      ),
       choice(
         'Which constant minimises total absolute training error?',
         'A training median',

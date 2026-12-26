@@ -84,7 +84,7 @@ export const simulation: Lesson[] = [
         'With v = 2, a = 4 and Δt = 0.5, what is the half-step velocity?',
         3,
         '',
-        '2 + 4 × 0.5 / 2 = 3.',
+        'Apply the acceleration for half the time step, then add the old velocity. 2 + 4 × 0.25 = 3.',
       ),
       choice(
         'When is the new acceleration evaluated?',
@@ -148,12 +148,17 @@ export const simulation: Lesson[] = [
     connection:
       'Benchmark list construction and evaluation together. A larger margin reduces rebuild frequency but increases the number of candidate pairs checked on every step.',
     checks: [
-      number('How many unordered pairs exist for 50 particles?', 1225, 'pairs', '50 × 49 / 2 = 1,225.'),
+      number(
+        'How many unordered pairs exist for 50 particles?',
+        1225,
+        'pairs',
+        'Each of 50 particles has 49 possible partners. Divide by two to count each pair only once.',
+      ),
       number(
         'For a 0.30 nm skin, what maximum displacement triggers the half-skin rule?',
         0.15,
         'nm',
-        'Halve the margin.',
+        'Two partners could each move 0.15 nm towards the other and together use the entire 0.30 nm margin.',
         0.001,
       ),
     ],
@@ -180,7 +185,7 @@ export const simulation: Lesson[] = [
         'Sixteen independent block means have standard deviation 0.8. Estimate the standard error.',
         0.2,
         '',
-        'Divide 0.8 by four.',
+        'The square root of the number of independent blocks is four. Divide 0.8 by four.',
         0.001,
       ),
       choice(

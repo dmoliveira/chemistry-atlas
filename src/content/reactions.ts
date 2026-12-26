@@ -150,7 +150,7 @@ export const reactions: Lesson[] = [
         'A pure product mass of 18 g is recovered against 24 g theoretical. What is the yield?',
         75,
         '%',
-        '18 / 24 × 100 = 75.',
+        'Divide recovered by theoretical mass, then convert the fraction into a percentage. 18 / 24 × 100 = 75.',
       ),
       choice(
         'Which factor lowers atom economy in the ideal equation?',
