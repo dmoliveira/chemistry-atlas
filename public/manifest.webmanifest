@@ -2,13 +2,45 @@
   "name": "Chemistry Atlas",
   "short_name": "Chemistry",
   "description": "An illustrated chemistry course for computer science and engineering students.",
-  "lang":"en",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fbf9f3",
   "theme_color": "#fbf9f3",
   "icons": [
-    {"src":"./mark.svg", "sizes":"any","type":"image/svg+xml"}
+    {
+      "src": "./art/mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./art/mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "./mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "My progress",
+      "url": "./#/progress"
+    },
+    {
+      "name": "Spaced review",
+      "url": "./#/review"
+    },
+    {
+      "name": "Lab bench",
+      "url": "./#/labs"
+    },
+    {
+      "name": "Periodic table",
+      "url": "./#/table"
+    }
   ]
 }
