@@ -1,0 +1,195 @@
+import { useState } from 'react'
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  FlaskConical,
+  LayoutGrid,
+  Rows3,
+  Route,
+} from 'lucide-react'
+import { course, byId, serial, type Module } from '../content/course'
+import { levels } from '../content/chapters'
+import { labById } from '../content/labs'
+import { useStudy } from '../study/Study'
+import { Crumbs, Save, LessonLink, ReadingList, Meter, Share } from './Common'
+export function ChapterCard({ chapter: c }: { chapter: Module }) {
+  const { data } = useStudy()
+  const count = c.lessons.filter((l) => data.done.includes(l.id)).length
+  return (
+    <article className="chapter-card">
+      <a href={'#/chapter/' + c.id}>
+        <div className={'plate ' + c.color}>
+          <span className="fig">CH. {serial(c.index)}</span>
+          <img loading="lazy" src={c.art} width="768" height="512" alt="" />
+        </div>
+        <div className="cap">
+          <h3>{c.title}</h3>
+          <div className="meta">
+            {count ? (
+              <>
+                <CheckCircle2 size={15} />
+                {count} of {c.lessons.length} complete
+              </>
+            ) : (
+              <>
+                <BookOpen size={15} />
+                {c.lessons.length} lessons <i />
+                {c.lessons.length * 2} exercises
+              </>
+            )}
+            <ArrowRight size={18} />
+          </div>
+          {count > 0 && <Meter n={count} total={c.lessons.length} />}
+        </div>
+      </a>
+      <Save item={'chapter/' + c.id} />
+    </article>
+  )
+}
+export function Shelf({ home = false }: { home?: boolean }) {
+  const { data } = useStudy()
+  const [level, choose] = useState<string>(
+    home ? (byId.get(data.last)?.chapter.level ?? levels[0]) : 'All',
+  )
+  const [list, setList] = useState(false)
+  const rows = course.filter((c) => level === 'All' || c.level === level)
+  return (
+    <section className={home ? 'shelf inner' : 'shelf'}>
+      <div className="shelf-bar">
+        {home && <h2>Course chapters</h2>}
+        <div className="tabs" role="group" aria-label="Filter by level">
+          {(home ? levels : ['All', ...levels]).map((s) => (
+            <button key={s} aria-pressed={level === s} onClick={() => choose(s)}>
+              {s}
+            </button>
+          ))}
+        </div>
+        {home ? (
+          <a className="text-link" href="#/curriculum">
+            View all <ArrowRight size={17} />
+          </a>
+        ) : (
+          <button className="text-link" aria-pressed={list} onClick={() => setList(!list)}>
+            {list ? <LayoutGrid size={18} /> : <Rows3 size={18} />}
+            {list ? 'Grid view' : 'List view'}
+          </button>
+        )}
+      </div>
+      {list ? (
+        <div className="stack">
+          {rows.map((c) => (
+            <section className="panel" key={c.id}>
+              <h3>
+                <a href={'#/chapter/' + c.id}>
+                  {serial(c.index)} · {c.title}
+                </a>
+              </h3>
+              {c.lessons.map((l) => (
+                <LessonLink key={l.id} lesson={byId.get(l.id)!} />
+              ))}
+            </section>
+          ))}
+        </div>
+      ) : (
+        <div className="cards">
+          {rows.map((c) => (
+            <ChapterCard key={c.id} chapter={c} />
+          ))}
+        </div>
+      )}
+    </section>
+  )
+}
+export function Curriculum() {
+  return (
+    <div className="inner page">
+      <Crumbs items={[['Curriculum']]} />
+      <header className="page-title">
+        <h1>Curriculum</h1>
+        <p>
+          Follow the chapters in order or choose a level. Every lesson includes a worked example and two
+          practice questions.
+        </p>
+        <div className="actions">
+          <a href="#/paths" className="text-link">
+            <Route size={19} /> Study plans <ArrowRight size={16} />
+          </a>
+          <a href="#/reference" className="text-link">
+            <BookOpen size={18} /> Reference library <ArrowRight size={16} />
+          </a>
+        </div>
+      </header>
+      <Shelf />
+    </div>
+  )
+}
+export function Chapter({ chapter: c }: { chapter: Module }) {
+  const { data } = useStudy()
+  const count = c.lessons.filter((l) => data.done.includes(l.id)).length
+  const next = c.lessons.find((l) => !data.done.includes(l.id))
+  const prev = course[c.index - 2]
+  return (
+    <div className="inner page">
+      <Crumbs items={[['Curriculum', 'curriculum'], [c.title]]} />
+      <div className="feature">
+        <div>
+          <div className="label">
+            {c.level} &nbsp; / &nbsp; Chapter {serial(c.index)}
+          </div>
+          <h1>{c.title}</h1>
+          <p>{c.description}</p>
+          <div className="actions">
+            <a className="btn" href={'#/lesson/' + (next ?? c.lessons[0]).id}>
+              {count === 0 ? 'Start chapter' : next ? 'Continue chapter' : 'Revisit chapter'}{' '}
+              <ArrowRight size={18} />
+            </a>
+            <Save full item={'chapter/' + c.id} />
+            <Share />
+          </div>
+        </div>
+        <img className="plate-art" width="380" height="253" src={c.art} alt="" />
+      </div>
+      <div className="split">
+        <section>
+          <div className="title-row">
+            <h2>Lessons</h2>
+            <span className="meta">
+              {count} of {c.lessons.length} complete
+            </span>
+          </div>
+          <Meter n={count} total={c.lessons.length} />
+          {c.lessons.map((l) => (
+            <LessonLink key={l.id} lesson={byId.get(l.id)!} />
+          ))}
+          <a className="next" href={'#/project/' + c.id}>
+            <span>
+              <small>Apply this chapter</small>Open the project
+            </span>
+            <ArrowRight size={20} />
+          </a>
+        </section>
+        <aside className="stack">
+          <div className="panel">
+            <span className="label">
+              <FlaskConical size={17} /> Lab bench
+            </span>
+            <h3>{labById.get(c.lab)?.title}</h3>
+            <p>{labById.get(c.lab)?.question}</p>
+            <a href={'#/lab/' + c.lab} className="text-link">
+              Open lab <ArrowRight size={16} />
+            </a>
+          </div>
+          <ReadingList chapter={c} />
+          {prev && (
+            <a className="text-link" href={'#/chapter/' + prev.id}>
+              Prerequisite · {prev.title}
+              <ChevronRight size={16} />
+            </a>
+          )}
+        </aside>
+      </div>
+    </div>
+  )
+}

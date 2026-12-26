@@ -1,0 +1,69 @@
+import { StrictMode, useEffect, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { StudyProvider } from './study/Study'
+import { Reader } from './components/Reader'
+import { byId, course } from './content/course'
+import { Home } from './components/Home'
+import { Header, Footer } from './components/Navigation'
+import { Curriculum, Chapter } from './components/Curriculum'
+import { titleFor } from './components/Common'
+import './styles.css'
+
+function route() {
+  return location.hash.slice(1).replace(/^\//, '').split('?')[0] || 'home'
+}
+function Pages({ path }: { path: string }) {
+  const [type, id] = path.split('/')
+  const chapter = course.find((c) => c.id === id)
+  if (type === 'lesson' && byId.has(id)) return <Reader lesson={byId.get(id)!} />
+  if (path === 'home') return <Home />
+  if (path === 'curriculum') return <Curriculum />
+  if (type === 'chapter' && chapter) return <Chapter chapter={chapter} />
+  return (
+    <div className="page inner">
+      <h1>Page not found</h1>
+      <p>This address does not match a page in the atlas.</p>
+      <a className="btn" href="#/curriculum">
+        Browse the curriculum
+      </a>
+    </div>
+  )
+}
+function App() {
+  const [path, set] = useState(route)
+  useEffect(() => {
+    function go() {
+      set(route())
+    }
+    window.addEventListener('hashchange', go)
+    return () => window.removeEventListener('hashchange', go)
+  }, [])
+  useEffect(() => {
+    document.title =
+      (path === 'home' ? '' : (titleFor(path) ?? 'Page not found') + ' · ') + 'Chemistry Atlas'
+    window.scrollTo(0, 0)
+    document.querySelector('main')?.focus({ preventScroll: true })
+  }, [path])
+  return (
+    <StudyProvider>
+      <Header path={path} />
+      <main id="main" tabIndex={-1}>
+        <Pages path={path} key={path} />
+      </main>
+      <Footer />
+    </StudyProvider>
+  )
+}
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      console.warn('Offline reading is unavailable. This site still works online.')
+    })
+  })
+}

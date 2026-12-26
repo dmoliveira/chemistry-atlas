@@ -1,0 +1,14 @@
+{
+  "name": "Chemistry Atlas",
+  "short_name": "Chemistry",
+  "description": "An illustrated chemistry course for computer science and engineering students.",
+  "lang":"en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf9f3",
+  "theme_color": "#fbf9f3",
+  "icons": [
+    {"src":"./mark.svg", "sizes":"any","type":"image/svg+xml"}
+  ]
+}
