@@ -200,7 +200,7 @@ export const data: Lesson[] = [
     id: 'domain',
     title: 'Knowing when to abstain',
     ask: 'How should a model respond to a new molecule far outside the training set?',
-    idea: 'An applicability domain describes the region where you have evidence for a model’s use. Check whether features, conditions and chemical families resemble training examples. A distance or similarity threshold is a warning heuristic. Choose the threshold using validation data, then freeze it. Measure coverage and error together on a separate final test set. Close neighbours can have quite different properties.\n\nAn abstaining model trades coverage for error on the accepted set. Report both and look at the rejected group. Choose a threshold on validation data, then evaluate it once on untouched examples. Attach a reason to each rejection so a person can inspect the limitation.',
+    idea: 'An applicability domain describes the region where you have evidence for a model’s use. Check whether features, conditions and chemical families resemble training examples. A distance or similarity threshold is a warning heuristic. Choose the threshold using validation data, then freeze it. Measure coverage and error together on a separate final test set. Close neighbours can have quite different properties.\n\nImagine two models for boiling point. One answers every request. The other declines a quarter of the molecules, including every member of a rare chemical family. A small error on the remaining cases says little about that family. Report which groups were declined and why, alongside the error on the cases the model accepted.',
     rule: 'Coverage = accepted predictions / eligible examples',
     revisit: 'metrics',
     pause:

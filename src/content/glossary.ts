@@ -311,7 +311,7 @@ export const glossary: Record<string, [term: string, definition: string]> = {
   ],
   potential: [
     'Pair potential',
-    'A model energy assigned to the relative configuration of two particles. A central pair potential depends only on their distance.',
+    'A model energy assigned to the relative configuration of two particles. A central pair potential, such as the Lennard–Jones model, depends only on their distance.',
   ],
   forces: [
     'Force',
