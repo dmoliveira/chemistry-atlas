@@ -70,6 +70,21 @@ const reference: Record<string, number[]> = {
   chains: [750 / 5, 150 * (5 * 28.054)],
   averages: [(4 * 10 + 60) / 5, (4 * 10 ** 2 + 60 ** 2) / (4 * 10 + 60)],
   'polymer-state': [55 - 45, 72 - 65],
+  'unit-cell': [8 / 8 + 12 / 4 + 1, 27 * (8 / 8 + 12 / 4 + 1)],
+  'crystal-density': [
+    (4 * 60) / (6e23 * 0.4e-7 ** 3),
+    100 * (1 - 5.625 / ((4 * 60) / (6e23 * 0.4e-7 ** 3))),
+  ],
+  diffraction: [0.2 / (2 * Math.sin(Math.PI / 6)), (2 * 180 * Math.asin(0.1 / (2 * 0.2))) / Math.PI],
+  defects: [100 / 800, 1 / 0.00025],
+  bands: [1240 / 1550],
+  doping: [1.6e-19 * 2e15 * 1000, 1.6e-19 * (2e15 * 1000 + 5e14 * 400)],
+  spectra: [(510 - 500) / 0.5 + 1, 1 / 0.5],
+  transmission: [(100 * (250 - 50)) / (2050 - 50), -Math.log10((250 - 50) / (2050 - 50))],
+  beer: [250 * 2 * 0.004, 1 / (250 * 0.004)],
+  calibration: [(0.88 - 0.08) / 4, ((1.08 - 0.08) * 4) / (0.88 - 0.08)],
+  vibration: [(1 / 12 + 1 / 16) ** -1, 1400 * Math.sqrt((1 / 16 + 1 / 16) / (1 / 12 + 1 / 16))],
+  noise: [0.012 / Math.sqrt(16), (3 * 0.012) / Math.sqrt(16) / 0.3],
 }
 
 test('the two-step cases have independent keys, targeted help and a worked response', () => {
