@@ -1,3 +1,4 @@
+import { isTopic, workshopInfo } from '../content/workshops'
 import { projectTitles } from '../content/projectTitles'
 import { useState, type ReactNode } from 'react'
 import {
@@ -20,6 +21,10 @@ import { sources, type Chapter } from '../content/chapters'
 
 export function titleFor(key: string) {
   const [k, id] = key.split('/')
+  if (k === 'workshop' && id) {
+    const [topic, query] = id.split('?')
+    if (isTopic(topic)) return workshopInfo[topic][0] + (query ? ' · Case ' + query.slice(5) : '')
+  }
   const chapter = course.find((c) => c.id === id)
   const e = bySymbol.get(id)
   if (k === 'lesson') return byId.get(id)?.title
@@ -44,6 +49,7 @@ export function titleFor(key: string) {
       films: 'One-minute films',
       projects: 'Projects',
       practice: 'Practice',
+      workshops: 'Guided workshops',
       paths: 'Study plans',
       reference: 'Reference library',
     } as Record<string, string>

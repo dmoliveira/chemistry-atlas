@@ -63,11 +63,9 @@ test('all 64 predict and explore tasks offer unambiguous, distinct, attainable c
       assert.ok(choices.every(Boolean))
       assert.equal(choices.filter((v) => v === correct).length, 1)
       assert.equal(correct, withUnit(expected[topic][m.values.indexOf(test)], m.units))
-      const solutions = m.values.filter((x) =>
-        m.goal
-          ? m.goal(x) === target
-          : withUnit(m.measure(x), m.units) === withUnit(m.measure(goal), m.units),
-      )
+      const question = scenario(topic, i).question
+      assert.ok(question.endsWith('?') && !question.includes('undefined'), topic)
+      const solutions = m.values.filter((x) => m.target(withUnit(m.measure(x), m.units), x) === target)
       assert.deepEqual(solutions, [goal])
       seen.add([start, test, goal].join('/'))
     }
@@ -111,4 +109,42 @@ test('64 application cases have independent keys and strategy hints', () => {
       prompts.add(q.prompt)
     }
   assert.equal(prompts.size, 64)
+})
+
+test('progress and bookmarks keep cases separate, including imports from before workshops', async () => {
+  const { caseLink, nextCase } = await import('../src/content/workshops')
+  const { initial, finishCase, validPage, parseRecord, mergeRecords } =
+    await import('../src/study/records')
+  const legacy = JSON.parse(JSON.stringify(initial()))
+  delete legacy.cases
+  delete legacy.independentCases
+  const base = parseRecord(JSON.stringify(legacy))
+  const helped = finishCase(base, 'matter', 0, false)
+  const solo = finishCase(helped, 'matter', 0, true)
+  const local = finishCase(helped, 'data', 3, true)
+  local.saved = [caseLink('data', 3).slice(2)]
+  local.notes['workshop/data'] = 'Check coverage.'
+  const merged = mergeRecords(local, solo)
+  assert.equal(nextCase('matter', merged.cases), 1)
+  assert.deepEqual(merged.cases, ['matter/0', 'data/3'])
+  assert.deepEqual(merged.independentCases, ['data/3', 'matter/0'])
+  assert.deepEqual(mergeRecords(merged, local), merged)
+  assert.equal(merged.saved[0], 'workshop/data?case=4')
+  for (const topic of topics)
+    for (let i = 0; i < caseCount; i++) assert.ok(validPage(caseLink(topic, i).slice(2)))
+  for (const bad of [
+    'workshop/none',
+    'workshop/matter?case=9',
+    'workshop/toString',
+    'workshop/matter?case=2?',
+    'workshop/matter?case=2&tip=1',
+  ])
+    assert.ok(!validPage(bad))
+  for (const patch of [
+    { cases: ['matter/00'] },
+    { cases: ['x/1'] },
+    { cases: ['matter/4'] },
+    { independentCases: ['matter/0'] },
+  ])
+    assert.throws(() => parseRecord(JSON.stringify({ ...initial(), ...patch })))
 })

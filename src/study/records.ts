@@ -1,3 +1,4 @@
+import { caseCount, caseKey, isTopic, type Topic } from '../content/workshops'
 import { planById } from './itinerary'
 import { byId, course, lessons } from '../content/catalogue'
 import { labById } from '../content/labs'
@@ -15,6 +16,8 @@ export type StudyRecord = {
   saved: string[]
   checks: string[]
   attempts: Record<string, Attempt>
+  cases: string[]
+  independentCases: string[]
   tasks: string[]
   visited: string[]
   notes: Record<string, string>
@@ -29,6 +32,8 @@ export const initial = (): StudyRecord => ({
   saved: [],
   checks: [],
   attempts: {},
+  cases: [],
+  independentCases: [],
   tasks: [],
   visited: [],
   notes: {},
@@ -85,6 +90,21 @@ export function recordAttempt(
   }
 }
 
+export function finishCase(
+  d: StudyRecord,
+  topic: Topic,
+  variant: number,
+  independent: boolean,
+): StudyRecord {
+  const key = caseKey(topic, variant)
+  return {
+    ...d,
+    cases: add(d.cases, key),
+    independentCases: independent ? add(d.independentCases, key) : d.independentCases,
+    days: add(d.days, today()),
+  }
+}
+
 export function retries(d: StudyRecord) {
   return Object.keys(d.attempts)
     .filter((key) => d.attempts[key].result !== 'independent')
@@ -125,6 +145,14 @@ export function displayAnswer(q: Question) {
 export function validPage(key: string) {
   const [kind, id, extra] = key.split('/')
   if (extra !== undefined || !id) return false
+  if (kind === 'workshop') {
+    const [topic, query, tail] = id.split('?')
+    return (
+      isTopic(topic) &&
+      tail === undefined &&
+      (query === undefined || (/^case=[2-9]$/.test(query) && Number(query.slice(5)) <= caseCount))
+    )
+  }
   if (kind === 'lesson') return byId.has(id)
   if (kind === 'lab') return labById.has(id)
   if (kind === 'chapter' || kind === 'project') return course.some((c) => c.id === id)
@@ -159,6 +187,13 @@ export function parseRecord(raw: string): StudyRecord {
     return [...new Set<string>(value)]
   }
   const clean = initial()
+  const validCase = (key: string) => {
+    const [topic, index, extra] = key.split('/')
+    return isTopic(topic) && extra === undefined && /^\d$/.test(index) && Number(index) < caseCount
+  }
+  if (d.cases !== undefined) clean.cases = list(d.cases, validCase)
+  if (d.independentCases !== undefined)
+    clean.independentCases = list(d.independentCases, (key) => clean.cases.includes(key))
   clean.done = list(d.done, (x) => byId.has(x))
   clean.saved = list(d.saved, validPage)
   clean.visited = list(d.visited, (x) => labById.has(x))
@@ -216,7 +251,16 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     last: local.last || other.last,
     plan: local.plan || other.plan,
   }
-  for (const k of ['done', 'saved', 'days', 'checks', 'tasks', 'visited'] as const)
+  for (const k of [
+    'done',
+    'saved',
+    'days',
+    'checks',
+    'tasks',
+    'visited',
+    'cases',
+    'independentCases',
+  ] as const)
     data[k] = Array.from(new Set([...local[k], ...other[k]]))
   for (const [k, note] of Object.entries(other.notes)) {
     const old = local.notes[k]

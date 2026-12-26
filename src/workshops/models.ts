@@ -14,7 +14,8 @@ type Model = {
   discuss: string
   // Optional specific control values instead of the general progression.
   moves?: [number, number, number][]
-  goal?: (x: number) => string
+  ask: (x: number) => string
+  target: (result: string, x: number) => string
 }
 export function fmt(n: number, decimals = 2) {
   return String(Number(n.toFixed(decimals))).replace('-', '−')
@@ -27,6 +28,8 @@ export const errors = [1, 1, 4, 6, 8, 10]
 export const meanError = (n: number) => errors.slice(0, n).reduce((a, b) => a + b, 0) / n
 export const models: Record<Topic, Model> = {
   matter: {
+    ask: (x) => `How many atoms are there in ${x} water molecule${x === 1 ? '' : 's'}?`,
+    target: (r) => `Build a group of water molecules containing ${r} in total.`,
     intro:
       'An atom is one unit of an element. A molecule is a group of bonded atoms. Read H₂O as two hydrogen atoms (H) and one oxygen atom (O). The small 2 belongs to H.',
     input: 'Water molecules',
@@ -36,13 +39,15 @@ export const models: Record<Topic, Model> = {
     units: 'atoms',
     measure: (n) => 3 * n,
     reasoning: (n) =>
-      `${n} × (2 H + 1 O) gives ${2 * n} hydrogen and ${n} oxygen atoms. Count all three sites in each molecule.`,
+      `${n} × (2 H + 1 O) gives ${2 * n} hydrogen and ${n} oxygen atom${n === 1 ? '' : 's'}. Count all three sites in each molecule.`,
     hint: 'The large number in front multiplies the whole formula. Divide the target atom count into groups of three.',
     limits:
       'The circles count atoms in separate water molecules. Their sizes and distances are schematic.',
     discuss: 'If a drop evaporates inside a closed box, which of these counts must stay the same?',
   },
   atoms: {
+    ask: (x) => `If the oxygen atom has ${x} electrons, what is its net charge?`,
+    target: (r) => `Change the electron count to give the oxygen a charge of ${r}.`,
     intro:
       'Every oxygen nucleus has eight protons. Give each one +1 and each electron −1. Pair opposite charges and count the unmatched ones. The unit e is the magnitude of one electron’s charge.',
     input: 'Electrons',
@@ -65,6 +70,8 @@ export const models: Record<Topic, Model> = {
     discuss: 'What would a program get wrong if it used electron count to look up an element?',
   },
   bonds: {
+    ask: (x) => `What is the combined length of the two arrows when the angle is ${x}°?`,
+    target: (r) => `Adjust the angle until the combined arrow length reads ${r}.`,
     intro:
       'Use two identical unit arrows to represent polar bonds. Their sideways parts cancel. The parts along the middle line add. A wider angle leaves less of each arrow pointing along that line.',
     input: 'Angle between bonds',
@@ -74,7 +81,7 @@ export const models: Record<Topic, Model> = {
     units: 'units',
     measure: dipole,
     reasoning: (x) =>
-      `At ${x}° each arrow contributes cos(${fmt(x / 2)}°) along the middle. Twice this gives ${fmt(dipole(x))} units. ${x === 180 ? 'Opposite arrows cancel completely.' : 'The molecule retains a net direction in this model.'}`,
+      `At ${x}° each arrow contributes cos(${fmt(x / 2)}°) along the middle. Twice this gives ${withUnit(dipole(x), 'units')}. ${x === 180 ? 'Opposite arrows cancel completely.' : 'The molecule retains a net direction in this model.'}`,
     moves: [
       [180, 120, 90],
       [120, 180, 60],
@@ -87,6 +94,8 @@ export const models: Record<Topic, Model> = {
     discuss: 'What changes if one bond arrow is longer than the other in a linear molecule?',
   },
   reactions: {
+    ask: (x) => `With ${x} H₂ molecules and four O₂ molecules, how many H₂O molecules could form?`,
+    target: (r, x) => `Make ${r} with ${x - countWater(x)} H₂ left over.`,
     intro:
       'Read 2H₂ + O₂ → 2H₂O as a counting rule. Each complete group needs two hydrogen molecules and one oxygen molecule. Start with four O₂ molecules and vary the supply of H₂.',
     input: 'Hydrogen molecules',
@@ -103,13 +112,14 @@ export const models: Record<Topic, Model> = {
       [8, 6, 4],
       [2, 12, 10],
     ],
-    goal: (h) => `Make ${countWater(h)} H₂O with ${h - countWater(h)} H₂ left over.`,
     hint: 'One O₂ can pair with two H₂. Once all four O₂ are used, adding H₂ only increases the leftover amount.',
     limits:
       'The equation gives a theoretical count at full conversion. It says nothing about mechanism, speed or how to perform a reaction.',
     discuss: 'Which two counts would you assert are conserved in a reaction simulation?',
   },
   mixtures: {
+    ask: (x) => `What concentration would you measure in a final volume of ${x} mL?`,
+    target: (r) => `Choose a volume that gives a concentration of ${r}.`,
     intro:
       'The model holds 4 millimoles of dissolved material. A millimole is one thousandth of a mole. Add or remove only solvent. The same particles can occupy a larger or smaller volume.',
     input: 'Final volume',
@@ -127,6 +137,8 @@ export const models: Record<Topic, Model> = {
       'Which fields in a dataset let you distinguish a concentrated small sample from a dilute large one?',
   },
   energy: {
+    ask: (x) => `How far would the temperature rise if the block weighed ${x} g?`,
+    target: (r) => `Change the mass so the temperature rises by ${r}.`,
     intro:
       'Each model block receives 1,200 joules. Its specific heat capacity is 2 J/(g·K), so each gram needs two joules for a one-kelvin rise. The same energy is shared across every gram.',
     input: 'Block mass',
@@ -144,6 +156,8 @@ export const models: Record<Topic, Model> = {
       'Why might a heavier heat sink help during a short power surge yet still need airflow during continuous use?',
   },
   rates: {
+    ask: (x) => `How much of the original sample remains after ${x} seconds?`,
+    target: (r) => `Find the time at which ${r} remains.`,
     intro:
       'Start with 64 mmol of a substance that follows first-order decay. Its half-life is ten seconds. Each interval removes half of what is still present, so the amount lost gets smaller.',
     input: 'Elapsed time',
@@ -153,7 +167,7 @@ export const models: Record<Topic, Model> = {
     units: 'mmol',
     measure: (t) => 64 * 2 ** (-t / 10),
     reasoning: (t) =>
-      `${t / 10} half-lives have elapsed. Divide 64 by 2 raised to the power ${t / 10}. That leaves ${fmt(64 * 2 ** (-t / 10))} mmol.`,
+      `Elapsed half-lives = ${t / 10}. Divide 64 by 2 raised to the power ${t / 10}. That leaves ${fmt(64 * 2 ** (-t / 10))} mmol.`,
     hint: 'Begin at 64 and halve until you reach the target amount. Count ten seconds for every halving.',
     limits:
       'This smooth curve describes a large population with a constant first-order rate coefficient. Individual reaction times are random.',
@@ -161,6 +175,8 @@ export const models: Record<Topic, Model> = {
       'If a detector reads zero once the amount drops below 3 mmol, when does it stop seeing the sample?',
   },
   acids: {
+    ask: (x) => `How large is the activity at pH ${x} compared with the pH 6 reference?`,
+    target: (r) => `Find the pH that gives an activity ratio of ${r} relative to pH 6.`,
     intro:
       'pH measures hydrogen ion activity on a logarithmic scale. Activity describes the effective chemical concentration relative to a standard state. Use pH 6 as the reference. Each one-unit decrease multiplies the activity by ten.',
     input: 'Sample pH',
@@ -170,7 +186,7 @@ export const models: Record<Topic, Model> = {
     units: '×',
     measure: (x) => 10 ** (6 - x),
     reasoning: (x) =>
-      `The difference is 6 − ${x} = ${6 - x}. Raise ten to that power. The sample has ${10 ** (6 - x)} times the reference activity.`,
+      `The difference is 6 − ${x} = ${6 - x}. Raise ten to that power. The activity ratio is ${10 ** (6 - x)} to 1.`,
     hint: 'Begin at pH 6 and count how often you must multiply the reference activity by ten. Move down one pH unit per multiplication.',
     limits:
       'Each rung represents a factor of ten. The model compares activities directly. Concentration ratios approximate them only under suitable dilute conditions.',
@@ -178,6 +194,8 @@ export const models: Record<Topic, Model> = {
       'Why could averaging two pH readings give a misleading estimate of the mean hydrogen ion activity?',
   },
   cells: {
+    ask: (x) => `How long will this battery last if the sensor draws ${x} W?`,
+    target: (r) => `Choose a power demand that gives a runtime of ${r}.`,
     intro:
       'A sensor has 12 watt-hours of usable battery energy. A steady power demand of one watt spends one watt-hour each hour. Change the demand and compare the time until the energy runs out.',
     input: 'Load power',
@@ -195,6 +213,8 @@ export const models: Record<Topic, Model> = {
       'Which current, voltage and timing measurements would you want for a sensor that sleeps between readings?',
   },
   carbon: {
+    ask: (x) => `If the second chain has molar mass ${x} kg/mol, what is the number average?`,
+    target: (r) => `Change the second chain to give a number average of ${r}.`,
     intro:
       'Picture two polymer chains. One has molar mass 10 kg/mol. Choose the mass of the second. A number average gives each chain one vote. A mass average gives a heavier chain a larger vote.',
     input: 'Second chain',
@@ -212,6 +232,8 @@ export const models: Record<Topic, Model> = {
       'If a sample contains a few very long chains, which reported average is more sensitive to them?',
   },
   solids: {
+    ask: (x) => `What energy does one photon at ${x} nm carry?`,
+    target: (r) => `Find the wavelength of a photon with energy ${r}.`,
     intro:
       'A model semiconductor has a 2.00 eV energy gap. A shorter vacuum wavelength means a more energetic photon. Use 1,240 eV·nm divided by wavelength to estimate photon energy.',
     input: 'Wavelength',
@@ -234,6 +256,8 @@ export const models: Record<Topic, Model> = {
     discuss: 'Why could a photon above the gap still pass through a very thin sample?',
   },
   sensors: {
+    ask: (x) => `The measured signal is ${x.toFixed(2)}. What concentration does the line predict?`,
+    target: (r) => `Find the signal expected from a ${r} standard.`,
     intro:
       'A sensor reads 0.10 for a blank and gains 0.20 per millimole per litre (mM). Its standards span 0 to 5 mM. Use the calibration line to read a concentration from a measured signal.',
     input: 'Measured signal',
@@ -251,6 +275,8 @@ export const models: Record<Topic, Model> = {
       'If the blank drifts upward while the slope stays fixed, which way will the old calibration bias the reported concentration?',
   },
   quantum: {
+    ask: (x) => `How much energy does the state with n = ${x} have?`,
+    target: (r) => `Choose the state whose energy is ${r}.`,
     intro:
       'Confine one particle to an ideal one-dimensional box of fixed width. Its wavefunction vanishes at both walls. The state number n counts half-waves. Energy in units of the ground energy E₁ equals n squared.',
     input: 'State number n',
@@ -260,7 +286,7 @@ export const models: Record<Topic, Model> = {
     units: 'E₁',
     measure: (n) => n * n,
     reasoning: (n) =>
-      `The box fits ${n} half-waves and has ${n - 1} interior nodes. The energy ratio Eₙ/E₁ = ${n}² = ${n * n}. Closely spaced nodes mean more rapid variation in space.`,
+      `The box fits ${n} half-wave${n === 1 ? '' : 's'} and has ${n - 1} interior node${n === 2 ? '' : 's'}. The energy ratio Eₙ/E₁ = ${n}² = ${n * n}. Closely spaced nodes mean more rapid variation in space.`,
     hint: 'The state number is the positive square root of the energy ratio. Ignore the two wall nodes when checking your count.',
     limits:
       'An infinite well has perfectly rigid walls. The curve is a signed amplitude. Probability density is its squared magnitude. The horizontal axis is position, not time.',
@@ -268,6 +294,8 @@ export const models: Record<Topic, Model> = {
       'Why do the positive and negative lobes both contribute to the probability of finding the particle?',
   },
   simulation: {
+    ask: (x) => `What signed force acts on the particle at x = ${fmt(x)}?`,
+    target: (r) => `Move the particle to a position where the force reads ${r}.`,
     intro:
       'In reduced units a spring has potential energy U = x². The slope of this curve is 2x. The force is the negative slope. It pushes a displaced particle downhill towards x = 0.',
     input: 'Position x',
@@ -290,6 +318,8 @@ export const models: Record<Topic, Model> = {
     discuss: 'How would you test the sign of a force routine with a symmetric pair of displacements?',
   },
   transport: {
+    ask: (x) => `How far has the cloud spread in RMS distance after ${x} second${x === 1 ? '' : 's'}?`,
+    target: (r) => `Find the time at which the RMS distance reaches ${r}.`,
     intro:
       'Particles start at the origin and diffuse freely along a line with D = 2 µm²/s. Their average displacement is zero. Their root-mean-square distance (RMS) grows as the square root of 2Dt.',
     input: 'Elapsed time',
@@ -306,6 +336,8 @@ export const models: Record<Topic, Model> = {
     discuss: 'What would happen to the centre of this distribution if the fluid started moving steadily?',
   },
   data: {
+    ask: (x) => `What MAE will you report if you accept the first ${x} predictions?`,
+    target: (r) => `Adjust the number of accepted predictions to obtain an MAE of ${r}.`,
     intro:
       'Rank six validation molecules by a confidence score, highest first. Their absolute prediction errors are 1, 1, 4, 6, 8 and 10 K. Change how many predictions you accept. Mean absolute error (MAE) averages the errors of the accepted cases.',
     input: 'Accepted predictions',
@@ -325,6 +357,7 @@ export const models: Record<Topic, Model> = {
 }
 
 export function withUnit(n: number, unit: string) {
+  if (unit === 'units' && Number(n.toFixed(2)) === 1) unit = 'unit'
   return fmt(n) + (unit ? (unit === '°' || unit === '×' ? '' : ' ') + unit : '')
 }
 
@@ -352,7 +385,7 @@ export function scenario(topic: Topic, variant: number) {
     goal,
     correct,
     choices,
-    target:
-      m.goal?.(goal) ?? `Find a setting that gives ${result(goal)} for “${m.output.toLowerCase()}”.`,
+    question: m.ask(test),
+    target: m.target(result(goal), goal),
   }
 }

@@ -1,3 +1,4 @@
+import { topics, caseCount } from '../content/workshops'
 import { planProgress } from '../study/itinerary'
 import { loadReading } from '../content/load'
 import { use, useEffect, useRef, useState, type ChangeEvent } from 'react'
@@ -47,7 +48,9 @@ function Backup() {
             backup.done.length +
             ' completed lessons, ' +
             backup.saved.length +
-            ' bookmarks and ' +
+            ' bookmarks, ' +
+            backup.cases.length +
+            ' workshop cases and ' +
             Object.keys(backup.notes).length +
             ' notes with this browser? Existing progress and notes will be kept.',
         )
@@ -242,6 +245,16 @@ function Progress() {
             <p>Recall a concept, check your explanation and plan the next review.</p>
             <a className="text-link" href="#/review">
               Review cards <ArrowRight size={15} />
+            </a>
+          </div>
+          <div className="panel">
+            <div className="label">Guided workshops</div>
+            <h3>
+              {data.cases.length} of {topics.length * caseCount} cases
+            </h3>
+            <p>{data.independentCases.length} applications solved independently.</p>
+            <a href="#/workshops" className="text-link">
+              Explore workshops <ArrowRight size={16} />
             </a>
           </div>
           <div className="panel">
