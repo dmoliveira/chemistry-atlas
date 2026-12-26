@@ -114,7 +114,7 @@ export const rates: Lesson[] = [
       'Accelerated ageing studies extrapolate reaction rates. A straight-line fit at high temperature can fail at room temperature if another degradation mechanism takes over.',
     checks: [
       number(
-        'A slope is −4,000 K. With R = 8.314 J/(mol·K), what is Eₐ in kJ/mol?',
+        'An Arrhenius plot of ln k against 1/T has slope −4,000 K. With R = 8.314 J/(mol·K), what is Eₐ in kJ/mol?',
         33.256,
         'kJ/mol',
         'Multiply 4,000 by 8.314 then divide by 1,000.',

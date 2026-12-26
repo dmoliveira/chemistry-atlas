@@ -121,7 +121,7 @@ export const reactions: Lesson[] = [
         'The smaller of 2 and 9/3 is 2. Multiply by the product coefficient 2.',
       ),
       number(
-        'How much H₂ remains in that example after full conversion?',
+        'For N₂ + 3H₂ → 2NH₃, start with 2 mol N₂ and 9 mol H₂. How much H₂ remains when the limiting reactant runs out?',
         3,
         'mol',
         'Two moles of nitrogen consume six moles of hydrogen. Subtract six from nine.',
@@ -154,7 +154,7 @@ export const reactions: Lesson[] = [
       ),
       choice(
         'Which factor lowers atom economy in the ideal equation?',
-        'Massive unwanted coproducts',
+        'A larger fraction of reactant mass going to unwanted products',
         'A spilled sample after the reaction',
         'A balance reading rounded down',
         'Atom economy depends on the balanced reaction and the desired product. Recovery losses affect yield.',

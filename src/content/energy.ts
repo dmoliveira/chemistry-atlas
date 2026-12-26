@@ -102,12 +102,12 @@ export const energy: Lesson[] = [
     id: 'entropy',
     title: 'Counting microstates',
     ask: 'Why does gas spread into an empty compartment even if the total energy stays fixed?',
-    idea: 'A macrostate specifies coarse quantities such as total energy and volume. A microstate specifies one microscopic arrangement consistent with them. For equally probable microstates the entropy grows with the logarithm of their count. The logarithm makes entropy additive when independent counts multiply.\n\nIf particles can move into either half of a box, many more arrangements put roughly half on each side than put all on the left. Microscopic reversibility still allows rare fluctuations. Their relative likelihood becomes tiny for a macroscopic sample.',
-    rule: 'S = kᴮ ln Ω     ·     ΔS = kᴮ ln(Ω₂ / Ω₁)',
+    idea: 'A macrostate specifies coarse quantities such as total energy and volume. A microstate specifies one microscopic arrangement consistent with them. For equally probable microstates the entropy grows with the logarithm of their count. The symbol Ω counts the microstates and k is the Boltzmann constant, 1.380649 × 10⁻²³ J/K. The logarithm makes entropy additive when independent counts multiply.\n\nIf particles can move into either half of a box, many more arrangements put roughly half on each side than put all on the left. Microscopic reversibility still allows rare fluctuations. Their relative likelihood becomes tiny for a macroscopic sample.',
+    rule: 'S = k ln Ω     ·     ΔS = k ln(Ω₂ / Ω₁)',
     worked: [
       'Label four independent particles. Each can be left or right, giving 2⁴ = 16 equally likely side assignments.',
       'Only one assignment has all four on the left. Six have exactly two on each side.',
-      'The two-and-two macrostate has an entropy advantage of kᴮ ln 6 over all-left in this simplified counting model.',
+      'The two-and-two macrostate has an entropy advantage of k ln 6 over all-left in this simplified counting model.',
     ],
     connection:
       'Information entropy often uses logarithms base two and reports bits. Physical entropy carries units of J/K. Both quantify multiplicity under suitable probability assumptions.',
@@ -119,8 +119,8 @@ export const energy: Lesson[] = [
         'Two choices for each particle give 2⁶ = 64.',
       ),
       choice(
-        'What happens to entropy when accessible equiprobable microstates double?',
-        'It increases by kᴮ ln 2',
+        'Using k for the Boltzmann constant, how does entropy change when the number of accessible, equally probable microstates doubles?',
+        'It increases by k ln 2',
         'It always doubles',
         'It falls to zero',
         'The logarithm turns multiplication of the count into addition of an entropy increment.',

@@ -83,13 +83,13 @@ export const quantum: Lesson[] = [
       'The boundaries quantise the allowed spatial frequencies, much like a sine basis in signal processing. Plot the amplitude and its square for n = 1, 2 and 3 to see what sign information is lost.',
     checks: [
       number(
-        'How many interior nodes are in the n = 4 state?',
+        'How many interior nodes are in the n = 4 state of a 1D infinite square well?',
         3,
         'nodes',
         'The sine crosses zero at three interior positions. Wall nodes are excluded.',
       ),
       number(
-        'What is E₃ / E₁ for the same box and particle?',
+        'For a particle in a 1D infinite square well of fixed width, what is E₃ / E₁?',
         9,
         '',
         'The mass and length factors cancel. Only the squared quantum numbers remain, 3² / 1².',

@@ -20,7 +20,7 @@ const constants = [
   ],
   ['Planck constant', 'h = 6.626 070 15 × 10⁻³⁴ J s', 'Connect photon frequency and energy.'],
   ['Speed of light in vacuum', 'c = 299 792 458 m/s', 'Convert vacuum wavelength to frequency.'],
-  ['Boltzmann constant', 'kB = 1.380 649 × 10⁻²³ J/K', 'Set the thermal energy scale for one particle.'],
+  ['Boltzmann constant', 'k = 1.380 649 × 10⁻²³ J/K', 'Set the thermal energy scale for one particle.'],
   [
     'Molar gas constant',
     'R ≈ 8.314 46 J/(mol K)',

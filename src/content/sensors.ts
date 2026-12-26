@@ -81,7 +81,7 @@ export const sensors: Lesson[] = [
       'For a low-cost optical sensor, tune path length to place the expected sample range above the noise floor and below saturation. Check line shape with several standards.',
     checks: [
       number(
-        'For ε = 200, ℓ = 2 cm and c = 0.002 mol/L, find A.',
+        'For ε = 200 L/(mol·cm), ℓ = 2 cm and c = 0.002 mol/L, find absorbance A.',
         0.8,
         '',
         '200 × 2 × 0.002 = 0.8.',
@@ -122,7 +122,7 @@ export const sensors: Lesson[] = [
         0.001,
       ),
       choice(
-        'What is the strongest independent check?',
+        'Which test gives the strongest independent check of a fitted calibration curve?',
         'An unused reference with known concentration',
         'The two points that defined the line',
         'A smoother chart',

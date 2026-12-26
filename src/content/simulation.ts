@@ -15,13 +15,13 @@ export const simulation: Lesson[] = [
       'For each pair compute s² = σ² / r², then s⁶ = s² × s² × s². Reusing s⁶ avoids repeated general powers. Reject coincident sites before dividing.',
     checks: [
       number(
-        'At r = σ and ε = 5, what is the model energy?',
+        'For a Lennard–Jones pair at r = σ with ε = 5, what is the potential energy?',
         0,
         'energy units',
         'Both powers are one and cancel.',
       ),
       number(
-        'For ε = 3.2 kJ/mol, what is the minimum energy?',
+        'For a Lennard–Jones pair with ε = 3.2 kJ/mol, what is the minimum potential energy?',
         -3.2,
         'kJ/mol',
         'The minimum equals −ε.',
@@ -81,7 +81,7 @@ export const simulation: Lesson[] = [
       'Cache the new forces for the next step. After initialisation the method needs one force evaluation per step for position-dependent forces.',
     checks: [
       number(
-        'With v = 2, a = 4 and Δt = 0.5, what is the half-step velocity?',
+        'In velocity Verlet, with v = 2, a = 4 and Δt = 0.5 in reduced units, what is the half-step velocity?',
         3,
         '',
         'Apply the acceleration for half the time step, then add the old velocity. 2 + 4 × 0.25 = 3.',

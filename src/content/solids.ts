@@ -144,7 +144,7 @@ export const solids: Lesson[] = [
       'A detector pipeline should store its wavelength-dependent efficiency. A binary threshold is useful for a first pass but can distort reconstructed spectra near the edge.',
     checks: [
       number(
-        'Estimate the threshold wavelength for a 3.1 eV gap.',
+        'Use hc ≈ 1,240 eV·nm to estimate the threshold wavelength for a 3.1 eV gap.',
         400,
         'nm',
         'Set photon energy equal to the gap. Divide 1,240 eV·nm by 3.1 eV to obtain 400 nm.',

@@ -80,14 +80,14 @@ export const transport: Lesson[] = [
       'Use two arrays and swap references after each step. Test a uniform profile, which should remain constant, and a closed system, which should conserve total material.',
     checks: [
       number(
-        'A grid has r = 0.1. What is r after halving Δx at fixed D and Δt?',
+        'An explicit diffusion grid has r = DΔt / Δx² = 0.1. What is r after halving Δx at fixed D and Δt?',
         0.4,
         '',
         'The denominator is four times smaller.',
         0.001,
       ),
       number(
-        'With r = 0.5, neighbours 3 and 7 and centre 1, what is the updated centre?',
+        'Use the explicit 1D diffusion update with r = 0.5, neighbours 3 and 7 and centre 1. What is the updated centre?',
         5,
         '',
         'The old centre weight becomes zero. Average the neighbours.',
@@ -183,7 +183,7 @@ export const transport: Lesson[] = [
         0.001,
       ),
       choice(
-        'What is equal through two layers under the stated steady assumptions?',
+        'Two equal-area layers carry a solute by steady, one-dimensional diffusion without reaction. Which quantity must be the same in both layers?',
         'Flux',
         'Diffusivity',
         'Concentration gradient',
