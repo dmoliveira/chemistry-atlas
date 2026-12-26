@@ -30,41 +30,53 @@ const routes = [
   ...elements.map(({ symbol }) => 'element/' + symbol),
 ]
 
-test('every course destination renders on a phone and its internal links resolve', async ({ page }) => {
+test('every course destination renders on a phone and its internal links resolve', async ({
+  context,
+}) => {
   test.setTimeout(240_000)
-  await page.setViewportSize({ width: 390, height: 844 })
-  await page.emulateMedia({ reducedMotion: 'reduce' })
   const errors: string[] = []
-  page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto('./')
-  await expect(page.locator('main h1')).toBeVisible()
-  await page.evaluate(() => document.fonts.ready)
-  const issues = await page.evaluate(async (paths) => {
-    const known = new Set(paths)
-    const problems = new Set<string>()
-    const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
-    for (const path of paths) {
-      const destination = path || 'home'
-      location.hash = '/' + path
-      const started = performance.now()
-      let title: Element | null = null
-      do {
-        await frame()
-        title = document.querySelector('main[data-page="' + destination + '"] h1')
-        if (performance.now() - started > 12000) throw Error('Missing heading on ' + destination)
-      } while (!title || !title.getClientRects().length)
-      if (!title.textContent?.trim() || title.textContent === 'Page not found')
-        problems.add('Missing ' + destination)
-      if (document.querySelectorAll('main h1').length !== 1)
-        problems.add('Multiple headings on ' + destination)
-      if (document.documentElement.scrollWidth > document.documentElement.clientWidth)
-        problems.add('Page wider than screen on ' + destination)
-      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')) {
-        const target = link.hash.slice(2).split('?')[0]
-        if (!known.has(target)) problems.add(destination + ' links to unknown ' + target)
-      }
-    }
-    return [...problems]
-  }, routes)
-  expect([...errors, ...issues]).toEqual([])
+  // Exercise fast hash changes in separate tabs. WebKit can throttle hundreds of
+  // consecutive scripted navigations in a single tab, independent of the page.
+  for (let start = 0; start < routes.length; start += 80) {
+    const page = await context.newPage()
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    page.on('pageerror', (e) => errors.push(e.message))
+    await page.goto('./')
+    await expect(page.locator('main h1')).toBeVisible()
+    await page.evaluate(() => document.fonts.ready)
+    const issues = await page.evaluate(
+      async ({ paths, all }) => {
+        const known = new Set(all)
+        const problems = new Set<string>()
+        const frame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
+        for (const path of paths) {
+          const destination = path || 'home'
+          location.hash = '/' + path
+          const started = performance.now()
+          let title: Element | null = null
+          do {
+            await frame()
+            title = document.querySelector('main[data-page="' + destination + '"] h1')
+            if (performance.now() - started > 12000) throw Error('Missing heading on ' + destination)
+          } while (!title || !title.getClientRects().length)
+          if (!title.textContent?.trim() || title.textContent === 'Page not found')
+            problems.add('Missing ' + destination)
+          if (document.querySelectorAll('main h1').length !== 1)
+            problems.add('Multiple headings on ' + destination)
+          if (document.documentElement.scrollWidth > document.documentElement.clientWidth)
+            problems.add('Page wider than screen on ' + destination)
+          for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href^="#/"]')) {
+            const target = link.hash.slice(2).split('?')[0]
+            if (!known.has(target)) problems.add(destination + ' links to unknown ' + target)
+          }
+        }
+        return [...problems]
+      },
+      { paths: routes.slice(start, start + 80), all: routes },
+    )
+    errors.push(...issues)
+    await page.close()
+  }
+  expect(errors).toEqual([])
 })
