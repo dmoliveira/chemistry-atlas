@@ -34,6 +34,18 @@ const reference: Record<string, number[]> = {
   limiting: [Math.min(7 / 2, 9 / 3) * 4, 7 - 2 * Math.min(7 / 2, 9 / 3)],
   yield: [25.2 * 0.9, ((25.2 * 0.9) / 24) * 100],
   redox: [0.4 * (3 - 2), (0.4 * (3 - 2)) / (1 - 0)],
+  pressure: [85 + 35, ((85 + 35) * 6) / 4 - 85],
+  'ideal-gas': [(120 * 8.314) / (8.314 * 300), (114 * 8.314) / (8.314 * 285)],
+  partial: [101 - 3, (101 - 3) / 5],
+  molarity: [((1.8 / 180) * 1000) / 0.25, ((1.8 / 180) * 1000 * 15) / 250],
+  dilution: [(300 * 4) / 60, 300 * (4 / 60) * (5 / 100)],
+  solubility: [Math.min(24, (12 * 150) / 100), 2 * Math.min(24, (12 * 150) / 100)],
+  heat: [25 + (6 * 30) / (40 * 0.9), 25 + (6 * 30 - 36) / (40 * 0.9)],
+  'first-law': [-120 * 3 + 80 * 1, 500 - 120 * 3 + 80 * 1],
+  enthalpy: [-(-30), -80 - -30],
+  entropy: [(6 * 5 * 4) / 6, Math.log((6 * 5 * 4) / 6)],
+  gibbs: [18e3 / 60, 18 - 350 * 0.06],
+  'phase-energy': [30 * 120, (30 * 120) / 15],
 }
 
 test('the two-step cases have independent keys, targeted help and a worked response', () => {

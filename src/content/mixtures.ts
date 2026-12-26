@@ -1,7 +1,9 @@
+import { sessions } from './sessions/mixtures.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const mixtures: Lesson[] = [
   {
     id: 'pressure',
+    session: sessions.pressure,
     title: 'Pressure from moving particles',
     ask: 'Why does trapping the same gas in a smaller space raise its pressure?',
     idea: 'Gas molecules continually exchange momentum with the walls of a container. Pressure measures the force perpendicular to a surface per unit area. One pascal is one newton per square metre. A kilopascal is a thousand pascals. In an ideal gas at constant temperature, the average translational kinetic energy stays fixed. Reducing the volume gives more frequent collisions per unit wall area.\n\nPressure in the gas law is absolute. A gauge may display the difference between a gas and the room. Add the local atmospheric pressure before taking pressure ratios. A negative gauge reading can correspond to a positive absolute pressure.',
@@ -41,6 +43,7 @@ export const mixtures: Lesson[] = [
   },
   {
     id: 'ideal-gas',
+    session: sessions['ideal-gas'],
     title: 'The ideal gas law',
     ask: 'Can a temperature reading alone tell you how much gas is in a chamber?',
     idea: 'Pressure, volume, amount and absolute temperature are linked by an equation of state. Treating particles as point-like and neglecting intermolecular attractions gives the ideal gas law. The approximation works best at relatively low densities and away from condensation.\n\nUse kelvin for temperature ratios. The zero of the Celsius scale is arbitrary for molecular motion. The value of the gas constant R depends on the units, so check that both sides of the equation represent energy.',
@@ -82,6 +85,7 @@ export const mixtures: Lesson[] = [
   },
   {
     id: 'partial',
+    session: sessions.partial,
     title: 'Partial pressures',
     ask: 'How much of the pressure in a mixed gas comes from one component?',
     idea: 'In the ideal model, different gas species contribute independently to the momentum delivered to the walls. Each partial pressure equals the pressure the component would exert alone in the same volume at the same temperature. Their sum is the total pressure.\n\nA mole fraction is a component amount divided by total amount. The fractions add to one. Mass fractions give different numbers if the molar masses differ. Water vapour is another gas in a humid mixture, so a dry-basis composition needs a correction.',
@@ -121,6 +125,7 @@ export const mixtures: Lesson[] = [
   },
   {
     id: 'molarity',
+    session: sessions.molarity,
     title: 'Concentration & molarity',
     ask: 'Two vials contain the same amount of dye. Why is one darker?',
     idea: 'A solution consists of one or more solutes distributed uniformly in a solvent. Amount concentration, often called molarity, divides the amount of a specified solute by the final volume of the solution. The unit M means mole per litre. A small sample and a large sample can have the same concentration.\n\nVolume is temperature-dependent and mixing volumes need not add exactly. Use the final measured solution volume. For a solute that dissociates, distinguish the analytical amount added from the concentrations of individual species present.',
@@ -161,6 +166,7 @@ export const mixtures: Lesson[] = [
   },
   {
     id: 'dilution',
+    session: sessions.dilution,
     title: 'Dilution & conservation',
     ask: 'What stays the same when you dilute a solution?',
     idea: 'If the solvent contains no additional solute and nothing reacts or escapes, dilution conserves the solute amount. Express that amount before and after as concentration times volume. The units of volume may cancel in a ratio if both volumes use the same scale.\n\nIn a series of dilutions, multiply the dilution factors. Small calibration errors at an early stage then affect every later stage. A single independent control can reveal a mistake hidden by a smooth series.',
@@ -202,6 +208,7 @@ export const mixtures: Lesson[] = [
   },
   {
     id: 'solubility',
+    session: sessions.solubility,
     title: 'Solubility & charge carriers',
     ask: 'Does every substance that dissolves in water conduct electricity well?',
     idea: 'Solubility describes the equilibrium amount that can dissolve under specified conditions. At saturation, particles may leave and return to the solid at equal rates. Added solid can remain undissolved while solution composition stays essentially constant.\n\nElectrical conduction needs mobile charge. A molecular solute such as sugar can dissolve while remaining neutral. Many soluble salts separate into ions. Conductivity depends on the concentrations, charges and mobilities of the ions, so equal molarity does not guarantee equal conductivity.',
