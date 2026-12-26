@@ -1,7 +1,7 @@
 import { isMaths } from './content/maths'
 import { stages } from './content/checkpoints'
 import { isTopic } from './content/workshops'
-import { lazy, Suspense, StrictMode, useEffect, useLayoutEffect, useState } from 'react'
+import { lazy, Suspense, StrictMode, useLayoutEffect, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StudyProvider } from './study/Study'
 import { byId, course } from './content/catalogue'
@@ -80,16 +80,15 @@ function Pages({ path }: { path: string }) {
     </div>
   )
 }
+function subscribeToRoute(onChange: () => void) {
+  window.addEventListener('hashchange', onChange)
+  return () => window.removeEventListener('hashchange', onChange)
+}
 function App() {
-  const [address, set] = useState(route)
+  // Recheck the browser address when subscribing. A fragment change during
+  // startup can otherwise leave a reloaded page showing an earlier route.
+  const address = useSyncExternalStore(subscribeToRoute, route)
   const path = address.split('?')[0] || 'home'
-  useEffect(() => {
-    function go() {
-      set(route())
-    }
-    window.addEventListener('hashchange', go)
-    return () => window.removeEventListener('hashchange', go)
-  }, [])
   // Set focus before paint, so delayed route effects cannot steal the first keystroke.
   useLayoutEffect(() => {
     document.title =

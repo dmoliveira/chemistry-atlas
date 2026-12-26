@@ -87,3 +87,29 @@ test('every course destination renders on a phone and its internal links resolve
   }
   expect(errors).toEqual([])
 })
+
+test('a destination selected before the first navigation listener is ready is still rendered', async ({
+  page,
+}) => {
+  // Deliver an early fragment change immediately before the first subscription.
+  // The live address can be newer than the route read during the first render.
+  await page.addInitScript(() => {
+    const target: EventTarget = window
+    const subscribe = target.addEventListener.bind(target)
+    target.addEventListener = (type, listener, options) => {
+      if (type === 'hashchange' && location.hash === '#/progress') {
+        target.addEventListener = subscribe
+        const oldURL = location.href
+        history.replaceState(null, '', '#/maths/area')
+        window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: location.href }))
+      }
+      subscribe(type, listener, options)
+    }
+  })
+  await page.goto('./#/progress')
+  await expect(page).toHaveURL(/#\/maths\/area$/)
+  await expect(page.locator('h1')).toHaveText('Integrals as accumulated area')
+  await expect(page.getByLabel('Maths notes', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'My progress', exact: true }).click()
+  await expect(page.locator('h1')).toHaveText('My progress')
+})
