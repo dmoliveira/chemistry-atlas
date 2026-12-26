@@ -1,3 +1,4 @@
+import { stages } from '../src/content/checkpoints'
 import { test, expect } from '@playwright/test'
 import { lessons, course } from '../src/content/course'
 import { films } from '../src/content/films'
@@ -16,6 +17,8 @@ const routes = [
   'notes',
   'review',
   'practice',
+  'checkpoints',
+  ...stages.map((s) => 'checkpoint/' + s.id),
   'workshops',
   'projects',
   'paths',
