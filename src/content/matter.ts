@@ -177,7 +177,7 @@ export const matter: Lesson[] = [
     idea: 'A mole is a counting unit. One mole contains exactly 6.02214076 × 10²³ specified entities. The entities might be atoms, molecules, ions or formula units. Molar mass M is the mass per mole. A heavier entity gives fewer entities in the same weighed mass.\n\nRead a formula before looking up masses. A subscript multiplies the contribution of that element. For ordinary materials, the numerical atomic weights on the table give the approximate molar masses of their atoms in grams per mole. Specifying an isotope changes the calculation.',
     rule: 'n = m / M      ·      N = n × Nₐ',
     worked: [
-      'For water, use 1.008 g/mol per mole of hydrogen atoms and 15.999 g/mol for oxygen.',
+      'For water, use 1.008 g/mol for hydrogen atoms and 15.999 g/mol for oxygen atoms.',
       'One mole of water has mass 2 × 1.008 + 15.999 = 18.015 g. A 9.0075 g sample is 0.5000 mol.',
       'Multiply by the Avogadro constant for about 3.011 × 10²³ molecules. There are twice as many hydrogen atoms.',
     ],

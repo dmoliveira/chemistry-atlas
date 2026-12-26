@@ -1,21 +1,11 @@
+import { Listen } from './Listen'
 import { LessonLab } from './LessonLab'
 import { PlanMarker, PlanNav } from './PlanNav'
 import { repo } from '../content/chapters'
 import { inWords } from '../content/inWords'
 import { glossary } from '../content/glossary'
-import { useEffect, useState, useRef } from 'react'
-import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  CheckCircle2,
-  ChevronRight,
-  Circle,
-  Headphones,
-  Pause,
-  Play,
-  Square,
-} from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Circle } from 'lucide-react'
 import { byId, lessons, serial, type Reading } from '../content/course'
 import { films } from '../content/films'
 import { labById } from '../content/labs'
@@ -24,106 +14,6 @@ import { useStudy } from '../study/Study'
 import { Crumbs, Next, Note, ReadingList, Save, Share } from './Common'
 import { Quiz, Recall } from './Questions'
 
-function Listen({ lesson: l }: { lesson: Reading }) {
-  const [phase, change] = useState<'ready' | 'speaking' | 'paused' | 'unavailable'>('ready')
-  const player = useRef<SpeechSynthesisUtterance | null>(null)
-  function stop() {
-    if (player.current) {
-      player.current.onend = player.current.onerror = null
-      player.current = null
-      window.speechSynthesis.cancel()
-    }
-  }
-  useEffect(() => stop, [])
-  function play() {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      change('unavailable')
-      return
-    }
-    const synth = window.speechSynthesis
-    if (phase === 'speaking') {
-      synth.pause()
-      change('paused')
-      return
-    }
-    if (phase === 'paused') {
-      synth.resume()
-      change('speaking')
-      return
-    }
-    const chunks = [l.title + '. ' + l.ask, ...l.idea.split('\n\n'), ...l.worked, l.connection]
-    function speak(i: number) {
-      if (i === chunks.length) {
-        change('ready')
-        player.current = null
-        return
-      }
-      const a = new SpeechSynthesisUtterance(
-        chunks[i]
-          .normalize('NFKC')
-          .replaceAll('Δ', ' delta ')
-          .replaceAll('→', ' yields ')
-          .replaceAll('×', ' times ')
-          .replaceAll('−', ' minus '),
-      )
-      player.current = a
-      a.lang = 'en-GB'
-      a.rate = 0.96
-      a.onend = () => speak(i + 1)
-      a.onerror = () => {
-        change('unavailable')
-        player.current = null
-      }
-      synth.speak(a)
-    }
-    try {
-      change('speaking')
-      speak(0)
-    } catch {
-      change('unavailable')
-    }
-  }
-  const film = films.find((f) => f.lesson === l.id)
-  return phase === 'unavailable' ? (
-    <small role="status">
-      Device speech unavailable. <a href={film ? '#/film/' + film.id : '#/films'}>Open recorded audio</a>
-    </small>
-  ) : (
-    <div className="listen">
-      <button
-        className="text-link"
-        onClick={play}
-        title="Read the explanation and worked example using your browser’s voice"
-      >
-        {phase === 'speaking' ? (
-          <>
-            <Pause size={17} /> Pause
-          </>
-        ) : phase === 'paused' ? (
-          <>
-            <Play size={17} /> Resume
-          </>
-        ) : (
-          <>
-            <Headphones size={18} /> Listen
-          </>
-        )}
-      </button>
-      {phase !== 'ready' && (
-        <button
-          className="iconbutton"
-          aria-label="Stop narration"
-          onClick={() => {
-            stop()
-            change('ready')
-          }}
-        >
-          <Square size={14} />
-        </button>
-      )}
-    </div>
-  )
-}
 export default function Reader({ lesson: l }: { lesson: Reading }) {
   const { data, update, notify } = useStudy()
   const [size, enlarge] = useState(false)

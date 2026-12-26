@@ -2111,3 +2111,46 @@ body:has(dialog[open]) {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.narrator {
+  flex: 1 1 100%;
+  order: 1;
+  min-width: 0;
+  padding: 16px 18px;
+  margin: 3px 0 6px;
+  background: #edf2f3;
+  border-radius: 10px;
+}
+.speech-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  gap: 12px;
+}
+.speech-controls select {
+  width: 100%;
+  min-width: 0;
+}
+.narrator p {
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 15px 0;
+  font-size: 1.03rem;
+  overflow-wrap: anywhere;
+}
+.narrator .title-row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 440px) {
+  .speech-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .speech-controls label:last-child {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .speech-controls label:last-child select {
+    width: 100px;
+  }
+}
