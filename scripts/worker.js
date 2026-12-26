@@ -1,4 +1,5 @@
-/* global version, preload, media */
+/* global version, fingerprints, media */
+const preload = Object.keys(fingerprints)
 const scope = self.registration.scope
 const scopePath = new URL(scope).pathname
 const prefix = 'chemistry-atlas:' + scope + ':'
@@ -6,9 +7,40 @@ const key = prefix + version
 // Code updates must not discard an unchanged set of films.
 const mediaPrefix = 'chemistry-atlas-media:' + scope + ':'
 const mediaKey = mediaPrefix + media.revision
-// Keep browser connections free for the student's next lesson or experiment.
-// A new worker can activate only after every member of its edition is present.
+// Compare decoded bytes. A stable path (artwork, notebook, index) can change
+// between editions. Never patch the active cache in place.
+async function matchesBuild(response, file) {
+  if (!response?.ok || response.status === 206) return false
+  const bytes = await response.clone().arrayBuffer()
+  const digest = await crypto.subtle.digest('SHA-256', bytes)
+  return btoa(String.fromCharCode(...new Uint8Array(digest))) === fingerprints[file]
+}
+async function getFile(file, url, previous) {
+  if (previous) {
+    try {
+      const cached = await previous.match(url)
+      if (await matchesBuild(cached, file)) return cached
+    } catch {
+      // A cache entry may already have been evicted or become unreadable.
+    }
+  }
+  // Only Vite's content-addressed files can rely on the ordinary HTTP cache.
+  const policy = file.startsWith('assets/') ? 'force-cache' : 'reload'
+  for (const mode of [policy, 'reload']) {
+    try {
+      const response = await fetch(new Request(url, { cache: mode, priority: 'low' }))
+      if (await matchesBuild(response, file)) return response
+    } catch {
+      // Retry a transient failure once before keeping the previous edition.
+    }
+  }
+  throw Error('Could not verify course file ' + file)
+}
+
+// Four low-priority downloads leave room for reading during installation.
 async function installCourse() {
+  const older = (await caches.keys()).filter((name) => name.startsWith(prefix) && name !== key).at(-1)
+  const previous = older ? await caches.open(older) : null
   const cache = await caches.open(key)
   const remaining = preload.values()
   let failed = false
@@ -16,16 +48,8 @@ async function installCourse() {
     for (const file of remaining) {
       if (failed) return
       const url = new URL(file, scope)
-      // Vite includes the content hash in these asset names. The reader may
-      // already have downloaded them. Public files with stable names can change.
-      const policy = file.startsWith('assets/') ? 'force-cache' : 'reload'
-      const request = (mode) => new Request(url, { cache: mode, priority: 'low' })
-      try {
-        await cache.add(request(policy))
-      } catch {
-        // One transient failure should not disable an entire offline edition.
-        await cache.add(request('reload'))
-      }
+      const response = await getFile(file, url, previous)
+      if (!failed) await cache.put(url, response)
     }
   }
   try {

@@ -11,6 +11,7 @@ const worker = readFileSync('scripts/worker.js', 'utf8')
 const hash = createHash('sha256').update(worker)
 const mediaHash = createHash('sha256')
 const files = []
+const fingerprints = {}
 let bytes = 0
 for (const path of paths) {
   const data = readFileSync('dist/' + path)
@@ -19,21 +20,21 @@ for (const path of paths) {
     mediaHash.update(path).update(data)
     files.push(path)
     bytes += data.length
+  } else if (path !== 'art/banner.png' && path !== 'art/social.png') {
+    fingerprints[path] = createHash('sha256').update(data).digest('base64')
   }
 }
 const media = { files, bytes, revision: mediaHash.digest('hex').slice(0, 16) }
 const revision = hash.digest('hex').slice(0, 16)
-const preload = paths.filter(
-  (s) => !files.includes(s) && s !== 'art/banner.png' && s !== 'art/social.png',
-)
+const preload = Object.keys(fingerprints)
 if (!preload.includes('index.html') || !preload.some((k) => k.startsWith('assets/')))
   throw Error('Missing Vite files')
 writeFileSync(
   'dist/sw.js',
   'const version=' +
     JSON.stringify(revision) +
-    '\nconst preload=' +
-    JSON.stringify(preload) +
+    '\nconst fingerprints=' +
+    JSON.stringify(fingerprints) +
     '\nconst media=' +
     JSON.stringify(media) +
     '\n' +
