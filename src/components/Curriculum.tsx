@@ -162,8 +162,8 @@ export function Curriculum() {
       <header className="page-title">
         <h1>Curriculum</h1>
         <p>
-          Follow the chapters in order or choose a level. Every lesson includes a worked example and two
-          practice questions.
+          Follow the chapters in order or choose a level. Each lesson builds from a worked example to a
+          lab prediction, two quick checks and an applied case.
         </p>
         <div className="actions">
           <a href="#/checkpoints" className="text-link">

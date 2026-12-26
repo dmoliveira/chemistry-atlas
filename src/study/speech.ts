@@ -21,6 +21,12 @@ const terms: Record<string, string> = {
   'CH₂': 'C H two',
   'CO₂': 'C O two',
   'H₂O': 'H two O',
+  H2O: 'H two O',
+  H2O2: 'H two O two',
+  'Ca(OH)2': 'calcium, open group O H, close group two',
+  nL: 'nanolitres',
+  µg: 'micrograms',
+  'µg/cm²': 'micrograms per square centimetre',
   'H₂⁺': 'H two plus',
   'O₂': 'O two',
   'N₂': 'N two',
@@ -238,12 +244,51 @@ export function spoken(text: string) {
 
 // Keep utterances short. A pause between sentences also gives a listener
 // a natural place to stop. Never split inside a decimal or chemical formula.
-export const sections = ['Explanation', 'Rule in words', 'Worked example', 'Engineering and computing']
+export const sections = [
+  'Explanation',
+  'Rule in words',
+  'Worked example',
+  'Compare cases',
+  'Experiment',
+  'Case study',
+  'Engineering and computing',
+]
 export function lessonScript(l: Reading) {
+  const s = l.session
+  const comparison = s?.comparison
   const paragraphs = [
-    [l.title + '. ' + l.ask, ...l.idea.split('\n\n')],
+    [l.title + '. ' + l.ask, ...l.idea.split('\n\n'), ...(s ? [s.heading, ...s.explanation] : [])],
     ['The rule in words. ' + inWords[l.id]],
     ['Worked example.', ...l.worked],
+    comparison
+      ? [
+          comparison.title + '.',
+          comparison.setup,
+          ...comparison.rows.map(
+            ([row, a, b]) =>
+              row +
+              '. ' +
+              comparison.columns[1] +
+              ', ' +
+              a +
+              '. ' +
+              comparison.columns[2] +
+              ', ' +
+              b +
+              '.',
+          ),
+          comparison.conclusion,
+        ]
+      : [],
+    s ? ['In the lab. ' + s.experiment.prompt] : [],
+    s
+      ? [
+          s.investigation.title + '.',
+          s.investigation.brief,
+          ...s.investigation.steps.map(({ q }) => q.prompt),
+          s.investigation.reflection,
+        ]
+      : [],
     ['In engineering and computing. ' + l.connection],
   ]
   return paragraphs.flatMap((parts, section) =>

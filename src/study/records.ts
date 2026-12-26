@@ -21,6 +21,7 @@ export type StudyRecord = {
   skills: Record<string, Attempt & { form: 0 | 1 }>
   cases: string[]
   independentCases: string[]
+  investigations: Partial<Record<string, 1 | 2>>
   maths: string[]
   debugged: string[]
   tasks: string[]
@@ -40,6 +41,7 @@ export const initial = (): StudyRecord => ({
   skills: {},
   cases: [],
   independentCases: [],
+  investigations: {},
   maths: [],
   debugged: [],
   tasks: [],
@@ -95,6 +97,16 @@ export function recordAttempt(
     checks: result === 'missed' ? d.checks : add(d.checks, key),
     attempts: { ...d.attempts, [key]: { result, at } },
     days: add(d.days, today(new Date(now))),
+  }
+}
+
+// A case can be replayed without losing the furthest completed step.
+export function solveStep(d: StudyRecord, id: string, step: 1 | 2): StudyRecord {
+  if ((d.investigations[id] ?? 0) >= step) return d
+  return {
+    ...d,
+    investigations: { ...d.investigations, [id]: step },
+    days: add(d.days, today()),
   }
 }
 
@@ -246,6 +258,13 @@ export function parseRecord(raw: string): StudyRecord {
       clean.skills[key] = { result: entry.result, at: entry.at, form: entry.form }
     }
   }
+  if (d.investigations !== undefined) {
+    if (!object(d.investigations)) throw Error(parseError)
+    for (const [id, step] of Object.entries(d.investigations)) {
+      if (!byId.has(id) || (step !== 1 && step !== 2)) throw Error(parseError)
+      clean.investigations[id] = step
+    }
+  }
   if (d.debugged !== undefined) clean.debugged = list(d.debugged, (id) => course.some((c) => c.id === id))
   clean.tasks = list(d.tasks, (x) => /\/[0-3]$/.test(x) && course.some((c) => c.id === x.slice(0, -2)))
   clean.last = d.last
@@ -285,6 +304,7 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
   const data = {
     ...local,
     notes: { ...local.notes },
+    investigations: { ...local.investigations },
     attempts: latest(local.attempts, other.attempts),
     skills: latest(local.skills, other.skills),
     reviews: { ...local.reviews },
@@ -304,6 +324,8 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     'maths',
   ] as const)
     data[k] = Array.from(new Set([...local[k], ...other[k]]))
+  for (const [id, step] of Object.entries(other.investigations))
+    if (step && step > (data.investigations[id] ?? 0)) data.investigations[id] = step
   for (const [k, note] of Object.entries(other.notes)) {
     const old = local.notes[k]
     const separator = '\n\n— Imported note —\n'

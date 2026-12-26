@@ -134,10 +134,10 @@ export default function Paths({ id }: { id?: string }) {
             <h3>A weekly routine</h3>
             <ol>
               <li>Start with the question and write down your prediction.</li>
-              <li>Read the example. Rebuild its calculation without looking.</li>
-              <li>Change one variable in the lab and record a result.</li>
-              <li>Solve both checks and mark the lesson complete.</li>
-              <li>Return for a recall card and revisit the idea in a project.</li>
+              <li>Compare both examples. Reconstruct one calculation from memory.</li>
+              <li>Test your prediction in the lab and record a result.</li>
+              <li>Try the two checks. Use your results to work through the case.</li>
+              <li>Explain the outcome, mark the lesson complete and return for recall.</li>
             </ol>
             <a href="#/review" className="text-link">
               Spaced review <ArrowRight size={16} />

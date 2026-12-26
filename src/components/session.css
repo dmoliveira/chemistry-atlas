@@ -1,0 +1,227 @@
+.lesson-guide {
+  margin: 21px 0 16px;
+}
+.lesson-guide p {
+  display: flex;
+  gap: 11px;
+  align-items: baseline;
+  font-weight: 540;
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+.lesson-guide p svg {
+  align-self: flex-start;
+  margin-top: 4px;
+  color: var(--accent);
+}
+.lesson-guide nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  margin-top: 9px;
+}
+.lesson-guide button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+.lesson-guide button:hover {
+  color: var(--accent);
+}
+.reader [tabindex='-1'] {
+  scroll-margin-top: 18px;
+}
+.reader [tabindex='-1']:focus {
+  outline: none;
+}
+.comparison table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--white);
+  margin-block: 22px;
+  font-size: 0.93em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.comparison :is(th, td) {
+  padding: 12px 15px;
+  text-align: left;
+  vertical-align: top;
+}
+.comparison th {
+  color: var(--ink);
+  font-weight: 610;
+}
+.comparison thead th {
+  background: #e5efef;
+}
+.comparison tbody :is(th, td) {
+  border-top: 1px solid var(--line);
+}
+.comparison tbody tr:nth-child(even) {
+  background: #f7f7f2;
+}
+.reader .lesson-experiment {
+  padding: 23px clamp(17px, 2.2vw, 28px);
+  border-radius: var(--radius);
+  background: #ecf2f5;
+  border: 1px solid #cddfe5;
+  margin-bottom: 30px;
+}
+.reader .lesson-experiment h2,
+.reader .lesson-case h2 {
+  margin: 0;
+  font-size: clamp(1.72rem, 2.3vw, 2.19rem);
+}
+.lesson-experiment > p,
+.lesson-case > p,
+.experiment-prompt > p {
+  margin: 10px 0 17px;
+  font-size: 1.045rem;
+}
+.reader .lesson-experiment .inset-links {
+  margin-top: 14px;
+}
+.lesson-experiment summary,
+.experiment-prompt summary,
+.lesson-case summary {
+  cursor: pointer;
+  font-weight: 620;
+  color: var(--blue);
+  padding: 8px 0;
+}
+.lesson-experiment details,
+.experiment-prompt details {
+  margin-top: 8px;
+}
+.experiment-prompt {
+  margin: 0 0 16px;
+}
+.experiment-prompt > p {
+  margin: 0;
+}
+.experiment-prompt details {
+  margin: 0;
+}
+.experiment-prompt details p {
+  margin-top: 4px;
+}
+.lesson-case {
+  border: 1px solid #d9c3ab;
+  background: linear-gradient(155deg, #f9eee0, #fbf6ed 60%);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.35vw, 30px);
+  margin: 32px 0;
+}
+.lesson-case > .label {
+  margin-bottom: 10px;
+}
+.lesson-case .quiz {
+  margin-top: 14px;
+}
+.case-work {
+  overflow-wrap: anywhere;
+}
+.case-work > .actions {
+  gap: 14px;
+}
+.case-work .text-link {
+  margin-top: 10px;
+}
+.case-forward {
+  margin-top: 15px;
+}
+.case-recap {
+  border-top: 1px solid #d5c9ba;
+  font-size: 0.96rem;
+  padding: 7px 0;
+}
+.task-summary {
+  margin: 10px 0 15px;
+}
+.task-summary p {
+  margin-top: 5px;
+}
+.case-reflection {
+  padding: 18px 0 8px;
+}
+.case-reflection > strong {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: var(--green);
+  font-weight: 620;
+}
+.case-reflection > p {
+  margin: 10px 0;
+  font-size: 1.05rem;
+}
+.case-status {
+  color: var(--green);
+  font-weight: 560;
+}
+.large-type .lesson-case > p,
+.large-type .lesson-experiment > p,
+.large-type .case-reflection > p {
+  font-size: 1.21rem;
+}
+.paper-case {
+  display: none;
+}
+@media (max-width: 600px) {
+  .lesson-guide nav {
+    gap: 0 15px;
+  }
+  .lesson-guide button {
+    font-size: 0.86rem;
+  }
+  .comparison table {
+    font-size: 0.87rem;
+  }
+  .comparison :is(td, th) {
+    padding: 10px 7px;
+  }
+  .lesson-case .quiz {
+    padding: 15px;
+  }
+  .lesson-case .number-answer {
+    flex-wrap: wrap;
+  }
+  .lesson-case .number-answer input {
+    flex: 1 1 130px;
+  }
+}
+@media print {
+  .lesson-guide nav,
+  .lesson-experiment details,
+  .case-work {
+    display: none;
+  }
+  .reader .lesson-case,
+  .reader .lesson-experiment {
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+  .paper-case {
+    display: block;
+  }
+  .paper-case li {
+    margin: 10pt 0;
+  }
+  .paper-case > ol > li {
+    break-inside: avoid;
+  }
+  .comparison tr {
+    break-inside: avoid;
+  }
+}

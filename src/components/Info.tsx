@@ -226,7 +226,8 @@ function About() {
           <p>
             Pause at the last step of a worked example. Predict the answer and check the units before
             revealing it. Open <a href="#/maths">Maths help</a> beside a rule when the calculation is
-            unfamiliar. Try both checks, then use the recall card without looking back.
+            unfamiliar. Compare the examples and try an experiment. Use the two quick checks to prepare
+            for the case study, then explain the outcome in your own words.
           </p>
           <p>
             In a <a href="#/workshops">workshop</a>, commit to a prediction, change one variable and apply
@@ -244,11 +245,11 @@ function About() {
           <p>
             This browser stores your plan, bookmarks, notes, completed lessons, project tasks, review
             dates and study activity. For lesson questions and checkpoint skills, it keeps the latest
-            result and time. It also remembers solved maths problems, workshop cases and which
-            applications you solved independently. It records which project formulas passed all the tests,
-            without saving your expressions or typed answers. The course has no account system, analytics
-            or progress server. Browsers share site storage across pages on the same origin. Keep
-            confidential information out of your notes.
+            result and time. It also remembers your place in each lesson case, solved maths problems,
+            workshop cases and which applications you solved independently. It records which project
+            formulas passed all the tests, without saving your expressions or typed answers. The course
+            has no account system, analytics or progress server. Browsers share site storage across pages
+            on the same origin. Keep confidential information out of your notes.
           </p>
           <p>
             Private browsing, storage limits and clearing site data can remove your work. Use{' '}

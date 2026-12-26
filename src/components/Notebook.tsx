@@ -54,6 +54,8 @@ function Backup() {
             ' bookmarks, ' +
             backup.cases.length +
             ' workshop cases, ' +
+            Object.keys(backup.investigations).length +
+            ' lesson cases, ' +
             Object.keys(backup.skills).length +
             ' checkpoint skills, ' +
             backup.maths.length +
@@ -282,6 +284,13 @@ function Progress() {
                 <span>
                   {Object.values(data.skills).filter((s) => s.result === 'independent').length} /{' '}
                   {stages.length * checkpointSize} skills
+                </span>
+              </a>
+              <a href="#/curriculum">
+                Lesson cases
+                <span>
+                  {Object.values(data.investigations).filter((step) => step === 2).length} /{' '}
+                  {lessons.length} solved
                 </span>
               </a>
               <a href="#/maths">

@@ -1,5 +1,6 @@
 import { mathsTitles } from '../content/maths'
 import { forLesson } from '../maths/links'
+import { Comparison, Investigation, LessonGuide } from './Session'
 import { WorkshopLink } from './WorkshopLink'
 import { Listen } from './Listen'
 import { LessonLab } from './LessonLab'
@@ -55,7 +56,7 @@ function Example({ lesson }: { lesson: Reading }) {
   const [shown, show] = useState(1)
   const complete = shown === steps.length
   return (
-    <section className="worked" aria-label="Worked example">
+    <section id="example" tabIndex={-1} className="worked" aria-label="Worked example">
       <div className="title-row">
         <h2>Worked example</h2>
         <button className="text-link" onClick={() => show(complete ? 1 : steps.length)}>
@@ -146,6 +147,7 @@ export default function Reader({ id }: { id: string }) {
   const [size, enlarge] = useState(false)
   const done = data.done.includes(l.id)
   const chapter = l.chapter
+  const session = l.session
   const key = 'lesson/' + l.id
   const revisit = l.revisit ? byId.get(l.revisit) : undefined
   const prev = lessons[lessons.findIndex((item) => item.id === l.id) - 1]
@@ -188,6 +190,7 @@ export default function Reader({ id }: { id: string }) {
               <Share print />
             </div>
           </header>
+          {session && <LessonGuide goal={session.goal} />}
           {revisit && (
             <div className="brush-up">
               <Compass size={17} />
@@ -201,6 +204,14 @@ export default function Reader({ id }: { id: string }) {
             {l.idea.split('\n\n').map((p) => (
               <p key={p}>{p}</p>
             ))}
+            {session && (
+              <section>
+                <h2>{session.heading}</h2>
+                {session.explanation.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </section>
+            )}
             <div className="formula">
               {l.rule}
               <details className="rule-words">
@@ -210,31 +221,47 @@ export default function Reader({ id }: { id: string }) {
               <MathsHelp id={l.id} />
             </div>
             <Example lesson={l} />
+            {session && <Comparison example={session.comparison} />}
             <div className="aside-note">
               <span className="label">In engineering & computing</span>
               <p>{l.connection}</p>
             </div>
           </div>
-          <section className="inset-links">
-            <LessonLab lab={lab} />
-            {film && (
-              <a href={'#/film/' + film.id}>
-                <img src={'./films/' + film.id + '.jpg'} width={96} height={54} alt="" loading="lazy" />
-                <span className="grow">
-                  <small>Film & audio · 1 min</small>
-                  <strong>{film.title}</strong>
-                </span>
-                <ArrowRight size={19} />
-              </a>
+          <section className="lesson-experiment" id="experiment" tabIndex={-1}>
+            {session && (
+              <>
+                <h2>Test a prediction</h2>
+                <p>{session.experiment.prompt}</p>
+              </>
+            )}
+            <div className="inset-links">
+              <LessonLab lab={lab} experiment={session?.experiment} />
+              {film && (
+                <a href={'#/film/' + film.id}>
+                  <img src={'./films/' + film.id + '.jpg'} width={96} height={54} alt="" loading="lazy" />
+                  <span className="grow">
+                    <small>Film & audio · 1 min</small>
+                    <strong>{film.title}</strong>
+                  </span>
+                  <ArrowRight size={19} />
+                </a>
+              )}
+            </div>
+            {session && (
+              <details>
+                <summary>Check your prediction</summary>
+                <p>{session.experiment.expected}</p>
+              </details>
             )}
           </section>
-          <section className="exercises">
+          <section className="exercises" id="checks" tabIndex={-1}>
             <h2>Check your understanding</h2>
             {l.checks.map((q, i) => (
               <Quiz key={i} index={i + 1} q={q} record={l.id + '/' + i} hint={l.hints[i]} />
             ))}
             <CheckSummary lesson={l} />
           </section>
+          {session && <Investigation id={l.id} study={session.investigation} />}
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">
             <button

@@ -18,12 +18,12 @@ test('spoken notation distinguishes powers, charges, stoichiometry, orbitals and
   assert.equal(spoken('1 s'), 'one second')
   assert.equal(spoken('0.1 s'), '0.1 seconds')
 })
-test('all 96 spoken lessons contain four ordered sections and the complete plain-language rule', () => {
+test('all 96 spoken lessons contain ordered sections and the complete plain-language rule', () => {
   for (const l of lessons) {
     const script = lessonScript(l)
     assert.deepEqual(
       [...new Set(script.map((s) => s.section))],
-      sections.map((_, i) => i),
+      sections.map((_, i) => i).filter((i) => l.session || i < 3 || i === sections.length - 1),
     )
     const text = script.map((s) => s.text).join(' ')
     assert.ok(text.includes(spoken(inWords[l.id])), l.id)

@@ -12,6 +12,7 @@ export function Quiz({
   hint,
   index,
   onGrade,
+  label,
   onMiss,
 }: {
   q: Question
@@ -19,6 +20,7 @@ export function Quiz({
   hint?: string
   index: number
   onMiss?: () => void
+  label?: string
   onGrade?: (firstTry: boolean) => void
 }) {
   const { data, update } = useStudy()
@@ -74,7 +76,9 @@ export function Quiz({
       }}
     >
       <div className="title-row">
-        <span className="label">Question {index}</span>
+        <span className="label">
+          {label ?? 'Question'} {index}
+        </span>
         {record && data.checks.includes(record) && (
           <span className="solved">
             <CheckCircle2 size={15} /> Solved
@@ -104,7 +108,7 @@ export function Quiz({
                 type="text"
                 inputMode="text"
                 autoComplete="off"
-                aria-label="Your numerical answer"
+                aria-label={label ? label + ' ' + index + ' answer' : 'Your numerical answer'}
                 aria-invalid={formatError}
                 aria-describedby={formatError ? id + '-format' : undefined}
                 placeholder="Enter a number"

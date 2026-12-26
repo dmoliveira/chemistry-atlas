@@ -148,3 +148,28 @@ test('formula checks merge without changing project tasks and old backups start 
   for (const debugged of [['__proto__'], ['unknown'], ['p - e'], '[1]', null])
     assert.throws(() => parseRecord(JSON.stringify({ ...initial(), debugged })))
 })
+
+test('case steps preserve the furthest progress and leave older backups and lesson questions intact', async () => {
+  const { solveStep } = await import('../src/study/records')
+  const backup = JSON.parse(JSON.stringify(initial()))
+  delete backup.investigations
+  const old = parseRecord(JSON.stringify(backup))
+  const first = solveStep(old, 'particles', 1)
+  const second = solveStep(first, 'particles', 2)
+  const extra = solveStep(first, 'moles', 1)
+  assert.deepEqual(mergeRecords(second, extra).investigations, { particles: 2, moles: 1 })
+  assert.deepEqual(mergeRecords(extra, second).investigations, { particles: 2, moles: 1 })
+  assert.deepEqual(parseRecord(JSON.stringify(second)), second)
+  assert.equal(solveStep(second, 'particles', 1), second)
+  assert.deepEqual(second.checks, [])
+  assert.deepEqual(second.done, [])
+  for (const investigations of [
+    null,
+    [],
+    { unknown: 2 },
+    { particles: 3 },
+    { particles: '2' },
+    { particles: { answer: 96 } },
+  ])
+    assert.throws(() => parseRecord(JSON.stringify({ ...old, investigations })))
+})

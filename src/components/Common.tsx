@@ -194,6 +194,7 @@ export function LessonLink({
 }) {
   const { data } = useStudy()
   const done = data.done.includes(lesson.id)
+  const caseStep = data.investigations[lesson.id]
   return (
     <div className="item-row">
       <a href={'#/lesson/' + lesson.id}>
@@ -207,7 +208,13 @@ export function LessonLink({
         <span className="grow">
           {detail && <small>{lesson.chapter.title}</small>}
           <strong>{lesson.title}</strong>
+          {detail && lesson.goal && <small>{lesson.goal}</small>}
           {!detail && <small>{lesson.ask}</small>}
+          {caseStep && (
+            <small className="case-status">
+              {caseStep === 2 ? 'Case solved' : 'Case · 1 of 2 tasks solved'}
+            </small>
+          )}
         </span>
       </a>
       <Save item={'lesson/' + lesson.id} />

@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState, lazy, Suspense } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowUpRight, Maximize2, X } from 'lucide-react'
+import type { Session } from '../content/sessions/types'
+import { ExperimentPrompt } from './Session'
 import type { Lab } from '../content/labs'
 import { StudyNotice } from '../study/Study'
 import { Note } from './Common'
 
 const Experiment = lazy(() => import('../labs/Labs').then(({ Experiment }) => ({ default: Experiment })))
 
-function LabWindow({ lab, close }: { lab: Lab; close: () => void }) {
+type Props = { lab: Lab; experiment?: Session['experiment'] }
+function LabWindow({ lab, close, experiment }: Props & { close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const node = ref.current!
@@ -29,7 +32,11 @@ function LabWindow({ lab, close }: { lab: Lab; close: () => void }) {
         </button>
       </header>
       <div className="lab-body">
-        <p className="lab-prompt">{lab.activity}</p>
+        {experiment ? (
+          <ExperimentPrompt experiment={experiment} />
+        ) : (
+          <p className="lab-prompt">{lab.activity}</p>
+        )}
         <Suspense fallback={<p role="status">Opening the lab…</p>}>
           <Experiment lab={lab} />
         </Suspense>
@@ -46,7 +53,7 @@ function LabWindow({ lab, close }: { lab: Lab; close: () => void }) {
   )
 }
 
-export function LessonLab({ lab }: { lab: Lab }) {
+export function LessonLab({ lab, experiment }: Props) {
   const [opened, open] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   function close() {
@@ -63,7 +70,7 @@ export function LessonLab({ lab }: { lab: Lab }) {
         </span>
         <Maximize2 size={18} />
       </button>
-      {opened && <LabWindow lab={lab} close={close} />}
+      {opened && <LabWindow lab={lab} experiment={experiment} close={close} />}
     </>
   )
 }
