@@ -5,7 +5,17 @@ import { repo } from '../content/chapters'
 import { inWords } from '../content/inWords'
 import { glossary } from '../content/glossary'
 import { useEffect, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Circle } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  ChevronRight,
+  Circle,
+  Compass,
+  Lightbulb,
+  RotateCcw,
+} from 'lucide-react'
 import { byId, lessons, serial, type Reading } from '../content/course'
 import { films } from '../content/films'
 import { labById } from '../content/labs'
@@ -14,12 +24,66 @@ import { useStudy } from '../study/Study'
 import { Crumbs, Next, Note, ReadingList, Save, Share } from './Common'
 import { Quiz, Recall } from './Questions'
 
+function Example({ lesson }: { lesson: Reading }) {
+  const steps = lesson.worked
+  const [shown, show] = useState(1)
+  const complete = shown === steps.length
+  return (
+    <section className="worked" aria-label="Worked example">
+      <div className="title-row">
+        <h2>Worked example</h2>
+        <button className="text-link" onClick={() => show(complete ? 1 : steps.length)}>
+          {complete ? (
+            <>
+              <RotateCcw size={15} /> Step by step
+            </>
+          ) : (
+            'Show all steps'
+          )}
+        </button>
+      </div>
+      <ol className="steps" aria-live="polite" aria-relevant="additions text">
+        {steps.map((p, i) => (
+          <li key={p} className={i >= shown ? 'pending' : ''}>
+            {i === steps.length - 1 && (
+              <div className="reasoning">
+                <span className="label">
+                  <Lightbulb size={16} /> Think it through
+                </span>
+                {lesson.pause}
+              </div>
+            )}
+            <span className="step-text">{p}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="example-controls">
+        <button className="text-link" onClick={() => show(complete ? 1 : shown + 1)}>
+          {complete ? (
+            <>
+              <RotateCcw size={15} /> Work it through again
+            </>
+          ) : (
+            <>
+              {shown === steps.length - 1 ? 'Reveal final step' : 'Next step'} <ArrowRight size={16} />
+            </>
+          )}
+        </button>
+        <small>
+          Step {shown} of {steps.length}
+        </small>
+      </div>
+    </section>
+  )
+}
+
 export default function Reader({ lesson: l }: { lesson: Reading }) {
   const { data, update, notify } = useStudy()
   const [size, enlarge] = useState(false)
   const done = data.done.includes(l.id)
   const chapter = l.chapter
   const key = 'lesson/' + l.id
+  const revisit = l.revisit ? byId.get(l.revisit) : undefined
   const prev = lessons[lessons.indexOf(l) - 1]
   const film = films.find((f) => f.lesson === l.id)
   const lab = labById.get(l.lab)!
@@ -60,6 +124,14 @@ export default function Reader({ lesson: l }: { lesson: Reading }) {
               <Share print />
             </div>
           </header>
+          {revisit && (
+            <div className="brush-up">
+              <Compass size={17} />
+              <span>
+                Need a refresher? <a href={'#/lesson/' + revisit.id}>{revisit.title}</a>
+              </span>
+            </div>
+          )}
           <div className="prose">
             <h2>{l.ask}</h2>
             {l.idea.split('\n\n').map((p) => (
@@ -72,12 +144,7 @@ export default function Reader({ lesson: l }: { lesson: Reading }) {
                 <p>{inWords[l.id]}</p>
               </details>
             </div>
-            <h2>Worked example</h2>
-            <ol className="steps">
-              {l.worked.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ol>
+            <Example lesson={l} />
             <div className="aside-note">
               <span className="label">In engineering & computing</span>
               <p>{l.connection}</p>
@@ -99,7 +166,7 @@ export default function Reader({ lesson: l }: { lesson: Reading }) {
           <section className="exercises">
             <h2>Check your understanding</h2>
             {l.checks.map((q, i) => (
-              <Quiz key={i} index={i + 1} q={q} record={l.id + '/' + i} />
+              <Quiz key={i} index={i + 1} q={q} record={l.id + '/' + i} hint={l.hints[i]} />
             ))}
           </section>
           <Recall front={l.recall[0]} back={l.recall[1]} />

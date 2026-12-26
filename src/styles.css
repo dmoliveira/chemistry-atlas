@@ -2154,3 +2154,96 @@ body:has(dialog[open]) {
     width: 100px;
   }
 }
+
+/* A worked example stays intact when printed, even halfway through a reveal. */
+.brush-up {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  color: var(--body);
+  font-size: 0.92rem;
+  margin: -8px 0 18px;
+}
+.brush-up svg {
+  color: var(--blue);
+  flex-shrink: 0;
+  transform: translateY(3px);
+}
+.brush-up a {
+  color: var(--blue);
+  font-weight: 600;
+}
+.worked {
+  border-block: 1px solid var(--line);
+  padding: 28px 0 20px;
+  margin-top: 32px;
+}
+.prose .worked h2 {
+  margin: 0;
+}
+.worked .title-row {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.worked .text-link {
+  font: 650 0.92rem/1.4 var(--sans);
+  min-height: 36px;
+}
+.worked .steps {
+  margin-bottom: 12px;
+}
+.worked .steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 4px;
+  left: 15px;
+  border-left: 1px dashed #d5baa5;
+}
+.example-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-left: 48px;
+}
+.example-controls small {
+  font: 500 0.78rem/1.4 var(--mono);
+  color: var(--muted);
+}
+.reasoning {
+  display: grid;
+  gap: 7px;
+  padding: 14px 17px;
+  border-radius: 9px;
+  background: #e9f0f1;
+  color: var(--ink);
+  margin-bottom: 14px;
+  font: 500 0.91em/1.5 var(--sans);
+}
+.reasoning .label {
+  color: var(--blue);
+}
+@media screen {
+  .steps li.pending:not(:last-child),
+  .steps li.pending:last-child .step-text,
+  .steps li.pending + .pending {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .example-controls {
+    padding-left: 0;
+  }
+  .reasoning {
+    padding: 12px;
+  }
+}
+@media print {
+  .example-controls,
+  .worked .text-link,
+  .brush-up {
+    display: none;
+  }
+}
