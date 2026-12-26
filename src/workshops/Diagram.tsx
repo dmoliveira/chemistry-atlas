@@ -195,7 +195,7 @@ function Drawing({ topic, x, prefix }: { topic: Topic; x: number; prefix: string
             )
           })}
           <Label x={240} y={251}>
-            {x} H₂O = {2 * x} H + {x} O
+            {x} H₂O · {2 * x} H atoms, {x} O {x === 1 ? 'atom' : 'atoms'}
           </Label>
         </>
       )
