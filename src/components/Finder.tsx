@@ -1,3 +1,4 @@
+import { stages } from '../content/checkpoints'
 import { topics, workshopInfo } from '../content/workshops'
 import { glossary } from '../content/glossary'
 import { plans } from '../content/plans'
@@ -13,6 +14,7 @@ const index = [
   ...[
     'curriculum',
     'workshops',
+    'checkpoints',
     'labs',
     'table',
     'community',
@@ -31,6 +33,7 @@ const index = [
   ['reference/formulas', 'Formulas & rules', 'Reference', 'Equations'],
   ['reference/constants', 'Constants & units', 'Reference', 'Conversions'],
   ['reference/sources', 'Further reading', 'Reference', 'Sources'],
+  ...stages.map((s) => ['checkpoint/' + s.id, s.title, 'Checkpoint', s.scope]),
   ...topics.map((topic) => [
     'workshop/' + topic,
     workshopInfo[topic][0],

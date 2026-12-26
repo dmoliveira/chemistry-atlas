@@ -1,3 +1,4 @@
+import { stages } from '../content/checkpoints'
 import { isTopic, workshopInfo } from '../content/workshops'
 import { projectTitles } from '../content/projectTitles'
 import { useState, type ReactNode } from 'react'
@@ -27,6 +28,10 @@ export function titleFor(key: string) {
   }
   const chapter = course.find((c) => c.id === id)
   const e = bySymbol.get(id)
+  if (k === 'checkpoint') {
+    const stage = stages.find((s) => s.id === id?.split('?')[0])
+    return stage && stage.title + ' · Checkpoint'
+  }
   if (k === 'lesson') return byId.get(id)?.title
   if (k === 'chapter') return chapter?.title
   if (k === 'project' && chapter) return projectTitles[chapter.id]
@@ -50,6 +55,7 @@ export function titleFor(key: string) {
       projects: 'Projects',
       practice: 'Practice',
       workshops: 'Guided workshops',
+      checkpoints: 'Find your starting point',
       paths: 'Study plans',
       reference: 'Reference library',
     } as Record<string, string>

@@ -148,6 +148,9 @@ export default function Practice() {
                 Begin practice <ArrowRight size={17} />
               </button>
             </div>
+            <a className="practice-guidance text-link" href="#/checkpoints">
+              Unsure which chapter to choose? Try a checkpoint <ArrowRight size={16} />
+            </a>
           </>
         ) : current ? (
           <section>

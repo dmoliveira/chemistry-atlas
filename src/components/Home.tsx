@@ -66,17 +66,17 @@ function Hero() {
           </a>
         </div>
         <div className="stats">
-          <span>
+          <a href="#/curriculum">
             <BookOpen /> {lessons.length} lessons
-          </span>
+          </a>
           <i />
-          <span>
+          <a href="#/labs">
             <FlaskConical /> {labs.length} labs
-          </span>
+          </a>
           <i />
-          <span>
+          <a href="#/practice">
             <PencilLine /> {lessons.length * 2} exercises
-          </span>
+          </a>
         </div>
       </div>
       <figure className="hero-art">

@@ -8,7 +8,18 @@ const nav = [
   [
     'curriculum',
     'Curriculum',
-    ['curriculum', 'lesson', 'chapter', 'projects', 'project', 'paths', 'reference', 'practice'],
+    [
+      'curriculum',
+      'lesson',
+      'chapter',
+      'projects',
+      'project',
+      'paths',
+      'reference',
+      'practice',
+      'checkpoints',
+      'checkpoint',
+    ],
   ],
   ['workshops', 'Workshops', ['workshop', 'workshops']],
   ['labs', 'Labs', ['labs', 'lab', 'film', 'films']],
@@ -75,6 +86,9 @@ export function Header({ path }: { path: string }) {
           ))}
           <a className="mobile" href="#/progress" onClick={() => show(false)}>
             My progress
+          </a>
+          <a className="mobile" href="#/checkpoints" onClick={() => show(false)}>
+            Checkpoints
           </a>
           <a className="mobile" href="#/practice" onClick={() => show(false)}>
             Practice
@@ -150,6 +164,7 @@ export function Footer() {
           <a href="#/paths">Study plans</a>
           <a href="#/workshops">Guided workshops</a>
           <a href="#/projects">Projects</a>
+          <a href="#/checkpoints">Checkpoints</a>
           <a href="#/practice">Practice room</a>
         </div>
         <div>

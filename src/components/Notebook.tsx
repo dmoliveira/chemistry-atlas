@@ -1,3 +1,4 @@
+import { checkpointSize, stages } from '../content/checkpoints'
 import { topics, caseCount } from '../content/workshops'
 import { planProgress } from '../study/itinerary'
 import { loadReading } from '../content/load'
@@ -50,7 +51,9 @@ function Backup() {
             backup.saved.length +
             ' bookmarks, ' +
             backup.cases.length +
-            ' workshop cases and ' +
+            ' workshop cases, ' +
+            Object.keys(backup.skills).length +
+            ' checkpoint skills and ' +
             Object.keys(backup.notes).length +
             ' notes with this browser? Existing progress and notes will be kept.',
         )
@@ -267,6 +270,13 @@ function Progress() {
               <a href="#/notes">
                 <NotebookPen size={17} />
                 Notes <span>{Object.keys(data.notes).length}</span>
+              </a>
+              <a href="#/checkpoints">
+                Checkpoints
+                <span>
+                  {Object.values(data.skills).filter((s) => s.result === 'independent').length} /{' '}
+                  {stages.length * checkpointSize} skills
+                </span>
               </a>
               <a href="#/projects">
                 Projects

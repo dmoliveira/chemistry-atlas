@@ -1,3 +1,4 @@
+import { stages } from '../content/checkpoints'
 import { WorkshopLink } from './WorkshopLink'
 import { projectTitles } from '../content/projectTitles'
 import { useState } from 'react'
@@ -5,6 +6,7 @@ import {
   ArrowRight,
   Calculator,
   ScanLine,
+  Compass,
   BookOpen,
   CheckCircle2,
   ChevronRight,
@@ -59,6 +61,7 @@ export function Shelf({ home = false }: { home?: boolean }) {
   )
   const [list, setList] = useState(false)
   const rows = course.filter((c) => level === 'All' || c.level === level)
+  const selected = stages.find((s) => s.title === level)
   return (
     <section className={home ? 'shelf inner' : 'shelf'}>
       <div className="shelf-bar">
@@ -81,6 +84,14 @@ export function Shelf({ home = false }: { home?: boolean }) {
           </button>
         )}
       </div>
+      {!home && selected && (
+        <div className="level-intro">
+          <p>{selected.scope}</p>
+          <a className="text-link" href={'#/checkpoint/' + selected.id}>
+            Check this level <ArrowRight size={16} />
+          </a>
+        </div>
+      )}
       {list ? (
         <div className="stack">
           {rows.map((c) => (
@@ -96,11 +107,49 @@ export function Shelf({ home = false }: { home?: boolean }) {
             </section>
           ))}
         </div>
+      ) : level === 'All' ? (
+        levels.map((name, i) => (
+          <section key={name} className="course-group">
+            <div className="level-intro">
+              <div>
+                <h2>{name}</h2>
+                <p>{stages[i + 1].scope}</p>
+              </div>
+              <a className="text-link" href={'#/checkpoint/' + stages[i + 1].id}>
+                Check this level <ArrowRight size={16} />
+              </a>
+            </div>
+            <div className="cards">
+              {rows
+                .filter((c) => c.level === name)
+                .map((c) => (
+                  <ChapterCard key={c.id} chapter={c} />
+                ))}
+            </div>
+          </section>
+        ))
       ) : (
         <div className="cards">
           {rows.map((c) => (
             <ChapterCard key={c.id} chapter={c} />
           ))}
+        </div>
+      )}
+      {home && (
+        <div className="starting-points">
+          <div>
+            <Compass size={23} />
+            <a href="#/checkpoints">
+              Find your starting point <ArrowRight size={16} />
+            </a>
+          </div>
+          <span>or</span>
+          <div>
+            <ScanLine size={22} />
+            <a href={selected ? '#/checkpoint/' + selected.id : '#/checkpoints'}>
+              Try the {level} checkpoint <ArrowRight size={16} />
+            </a>
+          </div>
         </div>
       )}
     </section>
@@ -117,6 +166,9 @@ export function Curriculum() {
           practice questions.
         </p>
         <div className="actions">
+          <a href="#/checkpoints" className="text-link">
+            <Compass size={18} /> Find your starting point <ArrowRight size={16} />
+          </a>
           <a href="#/workshops" className="text-link">
             <ScanLine size={18} /> Guided workshops <ArrowRight size={16} />
           </a>
