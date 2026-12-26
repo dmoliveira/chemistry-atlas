@@ -1,5 +1,6 @@
 import { planProgress } from '../study/itinerary'
-import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { loadReading } from '../content/load'
+import { use, useEffect, useRef, useState, type ChangeEvent } from 'react'
 import {
   ArrowRight,
   Bookmark,
@@ -11,7 +12,7 @@ import {
   RotateCcw,
   Upload,
 } from 'lucide-react'
-import { byId, course, lessons, serial } from '../content/course'
+import { byId, course, lessons, serial } from '../content/catalogue'
 import { labs } from '../content/labs'
 import { mergeRecords, parseRecord, resume, retries, today, nextReview, add } from '../study/records'
 import { useStudy } from '../study/Study'
@@ -372,6 +373,10 @@ export function Notebook({ page }: { page: 'progress' | 'notes' | 'saved' }) {
     </div>
   )
 }
+function RecallText({ id, side }: { id: string; side: 0 | 1 }) {
+  return use(loadReading(id)).recall[side]
+}
+
 export function Review() {
   const { data, update } = useStudy()
   const [revealed, set] = useState('')
@@ -399,10 +404,14 @@ export function Review() {
             <span className="label">{current.chapter.title}</span>
             <small>{due.length} due now</small>
           </div>
-          <h2>{current.recall[0]}</h2>
+          <h2>
+            <RecallText id={id} side={0} />
+          </h2>
           {revealed === id ? (
             <>
-              <p aria-live="polite">{current.recall[1]}</p>
+              <p aria-live="polite">
+                <RecallText id={id} side={1} />
+              </p>
               <div className="actions">
                 <button className="btn secondary" onClick={() => grade(false)}>
                   Again · 10 min

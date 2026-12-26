@@ -1,5 +1,5 @@
 import { shuffle } from './shuffle'
-import { byId, course } from '../content/course'
+import { byId, course } from '../content/catalogue'
 import { calculations } from './calculations'
 
 // The versioned link names the calculations and inputs, not a random seed.

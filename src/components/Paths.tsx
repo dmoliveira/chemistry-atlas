@@ -1,7 +1,7 @@
 import { planProgress } from '../study/itinerary'
 import { ArrowRight, ChevronDown, ClipboardCheck, Video } from 'lucide-react'
 import { plans } from '../content/plans'
-import { byId, serial } from '../content/course'
+import { byId, serial } from '../content/catalogue'
 import { projectTitles } from '../content/projectTitles'
 import { useStudy } from '../study/Study'
 import { Crumbs, LessonLink, Meter, Share } from './Common'

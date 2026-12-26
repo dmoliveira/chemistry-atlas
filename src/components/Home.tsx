@@ -12,7 +12,7 @@ import {
   PencilLine,
   Play,
 } from 'lucide-react'
-import { lessons, serial } from '../content/course'
+import { lessons, serial } from '../content/catalogue'
 import { labs } from '../content/labs'
 import { films } from '../content/films'
 import { useStudy } from '../study/Study'

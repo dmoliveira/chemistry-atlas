@@ -1,6 +1,7 @@
-import { useState, useRef, useEffect } from 'react'
+import { loadReading } from '../content/load'
+import { use, useState, useRef, useEffect } from 'react'
 import { ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react'
-import { byId, course } from '../content/course'
+import { byId, course } from '../content/catalogue'
 import { inWords } from '../content/inWords'
 import { questionSet, retrySet, suggestedTopic, type Problem } from '../study/practice'
 import { recordAttempt, retries } from '../study/records'
@@ -53,6 +54,7 @@ export default function Practice() {
     mark(null)
   }
   const current = deck[i]
+  const reading = current?.record ? use(loadReading(current.lesson.id)) : undefined
   const mistakes = [...new Set(deck.filter((_, n) => score[n] !== 2).map((p) => p.lesson.id))]
   return (
     <div className={'inner page study-page' + (shared ? ' numerical-practice' : '')}>
@@ -158,8 +160,8 @@ export default function Practice() {
             <Meter n={i + (grade !== null ? 1 : 0)} total={deck.length} name="Questions practised" />
             <Quiz
               key={i}
-              q={current.q}
-              hint={current.hint ?? inWords[current.lesson.id]}
+              q={current.q ?? reading!.checks[current.index]}
+              hint={current.q ? inWords[current.lesson.id] : reading!.hints[current.index]}
               record={current.record}
               index={i + 1}
               onGrade={(first) => mark((g) => g ?? (first ? 2 : 1))}

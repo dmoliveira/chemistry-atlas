@@ -1,13 +1,15 @@
-import { byId, lessons, type Reading } from '../content/course'
+import { byId, lessons, type Entry } from '../content/catalogue'
 import type { Question } from '../content/schema'
 import { planProgress } from './itinerary'
 import { retries, type StudyRecord } from './records'
 import { shuffle } from './shuffle'
 
-export type Problem = { lesson: Reading; q: Question; record?: string; hint?: string }
+export type Problem =
+  | { lesson: Entry; index: number; record: string; q?: never }
+  | { lesson: Entry; index?: never; record?: never; q: Question }
 
-function check(lesson: Reading, index: number) {
-  return { lesson, q: lesson.checks[index], hint: lesson.hints[index], record: lesson.id + '/' + index }
+function check(lesson: Entry, index: number) {
+  return { lesson, index, record: lesson.id + '/' + index }
 }
 
 export function suggestedTopic(data: StudyRecord) {
@@ -31,7 +33,7 @@ export function questionSet(data: StudyRecord, topic: string, rng = Math.random)
   const selected = lessons.filter((l) =>
     topic === 'studied' ? data.done.includes(l.id) : topic === 'all' || l.chapter.id === topic,
   )
-  const pool = selected.flatMap((l) => l.checks.map((_, index) => check(l, index)))
+  const pool = selected.flatMap((l) => [check(l, 0), check(l, 1)])
   const mix = topic === 'all' || topic === 'studied'
   function priority(key: string) {
     const last = data.attempts[key]

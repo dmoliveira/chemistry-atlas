@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import { useStudy } from '../study/Study'
 import { toggle } from '../study/records'
-import { byId, course, lessons, type Reading } from '../content/course'
+import { byId, course, lessons, type Entry } from '../content/catalogue'
 import { bySymbol } from '../content/elements'
 import { labById } from '../content/labs'
 import { films } from '../content/films'
@@ -173,7 +173,7 @@ export function LessonLink({
   number,
   detail = false,
 }: {
-  lesson: Reading
+  lesson: Entry
   number?: number
   detail?: boolean
 }) {
@@ -220,8 +220,8 @@ export function Empty({ title, children }: { title: string; children: ReactNode 
     </div>
   )
 }
-export function Next({ lesson }: { lesson: Reading }) {
-  const next = lessons[lessons.indexOf(lesson) + 1]
+export function Next({ lesson }: { lesson: Entry }) {
+  const next = lessons[lessons.findIndex((l) => l.id === lesson.id) + 1]
   return (
     <a className="next" href={next ? '#/lesson/' + next.id : '#/projects'}>
       <span>

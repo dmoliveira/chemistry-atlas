@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, CheckCircle2, Video } from 'lucide-react'
 import { labs, type Lab } from '../content/labs'
-import { byId, serial } from '../content/course'
+import { byId, serial } from '../content/catalogue'
 import { films } from '../content/films'
 import { Crumbs, Empty, LessonLink, Note, ReadingList, Save, Share } from '../components/Common'
 import { useStudy } from '../study/Study'

@@ -33,7 +33,7 @@ test('retries prioritise the oldest missed checks, preserve the right hint and r
   d = recordAttempt(d, deck[1].record, 'independent', 212)
   const next = retrySet(d)
   assert.equal(next[5].record, deck[0].record)
-  for (const q of next) assert.equal(q.hint, q.lesson.hints[Number(q.record.at(-1))])
+  for (const q of next) assert.equal(q.index, Number(q.record.at(-1)))
   assert.ok(
     questionSet(d, 'energy').every(
       (q) => q.lesson.chapter.id === 'energy' && q.record !== deck[1].record,

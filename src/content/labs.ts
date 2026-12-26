@@ -1,4 +1,4 @@
-import { byId } from './course'
+import { byId } from './catalogue'
 type LabDefinition = [
   id: string,
   title: string,

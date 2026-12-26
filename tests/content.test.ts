@@ -130,3 +130,17 @@ test('every example invites reasoning, every check has a specific hint and refre
   }
   assert.equal(guidance.size, 288)
 })
+
+test('lazy chapter readers and the slim catalogue agree with the full text for every lesson', async () => {
+  const { loadReading } = await import('../src/content/load')
+  const catalogue = await import('../src/content/catalogue')
+  for (const l of lessons) {
+    const item = catalogue.byId.get(l.id)!
+    for (const key of ['id', 'lab', 'title', 'ask', 'position', 'revisit'] as const)
+      assert.equal(item[key], l[key])
+    const promise = loadReading(item.id)
+    assert.equal(loadReading(item.id), promise)
+    assert.deepEqual(await promise, l)
+    assert.ok(!('worked' in item))
+  }
+})

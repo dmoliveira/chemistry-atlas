@@ -2,7 +2,7 @@ import { useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { ArrowLeft, ArrowRight, ExternalLink, LayoutGrid, List } from 'lucide-react'
 import { elements, type ElementDatum, bySymbol, normalise, familyList } from '../content/elements'
 import { sources } from '../content/chapters'
-import { byId } from '../content/course'
+import { byId } from '../content/catalogue'
 import { Crumbs, LessonLink, Note, Save, Share } from './Common'
 import './elements.css'
 

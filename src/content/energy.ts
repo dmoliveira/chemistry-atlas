@@ -1,4 +1,4 @@
-import { type Lesson, choice, number } from './schema'
+import { type Lesson, choice, number } from './schema.ts'
 export const energy: Lesson[] = [
   {
     id: 'heat',

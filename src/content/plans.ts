@@ -1,4 +1,4 @@
-import { course } from './course'
+import { course } from './catalogue'
 export type Block = { title: string; goal: string; ids: string[]; projects: string[] }
 type Plan = { id: string; label: string; title: string; description: string; blocks: Block[] }
 const sessions = [

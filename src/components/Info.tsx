@@ -10,7 +10,7 @@ import {
   Presentation,
 } from 'lucide-react'
 import { repo, stripe } from '../content/chapters'
-import { course } from '../content/course'
+import { course } from '../content/catalogue'
 import { useStudy } from '../study/Study'
 import { Crumbs } from './Common'
 import './info.css'

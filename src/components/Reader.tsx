@@ -4,7 +4,7 @@ import { PlanMarker, PlanNav } from './PlanNav'
 import { repo } from '../content/chapters'
 import { inWords } from '../content/inWords'
 import { glossary } from '../content/glossary'
-import { useEffect, useState } from 'react'
+import { use, useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,7 +16,9 @@ import {
   Lightbulb,
   RotateCcw,
 } from 'lucide-react'
-import { byId, lessons, serial, type Reading } from '../content/course'
+import type { Reading } from '../content/course'
+import { byId, lessons, serial } from '../content/catalogue'
+import { loadReading } from '../content/load'
 import { films } from '../content/films'
 import { labById } from '../content/labs'
 import { add, complete, today } from '../study/records'
@@ -77,14 +79,15 @@ function Example({ lesson }: { lesson: Reading }) {
   )
 }
 
-export default function Reader({ lesson: l }: { lesson: Reading }) {
+export default function Reader({ id }: { id: string }) {
+  const l = use(loadReading(id))
   const { data, update, notify } = useStudy()
   const [size, enlarge] = useState(false)
   const done = data.done.includes(l.id)
   const chapter = l.chapter
   const key = 'lesson/' + l.id
   const revisit = l.revisit ? byId.get(l.revisit) : undefined
-  const prev = lessons[lessons.indexOf(l) - 1]
+  const prev = lessons[lessons.findIndex((item) => item.id === l.id) - 1]
   const film = films.find((f) => f.lesson === l.id)
   const lab = labById.get(l.lab)!
   useEffect(() => {

@@ -1,7 +1,7 @@
 import { lazy, Suspense, StrictMode, useEffect, useLayoutEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StudyProvider } from './study/Study'
-import { byId, course } from './content/course'
+import { byId, course } from './content/catalogue'
 import { Home } from './components/Home'
 import { Header, Footer } from './components/Navigation'
 import { Curriculum, Chapter } from './components/Curriculum'
@@ -31,7 +31,7 @@ function route() {
 function Pages({ path }: { path: string }) {
   const [type, id] = path.split('/')
   const chapter = course.find((c) => c.id === id)
-  if (type === 'lesson' && byId.has(id)) return <Reader lesson={byId.get(id)!} />
+  if (type === 'lesson' && byId.has(id)) return <Reader id={id} />
   if (path === 'progress' || path === 'notes' || path === 'saved') return <Notebook page={path} />
   if (path === 'review') return <Review />
   if (path === 'practice') return <Practice />

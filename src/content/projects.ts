@@ -1,6 +1,6 @@
 import { number, type Numeric } from './schema'
 import { projectTitles } from './projectTitles'
-import { course } from './course'
+import { course } from './catalogue'
 type Brief = {
   lab: string
   context: string

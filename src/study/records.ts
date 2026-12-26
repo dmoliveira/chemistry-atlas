@@ -1,5 +1,5 @@
 import { planById } from './itinerary'
-import { byId, course, lessons } from '../content/course'
+import { byId, course, lessons } from '../content/catalogue'
 import { labById } from '../content/labs'
 import { bySymbol } from '../content/elements'
 import { films } from '../content/films'

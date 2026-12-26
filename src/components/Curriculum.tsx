@@ -11,7 +11,7 @@ import {
   Rows3,
   Route,
 } from 'lucide-react'
-import { course, byId, serial, type Module } from '../content/course'
+import { course, byId, serial, type Module } from '../content/catalogue'
 import { levels } from '../content/chapters'
 import { labById } from '../content/labs'
 import { useStudy } from '../study/Study'
