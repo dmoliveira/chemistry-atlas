@@ -38,6 +38,17 @@ const numeric: Record<string, number> = {
   entropy: 2 * 2 * 8.314 * Math.log(2),
   gibbs: -36 - (320 * -120) / 1000,
   'phase-energy': (2 * (2256 + 4.18 * (100 - 80))) / 1000,
+  rates: (0.15 / 200 / 30) * 1e6,
+  orders: Math.log(2) / (4 * 0.25),
+  halflife: 10 / (10 + 40),
+  activation: 45 - -15,
+  shifts: 0.5 * Math.exp((20_000 / 8.314) * (1 / 300 - 1 / 360)),
+  protons: 10 ** (4 - 6),
+  ph: 13.6 / 2,
+  strength: (100 * 0.000311) / 0.01,
+  buffer: 0.1 / Math.log10(20.1 / 19.9),
+  titration: 12 + (24 - 12) / 2,
+  'solubility-product': (100 * (1e-10 / (1e-8 / 0.005))) / 0.01,
 }
 
 test('each further study has a distinct reading, a hint and a question with a checked answer', () => {
@@ -77,4 +88,11 @@ test('the water vapour curve spans the two pressures and predicts a dew point ne
   assert.equal(pressure(10).toFixed(2), '1.23')
   assert.ok(pressure(11.5) < 1.4 && pressure(12) > 1.4)
   assert.ok(air.points.every(([, y]) => y === 1.4))
+})
+
+test('the three-region example includes the hydroxide excess after equivalence', () => {
+  const excess = ((30 - 25) * 0.1) / (25 + 30)
+  const after = 14 + Math.log10(excess)
+  const worked = byId.get('titration')!.worked
+  assert.ok(worked.at(-1)!.includes(after.toFixed(2)))
 })

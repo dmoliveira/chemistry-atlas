@@ -1,4 +1,5 @@
 import { tutorials } from './tutorials/rates.ts'
+import { further } from './further/rates.ts'
 import { sessions } from './sessions/rates.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const rates: Lesson[] = [
@@ -6,6 +7,7 @@ export const rates: Lesson[] = [
     id: 'rates',
     session: sessions.rates,
     tutorial: tutorials.rates,
+    further: further.rates,
     title: 'Reading a reaction rate',
     ask: 'Why do two sensors watching the same reaction report different slopes?',
     idea: 'An average rate is a change in concentration divided by an elapsed time. Reactant concentrations fall, so a minus sign gives a positive disappearance rate for a forward reaction. Product concentrations rise. At fixed volume, divide each signed slope by its stoichiometric coefficient to obtain a common reaction rate.\n\nAn instantaneous rate is the tangent slope at one time. A short measurement window follows rapid changes more closely but also amplifies measurement noise. Plot the trace before choosing a window.',
@@ -49,6 +51,7 @@ export const rates: Lesson[] = [
     id: 'orders',
     session: sessions.orders,
     tutorial: tutorials.orders,
+    further: further.orders,
     title: 'Finding a rate law from data',
     ask: 'When concentration doubles and the initial rate quadruples, what exponent fits?',
     idea: 'A rate law links a measured rate to concentrations and a rate constant k. In a power law each exponent is the order for its species. Overall order is their sum. For an overall chemical equation those exponents usually need experimental evidence. A single elementary step has additional mechanistic constraints.\n\nCompare runs at the same temperature and vary one concentration at a time. Taking the ratio cancels k and every unchanged factor. Check that the fitted law predicts a run that was not used to infer the exponents.',
@@ -90,6 +93,7 @@ export const rates: Lesson[] = [
     id: 'halflife',
     session: sessions.halflife,
     tutorial: tutorials.halflife,
+    further: further.halflife,
     title: 'First-order decay & half-life',
     ask: 'If half the molecules react in ten seconds, how many remain after another ten?',
     idea: 'In a first-order process each surviving molecule has the same chance per unit time to react at constant conditions. The population falls, so the absolute number reacting per second falls too. Solving the rate equation gives an exponential curve.\n\nThe half-life is the time required to halve the current amount. It is independent of starting concentration for a constant first-order rate constant. A logarithmic plot of the concentration ratio against time should be linear, with slope −k.',
@@ -131,6 +135,7 @@ export const rates: Lesson[] = [
     id: 'activation',
     session: sessions.activation,
     tutorial: tutorials.activation,
+    further: further.activation,
     title: 'Activation barriers & catalysts',
     ask: 'Why can a small temperature change produce a large change in reaction time?',
     idea: 'Many reactions must pass through high-energy configurations. The Arrhenius equation models the rate constant with an activation energy Eₐ and a prefactor A. Heating increases the fraction of encounters able to cross a positive barrier. This approximation is most useful over ranges with the same mechanism.\n\nA catalyst provides an alternative pathway and is regenerated overall. It can speed both forward and reverse processes. It changes how soon equilibrium is reached while leaving the equilibrium constant at that temperature unchanged.',
@@ -175,6 +180,7 @@ export const rates: Lesson[] = [
     id: 'equilibrium',
     session: sessions.equilibrium,
     tutorial: tutorials.equilibrium,
+    further: further.equilibrium,
     title: 'Dynamic equilibrium & Q',
     ask: 'If concentration traces are flat, have all molecular reactions stopped?',
     idea: 'At dynamic equilibrium the forward and reverse rates match. Individual events continue. Concentrations stay steady and can be very different from one another. A steady state sustained by flows can also have constant concentrations, so a flat reading alone is insufficient evidence.\n\nThe reaction quotient Q compares product and reactant activities raised to their stoichiometric powers. At equilibrium Q equals K. In a dilute solution, approximate each activity by concentration divided by its standard concentration. Omit pure solids and liquids in their standard states because their activities are one.',
@@ -218,6 +224,7 @@ export const rates: Lesson[] = [
     id: 'shifts',
     session: sessions.shifts,
     tutorial: tutorials.shifts,
+    further: further.shifts,
     title: 'Predicting equilibrium shifts',
     ask: 'Will squeezing a gas mixture always increase the amount of product?',
     idea: 'A pressure change matters through the partial pressures in Q. Compress an ideal gas mixture at fixed temperature and all its partial pressures initially increase by the same factor. Compare the powers in the numerator and denominator to find the net effect. At constant volume, adding an inert ideal gas leaves the reacting partial pressures unchanged.\n\nChanging temperature can change K itself. Raising temperature generally favours the endothermic direction. For a quantitative result you need the equilibrium constant at the new temperature and the material balances.',

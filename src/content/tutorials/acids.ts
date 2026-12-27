@@ -55,8 +55,8 @@ export const tutorials = {
       heading: 'Include water when the acid is very dilute',
       paragraphs: [
         'At 25 °C, take the water ion product as 10⁻¹⁴. A dilute strong monoprotic acid adds negative counterions at a concentration of 10⁻⁷ M. The total positive charge from hydronium must balance those counterions and the hydroxide from water.',
-        'Call the numerical hydronium concentration h. The hydroxide concentration is then 10⁻¹⁴ divided by h. Charge balance says that h equals the acid concentration plus this hydroxide contribution. Multiplying through by h gives a quadratic equation.',
-        'For this example the positive root is about 1.618 × 10⁻⁷ M. The corresponding pH is about 6.79. Treating the acid as the only source of hydronium would give exactly seven. The correction is substantial because the acid concentration is comparable with the ions already present in pure water.',
+        'Call the numerical hydronium concentration h. The hydroxide concentration is then 10⁻¹⁴ divided by h. Charge balance says that h equals the acid concentration plus this hydroxide contribution. Multiply through by h to get h² − 10⁻⁷ × h − 10⁻¹⁴ = 0.',
+        'The two roots have opposite signs. A concentration must be positive, so choose the root near 1.618 × 10⁻⁷ M. The corresponding pH is about 6.79. Treating the acid as the only source of hydronium would give exactly seven. The correction is substantial because the acid concentration is comparable with the ions already present in pure water.',
         'Try a still smaller amount of acid. The hydronium and hydroxide concentrations approach equality and the pH approaches seven from below. The ideal calculation shows why repeatedly diluting a strong acid with pure water cannot push it into the basic range.',
       ],
     },
