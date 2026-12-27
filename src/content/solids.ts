@@ -1,9 +1,11 @@
+import { tutorials } from './tutorials/solids.ts'
 import { sessions } from './sessions/solids.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const solids: Lesson[] = [
   {
     id: 'unit-cell',
     session: sessions['unit-cell'],
+    tutorial: tutorials['unit-cell'],
     title: 'Counting atoms in a unit cell',
     ask: 'Why does a cube with atoms drawn at eight corners contain only one atom’s worth of material?',
     idea: 'A crystal repeats a motif at regular lattice positions. A unit cell is a region that tiles the solid by translation. A conventional cell may contain several lattice points. A drawing often shows whole atoms extending far beyond the cell boundary. Count the fraction belonging to the cell.\n\nIn a cubic tiling each corner is shared by eight cubes, each edge by four and each face by two. A point entirely inside belongs to one cell. These weights follow from how cells meet and apply regardless of the radius used to draw a sphere.',
@@ -41,6 +43,7 @@ export const solids: Lesson[] = [
   {
     id: 'crystal-density',
     session: sessions['crystal-density'],
+    tutorial: tutorials['crystal-density'],
     title: 'Density from lattice spacing',
     ask: 'How do measurements a fraction of a nanometre apart predict a macroscopic density?',
     idea: 'For a single-element crystal, the number of atoms per unit cell and the molar mass give the mass in one repeating unit. Divide by the cell volume to predict the density of an ideal crystal. A cubic cell with edge a has volume a³.\n\nUse a consistent length unit before cubing. Crystal density may differ from a bulk measurement if the object has pores, impurity phases or missing atoms. A disagreement can also reveal a wrong choice of conventional cell.',
@@ -81,6 +84,7 @@ export const solids: Lesson[] = [
   {
     id: 'diffraction',
     session: sessions.diffraction,
+    tutorial: tutorials.diffraction,
     title: 'Reading a diffraction peak',
     ask: 'Why does a diffraction instrument often report twice the angle in the equation?',
     idea: 'Waves scattered by parallel crystal planes reinforce one another when their path difference is an integer number of wavelengths. Bragg’s law relates this condition to the spacing d and the angle θ between the incident beam and the planes. The angle between the incident and scattered beams is 2θ in a common measurement geometry.\n\nA peak constrains a spacing. Identifying a structure usually requires several peaks and their intensities. Peak broadening can have several causes, including finite domain size and the instrument itself.',
@@ -121,6 +125,7 @@ export const solids: Lesson[] = [
   {
     id: 'defects',
     session: sessions.defects,
+    tutorial: tutorials.defects,
     title: 'Vacancies & substitution',
     ask: 'Can a crystal be nearly perfect and still contain billions of missing atoms?',
     idea: 'A vacancy is an unoccupied lattice site. A substitutional atom occupies a site normally held by another element. An interstitial sits between regular sites. These point defects can change transport and electrical behaviour even at low concentrations.\n\nFor independent dilute vacancies at equilibrium, a simple model gives a fraction proportional to exp(−Eᶠ/kᴮT). Creating vacancies costs energy while the number of possible arrangements favours some disorder. Preparation history can freeze in a different population.',
@@ -163,6 +168,7 @@ export const solids: Lesson[] = [
   {
     id: 'bands',
     session: sessions.bands,
+    tutorial: tutorials.bands,
     title: 'Energy bands & band gaps',
     ask: 'Why does a filled band fail to carry steady current like a partially filled band?',
     idea: 'Bringing many atoms together creates large sets of closely spaced electronic states called bands. In a completely filled band the contributions from occupied states cancel. A partially filled band has nearby available states, allowing the population to respond to an electric field.\n\nAn ideal semiconductor has a gap between valence and conduction bands. Excitation can create a conduction electron and a mobile absence called a hole. Actual light absorption also depends on momentum and transition rules. A photon with sufficient energy is only a first test.',
@@ -205,6 +211,7 @@ export const solids: Lesson[] = [
   {
     id: 'doping',
     session: sessions.doping,
+    tutorial: tutorials.doping,
     title: 'Doping silicon',
     ask: 'How can one impurity in a million sites alter a semiconductor?',
     idea: 'Silicon has four valence electrons. A substitutional phosphorus atom has five. In the simple donor picture its extra electron can be promoted to the conduction band with relatively little energy. Boron has three valence electrons and can accept an electron, leaving a mobile hole.\n\nAn n-type material has electrons as majority carriers. In p-type material holes dominate. The ionised impurities remain in the lattice and compensate the carrier charge. A bulk piece can be electrically neutral while conducting well.',

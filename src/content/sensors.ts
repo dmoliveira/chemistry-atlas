@@ -1,9 +1,11 @@
+import { tutorials } from './tutorials/sensors.ts'
 import { sessions } from './sessions/sensors.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const sensors: Lesson[] = [
   {
     id: 'spectra',
     session: sessions.spectra,
+    tutorial: tutorials.spectra,
     title: 'From light to a spectrum',
     ask: 'What does one point in a spectrometer file actually represent?',
     idea: 'A spectrum records a measured response across a coordinate such as wavelength, frequency or wavenumber. In emission, a detector sees light released by excited species. In absorption, it compares light passing through a sample with a reference. The same feature can point upward in absorbance and downward in transmission.\n\nA detector bin collects a finite interval. The step between recorded points is the sampling interval. The ability to separate nearby features is the optical resolution. Interpolating a trace onto a denser grid adds points while preserving the original measurement limit.',
@@ -45,6 +47,7 @@ export const sensors: Lesson[] = [
   {
     id: 'transmission',
     session: sessions.transmission,
+    tutorial: tutorials.transmission,
     title: 'Transmittance & absorbance',
     ask: 'When only one photon in a hundred gets through, what absorbance should the meter show?',
     idea: 'Divide transmitted intensity I by reference intensity I₀ to obtain fractional transmittance T. Absorbance is its negative base-ten logarithm. A transparent reference gives T = 1 and A = 0. Each additional absorbance unit represents another factor of ten loss in transmitted intensity.\n\nSubtract the detector’s dark reading from both raw counts first. Use a matched blank to account for solvent and container. If the corrected signal is at or below zero, the logarithm is undefined. Flag the reading and inspect the measurement.',
@@ -86,6 +89,7 @@ export const sensors: Lesson[] = [
   {
     id: 'beer',
     session: sessions.beer,
+    tutorial: tutorials.beer,
     title: 'The Beer–Lambert relationship',
     ask: 'Can a longer optical path make a dilute solution easier to measure?',
     idea: 'For a homogeneous dilute solution at a fixed wavelength, absorbance often grows linearly with concentration c and optical path length ℓ. The molar absorption coefficient ε describes the strength of absorption for the species at that wavelength. Each additional layer transmits a fraction of the light reaching it, so absorbances add.\n\nThe model assumes suitable wavelength selection, negligible scattering and stable chemical form. At high absorbance little light reaches the detector. Stray light and detector limits then cause pronounced departures from the ideal line.',
@@ -128,6 +132,7 @@ export const sensors: Lesson[] = [
   {
     id: 'calibration',
     session: sessions.calibration,
+    tutorial: tutorials.calibration,
     title: 'Calibrating an unknown',
     ask: 'A sensor reads 0.52. What concentration does that mean?',
     idea: 'Measure standards with known concentrations under the same conditions as the unknown. Fit a response model and inspect deviations. In a linear model, slope measures sensitivity and intercept captures a constant offset. Inferring concentration from response requires inverting the fitted line.\n\nUse standards that bracket the unknown. Extrapolation beyond the measured range assumes the same response continues. An independent check standard tests that assumption more honestly than reusing a point already on the fitted line.',
@@ -171,6 +176,7 @@ export const sensors: Lesson[] = [
   {
     id: 'vibration',
     session: sessions.vibration,
+    tutorial: tutorials.vibration,
     title: 'Vibrations & infrared light',
     ask: 'Why does replacing an atom with a heavier isotope shift a vibration?',
     idea: 'Near a stable bond length, a stretching bond can be approximated by two masses linked by a spring. The effective stiffness k depends on the curvature of potential energy. The reduced mass μ describes how both partners move. Greater stiffness raises the vibration frequency. Greater reduced mass lowers it.\n\nAn infrared-active normal mode changes the molecular dipole during motion. A static permanent dipole is unnecessary. Real molecules have coupled motions, so a peak position alone seldom identifies a unique structure.',
@@ -213,6 +219,7 @@ export const sensors: Lesson[] = [
   {
     id: 'noise',
     session: sessions.noise,
+    tutorial: tutorials.noise,
     title: 'Noise, drift & detection',
     ask: 'How small a signal could your sensor distinguish from its blank?',
     idea: 'Repeated blank readings estimate the baseline and its variation. A rough screening threshold often uses a multiple of the blank standard deviation. Dividing a signal increment by a positive calibration slope converts it to a concentration increment. Formal detection limits require a validated procedure with specified error rates.\n\nIndependent random noise in a mean falls as the square root of sample count. Drift, systematic offsets and correlated noise can defeat this improvement. Record blanks across the run and plot residuals against time.',
