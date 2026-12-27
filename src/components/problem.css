@@ -1,0 +1,62 @@
+.study-problem {
+  margin: 34px 0;
+  padding: clamp(18px, 2.35vw, 30px);
+  border: 1px solid #b8d2cc;
+  border-radius: var(--radius);
+  background: #f1f6f2;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.study-problem h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.75rem, 2.35vw, 2.23rem);
+}
+.study-problem ol {
+  padding-left: 1.4em;
+  margin: 18px 0;
+}
+.study-problem li {
+  padding: 16px 0 12px 0.35em;
+  border-top: 1px solid #c8dbd4;
+}
+.study-problem li::marker {
+  color: var(--green);
+  font-weight: 650;
+}
+.study-problem summary {
+  font-size: 0.93rem;
+  padding: 8px 0;
+  font-weight: 610;
+  color: var(--blue);
+  cursor: pointer;
+}
+.study-problem .starting-point {
+  margin-top: 6px;
+}
+.study-problem details p {
+  margin: 4px 0 8px;
+  padding: 0 0 0 15px;
+  border-left: 3px solid #8aada3;
+}
+.study-problem .text-link {
+  font-size: 0.92rem;
+}
+.large-type .study-problem {
+  font-size: 1.2rem;
+}
+@media print {
+  .study-problem {
+    border: none;
+    background: none;
+    padding: 0;
+  }
+  .study-problem details,
+  .study-problem .text-link {
+    display: none;
+  }
+  .study-problem li {
+    break-inside: avoid;
+    margin-bottom: 14pt;
+  }
+}

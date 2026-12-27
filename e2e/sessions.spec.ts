@@ -111,3 +111,50 @@ test('every case can be solved on a narrow screen and its reflection opened', as
     await page.close()
   }
 })
+
+test('read a method, work through a longer problem, save a note and print the questions', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  const lesson = byId.get('density')!
+  const { concept, method, problem } = lesson.tutorial!
+  await page.goto('./#/lesson/density')
+  await expect(page.getByRole('heading', { name: concept.heading })).toBeVisible()
+  const guide = page.getByRole('navigation', { name: 'Jump within the lesson' })
+  await guide.getByRole('button', { name: 'Method' }).press('Enter')
+  await expect(page.locator('#method')).toBeFocused()
+  await expect(page.locator('#method h2')).toHaveText(method.heading)
+  await guide.getByRole('button', { name: 'Problem' }).click()
+  const exercise = page.locator('.study-problem')
+  await expect(exercise).toBeFocused()
+  await expect(exercise.getByRole('heading')).toHaveText(problem.title)
+  await expect(exercise.getByText(problem.hint)).toBeHidden()
+  await exercise.getByText('Get a hint').press('Enter')
+  await expect(exercise.getByText(problem.hint)).toBeVisible()
+  for (const [i, [, solution]] of problem.parts.entries()) {
+    await expect(exercise.getByText(solution)).toBeHidden()
+    await exercise.getByText('Solution for part ' + (i + 1)).press('Enter')
+    await expect(exercise.getByText(solution)).toBeVisible()
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  const results = await new AxeBuilder({ page })
+    .include('.study-problem')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze()
+  expect(results.violations.map((v) => v.id)).toEqual([])
+  await exercise.getByRole('button', { name: 'Write in my notes' }).click()
+  const notes = page.getByLabel('My notes', { exact: true })
+  await expect(notes).toBeFocused()
+  await notes.fill('The first weighing isolates the aluminium layer.')
+  await page.emulateMedia({ media: 'print' })
+  await expect(exercise.locator('ol > li')).toHaveCount(3)
+  await expect(exercise.getByText(problem.parts[0][0])).toBeVisible()
+  await expect(exercise.getByText(problem.parts[0][1])).toBeHidden()
+  await expect(exercise.getByText(problem.hint)).toBeHidden()
+  await expect(notes).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+  await page.goto('./#/lesson/density?problem=1')
+  await expect(exercise).toBeInViewport()
+  await expect(exercise.getByText(problem.parts[0][1])).toBeHidden()
+  await expect(notes).toHaveValue('The first weighing isolates the aluminium layer.')
+})

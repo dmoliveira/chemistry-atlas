@@ -1,6 +1,8 @@
 import { mathsTitles } from '../content/maths'
 import { forLesson } from '../maths/links'
-import { Comparison, Investigation, LessonGuide } from './Session'
+import { Comparison, Investigation, LessonGuide, jumpTo } from './Session'
+import { Problem } from './Problem'
+import type { Passage } from '../content/tutorials/types'
 import { WorkshopLink } from './WorkshopLink'
 import { Listen } from './Listen'
 import { LessonLab } from './LessonLab'
@@ -51,6 +53,17 @@ function MathsHelp({ id }: { id: string }) {
     </details>
   )
 }
+function Explanation({ passage, id }: { passage: Passage; id?: string }) {
+  return (
+    <section id={id} tabIndex={id ? -1 : undefined}>
+      <h2>{passage.heading}</h2>
+      {passage.paragraphs.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+    </section>
+  )
+}
+
 function Example({ lesson }: { lesson: Reading }) {
   const steps = lesson.worked
   const [shown, show] = useState(1)
@@ -190,7 +203,7 @@ export default function Reader({ id }: { id: string }) {
               <Share print />
             </div>
           </header>
-          <LessonGuide goal={session.goal} />
+          <LessonGuide goal={session.goal} tutorial={!!l.tutorial} />
           {revisit && (
             <div className="brush-up">
               <Compass size={17} />
@@ -204,12 +217,8 @@ export default function Reader({ id }: { id: string }) {
             {l.idea.split('\n\n').map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <section>
-              <h2>{session.heading}</h2>
-              {session.explanation.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </section>
+            <Explanation passage={{ heading: session.heading, paragraphs: session.explanation }} />
+            {l.tutorial && <Explanation passage={l.tutorial.concept} />}
             <div className="formula">
               {l.rule}
               <details className="rule-words">
@@ -218,6 +227,7 @@ export default function Reader({ id }: { id: string }) {
               </details>
               <MathsHelp id={l.id} />
             </div>
+            {l.tutorial && <Explanation passage={l.tutorial.method} id="method" />}
             <Example lesson={l} />
             <Comparison example={session.comparison} />
             <div className="aside-note">
@@ -254,6 +264,7 @@ export default function Reader({ id }: { id: string }) {
             <CheckSummary lesson={l} />
           </section>
           <Investigation id={l.id} study={session.investigation} />
+          {l.tutorial && <Problem exercise={l.tutorial.problem} onWrite={() => jumpTo('note-' + key)} />}
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">
             <button

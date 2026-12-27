@@ -69,6 +69,11 @@ const index = [
     'Case study',
     l.title + ' ' + l.chapter.title,
   ]),
+  ...lessons.flatMap((l) =>
+    l.problemTitle
+      ? [['lesson/' + l.id + '?problem=1', l.problemTitle, 'Problem', l.title + ' ' + l.chapter.title]]
+      : [],
+  ),
   ...films.map((f) => ['film/' + f.id, f.title, 'Film', f.description]),
   ...elements.map((e) => ['element/' + e.symbol, e.name + ' · ' + e.symbol, 'Element ' + e.z, e.family]),
 ].map(([url, title, type, info]) => ({

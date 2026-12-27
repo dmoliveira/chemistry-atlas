@@ -1,3 +1,4 @@
+import type { Tutorial } from './tutorials/types.ts'
 import type { Session } from './sessions/types.ts'
 
 /** Text is plain Unicode. Never interpret notebook or course text as HTML. */
@@ -11,6 +12,7 @@ export type Lesson = {
   id: string
   title: string
   session: Session
+  tutorial?: Tutorial
   ask: string
   idea: string
   rule: string

@@ -7,19 +7,26 @@ import { shuffle } from '../study/shuffle'
 import { Quiz } from './Questions'
 import './session.css'
 
-function jumpTo(id: string) {
+export function jumpTo(id: string) {
   const section = document.getElementById(id)
   section?.focus({ preventScroll: true })
   section?.scrollIntoView({ block: 'start' })
 }
 
-export function LessonGuide({ goal }: { goal: string }) {
+export function LessonGuide({ goal, tutorial }: { goal: string; tutorial: boolean }) {
+  useEffect(() => {
+    const q = new URLSearchParams(location.hash.split('?')[1])
+    if (q.get('case') === '1') jumpTo('case')
+    else if (q.get('problem') === '1') jumpTo('problem')
+  }, [])
   const parts = [
+    ...(tutorial ? [['method', 'Method']] : []),
     ['example', 'Example'],
     ['comparison', 'Compare'],
     ['experiment', 'Experiment'],
     ['checks', 'Questions'],
     ['case', 'Case study'],
+    ...(tutorial ? [['problem', 'Problem']] : []),
   ]
   return (
     <div className="lesson-guide">
@@ -103,9 +110,6 @@ export function Investigation({ id, study }: { id: string; study: Session['inves
     () => study.steps.map(({ q }) => (q.kind === 'choice' ? { ...q, options: shuffle(q.options) } : q)),
     [study],
   )
-  useEffect(() => {
-    if (new URLSearchParams(location.hash.split('?')[1]).get('case') === '1') jumpTo('case')
-  }, [])
   useLayoutEffect(() => {
     if (step !== null) prompt.current?.focus()
   }, [step])

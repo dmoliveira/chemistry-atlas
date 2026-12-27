@@ -36,6 +36,10 @@ const terms: Record<string, string> = {
   H2O2: 'H two O two',
   'Ca(OH)2': 'calcium, open group O H, close group two',
   nL: 'nanolitres',
+  µL: 'microlitres',
+  'g²': 'square grams',
+  'm³': 'cubic metres',
+  'm²': 'square metres',
   µg: 'micrograms',
   'µg/cm²': 'micrograms per square centimetre',
   'H₂⁺': 'H two plus',
@@ -263,18 +267,29 @@ export function spoken(text: string) {
 export const sections = [
   'Explanation',
   'Rule in words',
+  'Method',
   'Worked example',
   'Compare cases',
   'Experiment',
   'Case study',
+  'Problem',
   'Engineering and computing',
 ]
 export function lessonScript(l: Reading) {
   const s = l.session
   const comparison = s.comparison
+  const tutorial = l.tutorial
   const paragraphs = [
-    [l.title + '. ' + s.goal, l.ask, ...l.idea.split('\n\n'), s.heading, ...s.explanation],
+    [
+      l.title + '. ' + s.goal,
+      l.ask,
+      ...l.idea.split('\n\n'),
+      s.heading,
+      ...s.explanation,
+      ...(tutorial ? [tutorial.concept.heading, ...tutorial.concept.paragraphs] : []),
+    ],
     ['The rule in words. ' + inWords[l.id]],
+    tutorial ? [tutorial.method.heading, ...tutorial.method.paragraphs] : [],
     ['Worked example.', ...l.worked],
     [
       comparison.title + '.',
@@ -292,6 +307,13 @@ export function lessonScript(l: Reading) {
       ...s.investigation.steps.map(({ q }) => q.prompt),
       s.investigation.reflection,
     ],
+    tutorial
+      ? [
+          tutorial.problem.title + '.',
+          tutorial.problem.setup,
+          ...tutorial.problem.parts.map(([question]) => question),
+        ]
+      : [],
     ['In engineering and computing. ' + l.connection],
   ]
   return paragraphs.flatMap((parts, section) =>
