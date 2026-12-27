@@ -69,6 +69,15 @@ const numeric: Record<string, number> = {
   beer: (10 * 0.2 + 0.8) / 11,
   calibration: (9 / ((21 - 9) / 4)) * (10 / 5),
   noise: (900 - 100) / Math.sqrt(900 + 100),
+  waves: Math.cos(Math.PI / 3) ** 2,
+  probability: Math.sqrt(2 * 0.25 * (-2) ** 2),
+  eigen: 4.95 + (4.95 - 4.8) / 3,
+  mo: (100 * 2 ** 2) / (1 + 2 ** 2),
+  basis: 1 / Math.sqrt(2 + 2 * 0.5),
+  potential: (72 * 1.5) / (2 * 0.3) ** 2,
+  forces: -4 * (1 + 0.05 ** 2),
+  neighbours: -0.84 + 0.5,
+  trajectory: (6000 * (1 - 0.5)) / (1 + 0.5),
 }
 
 test('each further study has a distinct reading, a hint and a question with a checked answer', () => {
