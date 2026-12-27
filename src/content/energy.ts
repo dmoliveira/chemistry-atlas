@@ -1,4 +1,5 @@
 import { tutorials } from './tutorials/energy.ts'
+import { further } from './further/energy.ts'
 import { sessions } from './sessions/energy.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const energy: Lesson[] = [
@@ -6,6 +7,7 @@ export const energy: Lesson[] = [
     id: 'heat',
     session: sessions.heat,
     tutorial: tutorials.heat,
+    further: further.heat,
     title: 'Heat, temperature & heat capacity',
     ask: 'A chip and its heat sink reach the same temperature. Will they cool by the same amount if each loses ten joules?',
     idea: 'Temperature helps predict the direction of heat transfer. Heat is energy crossing a boundary because of a temperature difference. A sample’s heat capacity tells us how much energy changes its temperature by one kelvin along a specified process. Divide by mass to obtain specific heat capacity.\n\nFor a modest temperature range with no phase change, treat the specific heat as constant. Give q a positive sign for heat received by the sample. A temperature difference of one kelvin has the same size as a difference of one degree Celsius.',
@@ -46,6 +48,7 @@ export const energy: Lesson[] = [
     id: 'first-law',
     session: sessions['first-law'],
     tutorial: tutorials['first-law'],
+    further: further['first-law'],
     title: 'Accounting for work',
     ask: 'Can a gas cool while receiving heat?',
     idea: 'Internal energy includes microscopic motion and interactions. For a closed system with no change in bulk kinetic or gravitational energy, its change equals the energy crossing as heat plus work. Here work done on the system is positive. Other disciplines may use positive work out, so state the convention.\n\nA gas that expands against an external pressure transfers energy to its surroundings. With a constant external pressure, pressure–volume work follows directly from the volume change. The final internal energy depends on the state, while the split into heat and work depends on the path.',
@@ -88,6 +91,7 @@ export const energy: Lesson[] = [
     id: 'enthalpy',
     session: sessions.enthalpy,
     tutorial: tutorials.enthalpy,
+    further: further.enthalpy,
     title: 'Enthalpy & reaction paths',
     ask: 'Can two measured energy changes give a third one that is hard to measure?',
     idea: 'Enthalpy H combines internal energy with the product of pressure and volume. For a closed system at constant pressure with only pressure–volume work, the heat absorbed equals the enthalpy change. A negative value means heat leaves the system.\n\nEnthalpy is a state function. Hess’s law lets you add equations and their enthalpy changes as long as temperatures, pressures and physical states are consistent. Reversing a reaction changes the sign. Scaling its coefficients scales its energy change.',
@@ -130,6 +134,7 @@ export const energy: Lesson[] = [
     id: 'entropy',
     session: sessions.entropy,
     tutorial: tutorials.entropy,
+    further: further.entropy,
     title: 'Counting microstates',
     ask: 'Why does gas spread into an empty compartment even if the total energy stays fixed?',
     idea: 'A macrostate specifies coarse quantities such as total energy and volume. A microstate specifies one microscopic arrangement consistent with them. For equally probable microstates the entropy grows with the logarithm of their count. The natural logarithm, written ln, asks what power of the number e gives its argument. It turns multiplication into addition. For example, two independent choices with three and four outcomes give twelve combinations. The logarithm of twelve is the sum of the logarithms of three and four.\n\nThe symbol Ω counts the microstates and k is the Boltzmann constant, 1.380649 × 10⁻²³ J/K. The logarithm makes entropy additive when independent counts multiply.\n\nIf particles can move into either half of a box, many more arrangements put roughly half on each side than put all on the left. Microscopic reversibility still allows rare fluctuations. Their relative likelihood becomes tiny for a macroscopic sample.',
@@ -172,6 +177,7 @@ export const energy: Lesson[] = [
     id: 'gibbs',
     session: sessions.gibbs,
     tutorial: tutorials.gibbs,
+    further: further.gibbs,
     title: 'Gibbs energy & direction',
     ask: 'Why can an endothermic change become favourable as temperature rises?',
     idea: 'At fixed temperature and pressure, a spontaneous change in a closed system with only pressure–volume work lowers Gibbs energy. For a reaction, the sign of its reaction Gibbs energy at the current composition indicates the favoured direction. At equilibrium that driving force vanishes.\n\nWhen both the enthalpy and entropy changes are positive, the temperature term may outweigh the energy cost. Use the same energy units for both terms. A favourable sign says nothing about the time needed to cross a kinetic barrier.',
@@ -214,6 +220,7 @@ export const energy: Lesson[] = [
     id: 'phase-energy',
     session: sessions['phase-energy'],
     tutorial: tutorials['phase-energy'],
+    further: further['phase-energy'],
     title: 'Energy at a phase boundary',
     ask: 'How can a material absorb energy while a temperature sensor reports a plateau?',
     idea: 'At a fixed pressure, two phases of a pure substance can coexist at their transition temperature. Added energy changes the fraction in each phase. The latent heat records the energy per mass for the transition. Once it finishes, additional heat again changes the temperature.\n\nBuild a heating curve in segments. Use heat capacity within a single phase and a latent-heat term during a change. A mixture or a sample with temperature gradients can show a range rather than a sharp plateau.',

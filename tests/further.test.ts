@@ -21,6 +21,23 @@ const numeric: Record<string, number> = {
   lewis: 5 + 6 - 1,
   'formal-charge': 4 - 1 - 1 - 2,
   polarity: 2 * (0.4 * 4.803) * Math.cos(Math.PI / 3),
+  balancing: (2 * 3) / 2,
+  ratios: 5 + (9 * 2) / 3,
+  limiting: (60 * 0.1 - 25 * 0.2) / (60 + 25),
+  yield: (50 / 56) * 100,
+  redox: (4 * 2) / 2,
+  pressure: 517 * Math.sqrt(675 / 300),
+  'ideal-gas': (1.12 * 8.314 * 300) / 100,
+  partial: ((100 - 2.34) * 250) / (8.314 * (273.15 + 20)),
+  molarity: (0.05 * 4 + 0.1) / 2,
+  dilution: (20 * 1 + 40 * 0.05) / 10,
+  solubility: (1.86 * (0.05 * 3)) / 1,
+  heat: ((100 * 4.18 + 22) * (24 - 20)) / (50 * (90 - 24)),
+  'first-law': (8.314 * 300 * Math.log(20 / 10)) / 1000,
+  enthalpy: 680 - 400 - 320,
+  entropy: 2 * 2 * 8.314 * Math.log(2),
+  gibbs: -36 - (320 * -120) / 1000,
+  'phase-energy': (2 * (2256 + 4.18 * (100 - 80))) / 1000,
 }
 
 test('each further study has a distinct reading, a hint and a question with a checked answer', () => {
