@@ -49,6 +49,16 @@ const numeric: Record<string, number> = {
   buffer: 0.1 / Math.log10(20.1 / 19.9),
   titration: 12 + (24 - 12) / 2,
   'solubility-product': (100 * (1e-10 / (1e-8 / 0.005))) / 0.01,
+  galvanic: 5 * 0.7,
+  voltage: (0.9 + 2 * 0.3) / 3,
+  nernst: (5 - 7) * 59.16,
+  faraday: ((600 * 0.9 * 63.55) / (2 * 96485 * 8.96 * 40)) * 1e4,
+  capacity: 3 * 3.6 - (4 / 2) * 3 * 0.06,
+  corrosion: (0.25 * 2e-9 * 0.002 * 4 * 96485 * 1000) / 0.001,
+  skeleton: (2 * 5 + 2 + 1 - 8 - 1) / 2,
+  chains: 1000 / (1000 - 0.992 * 1000),
+  averages: 100 * (10 / 100) ** ((9.5 - 8) / (10 - 8)),
+  'polymer-state': 0.3 / 1.2,
 }
 
 test('each further study has a distinct reading, a hint and a question with a checked answer', () => {

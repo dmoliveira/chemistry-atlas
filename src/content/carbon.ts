@@ -1,4 +1,5 @@
 import { tutorials } from './tutorials/carbon.ts'
+import { further } from './further/carbon.ts'
 import { sessions } from './sessions/carbon.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const carbon: Lesson[] = [
@@ -6,6 +7,7 @@ export const carbon: Lesson[] = [
     id: 'skeleton',
     session: sessions.skeleton,
     tutorial: tutorials.skeleton,
+    further: further.skeleton,
     title: 'Reading a carbon skeleton',
     ask: 'Why can chemists leave out almost every carbon and hydrogen label?',
     idea: 'In a line-angle drawing, an unlabelled end or corner represents carbon. Lines show bonds, with two or three lines for higher bond orders. For an ordinary neutral carbon, infer enough attached hydrogens to reach total bond order four. Atoms such as oxygen and nitrogen are written explicitly.\n\nAn acyclic hydrocarbon with only single bonds is an alkane. Its carbon skeleton is a connected tree. Every new carbon in a chain adds two net hydrogens because one existing C–H bond is replaced by a C–C bond.',
@@ -48,6 +50,7 @@ export const carbon: Lesson[] = [
     id: 'groups',
     session: sessions.groups,
     tutorial: tutorials.groups,
+    further: further.groups,
     title: 'Functional groups as patterns',
     ask: 'How can moving one oxygen change the interactions of a whole molecule?',
     idea: 'A functional group is a local arrangement of atoms associated with characteristic chemistry. An alcohol contains an O–H group attached to a saturated carbon. An ether places oxygen between carbon groups. A carbonyl contains C=O. A carboxylic acid combines a carbonyl and an OH on the same carbon.\n\nLook at neighbouring atoms and bond orders together. Counting oxygens misses these distinctions. A functional group suggests useful hypotheses, while the rest of the molecule changes accessibility, polarity and acidity.',
@@ -92,6 +95,7 @@ export const carbon: Lesson[] = [
     id: 'isomers',
     session: sessions.isomers,
     tutorial: tutorials.isomers,
+    further: further.isomers,
     title: 'Isomers & molecular graphs',
     ask: 'When are two drawings of a molecule really different molecules?',
     idea: 'Constitutional isomers have the same molecular formula and different connectivity. Rotating a drawing or changing atom numbering preserves connectivity. Stereoisomers share connectivity but differ in spatial arrangement. A tetrahedral carbon with four different substituents can give non-superimposable mirror images.\n\nA flexible molecule can also change conformation by rotation around single bonds. Two coordinate files may therefore describe different snapshots of the same substance. Decide whether the comparison should preserve connectivity, stereochemistry or a specific geometry.',
@@ -134,6 +138,7 @@ export const carbon: Lesson[] = [
     id: 'chains',
     session: sessions.chains,
     tutorial: tutorials.chains,
+    further: further.chains,
     title: 'Monomers & repeat units',
     ask: 'How can many identical small molecules form a solid with a broad distribution of masses?',
     idea: 'A polymer contains long chains built from repeating structural units. In addition polymerisation of ethene, the carbon double bond gives way to single bonds along a growing backbone. The repeat unit retains the monomer’s atom count. Some step-growth processes instead release a small molecule when a new link forms.\n\nDegree of polymerisation counts repeat units in a chain. Different chains can stop growing at different lengths. For long chains, end groups often make a small contribution to molar mass, but they matter in short oligomers.',
@@ -175,6 +180,7 @@ export const carbon: Lesson[] = [
     id: 'averages',
     session: sessions.averages,
     tutorial: tutorials.averages,
+    further: further.averages,
     title: 'What an average chain weighs',
     ask: 'Why can two laboratories report different average molar masses for the same polymer?',
     idea: 'Number-average molar mass gives every chain equal weight. Mass-average molar mass gives more influence to chains that contribute more of the sample mass. Always state which average you use. In a uniform population the two agree. A broad distribution generally raises the mass average.\n\nDispersity is the ratio of mass average to number average. It describes the spread incompletely. Two different distributions can have the same pair of averages, so preserve the histogram when possible.',
@@ -214,6 +220,7 @@ export const carbon: Lesson[] = [
     id: 'polymer-state',
     session: sessions['polymer-state'],
     tutorial: tutorials['polymer-state'],
+    further: further['polymer-state'],
     title: 'Glass transition & chain mobility',
     ask: 'Why might the same polymer feel stiff in one device and flexible in another?',
     idea: 'Below its glass transition range, an amorphous polymer has limited segmental mobility on the observation timescale. Above it, portions of chains can rearrange more readily. The apparent transition depends on test rate, composition and thermal history. Crosslinks restrict long-range movement.\n\nCrystalline regions can melt at a separate temperature. A semicrystalline material can show both a glass transition of amorphous regions and melting of ordered regions. A single transition number cannot determine a part’s suitability.',
