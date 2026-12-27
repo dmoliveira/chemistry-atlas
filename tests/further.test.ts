@@ -12,6 +12,15 @@ const numeric: Record<string, number> = {
   uncertainty: 0.24 / Math.sqrt(16),
   density: 26 - 0.8 * 10,
   moles: 1.0809 / (18.015 * 0.02),
+  identity: 1e6 * (3e-15 / 100e-12),
+  isotopes: 10_000 - 80 ** 2 - 20 ** 2,
+  photons: 1240 / 310 - 2.5,
+  orbitals: (3 ** 2 * Math.exp(-6)) / Math.exp(-2),
+  configuration: 26 - 3 - 18,
+  'bond-types': -4 / 2 + 2 / 2 ** 2 - (-4 + 2),
+  lewis: 5 + 6 - 1,
+  'formal-charge': 4 - 1 - 1 - 2,
+  polarity: 2 * (0.4 * 4.803) * Math.cos(Math.PI / 3),
 }
 
 test('each further study has a distinct reading, a hint and a question with a checked answer', () => {

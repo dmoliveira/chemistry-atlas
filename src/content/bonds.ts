@@ -1,4 +1,5 @@
 import { tutorials } from './tutorials/bonds.ts'
+import { further } from './further/bonds.ts'
 import { sessions } from './sessions/bonds.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const bonds: Lesson[] = [
@@ -6,6 +7,7 @@ export const bonds: Lesson[] = [
     id: 'bond-types',
     session: sessions['bond-types'],
     tutorial: tutorials['bond-types'],
+    further: further['bond-types'],
     title: 'Ionic, covalent & metallic bonding',
     ask: 'Why does copper conduct as a solid while crystalline table salt needs mobile ions?',
     idea: 'A bond forms when attractions lower the energy enough to offset repulsions. An ionic solid is held together by attractions between oppositely charged ions throughout a lattice. A covalent bond concentrates shared electron density between nuclei. In a metal, electrons can occupy states extending through the solid. Real materials often combine these descriptions.\n\nFor steady conduction, charges must be able to move. In solid salt the ions occupy lattice sites. Dissolving the salt frees them to move through water. In copper, mobile electronic carriers can move even while the metal atoms stay near their sites.',
@@ -49,6 +51,7 @@ export const bonds: Lesson[] = [
     id: 'lewis',
     session: sessions.lewis,
     tutorial: tutorials.lewis,
+    further: further.lewis,
     title: 'Drawing Lewis structures',
     ask: 'How can you check a molecular drawing before worrying about its shape?',
     idea: 'A Lewis structure accounts for valence electrons. Sum the contributions from the atoms, add an electron for each negative charge and subtract one for each positive charge. Spend two electrons per single bond. Place lone pairs to complete outer shells and revisit the central atom.\n\nHydrogen needs only two electrons. Carbon, nitrogen and oxygen often follow the octet rule in stable molecules. If a central carbon still lacks an octet, a neighbouring lone pair can become a shared pair. Odd-electron species and electron-deficient compounds require other patterns.',
@@ -90,6 +93,7 @@ export const bonds: Lesson[] = [
     id: 'formal-charge',
     session: sessions['formal-charge'],
     tutorial: tutorials['formal-charge'],
+    further: further['formal-charge'],
     title: 'Formal charge & resonance',
     ask: 'When two valid drawings disagree about a double bond, which should a program store?',
     idea: 'Formal charge allocates half of every bonding pair to each participating atom. Subtract that allocation and all nonbonding electrons from the free atom’s valence count. Formal charges must sum to the total charge. They are bookkeeping quantities and need not match measured partial charges.\n\nEquivalent Lewis drawings that move only electrons can describe a delocalised structure. Such resonance contributors are ways to represent a single electronic state. The atoms do not jump back and forth between separate structures.',
@@ -132,6 +136,7 @@ export const bonds: Lesson[] = [
     id: 'geometry',
     session: sessions.geometry,
     tutorial: tutorials.geometry,
+    further: further.geometry,
     title: 'From a flat drawing to 3D',
     ask: 'Why is water bent while carbon dioxide is straight?',
     idea: 'The valence shell electron pair repulsion model, VSEPR, places regions of electron density around a central atom as far apart as possible. Count each bonded direction once, even if it contains a double or triple bond. Count each lone pair as another region.\n\nTwo regions prefer a line. Three favour a flat triangle and four favour a tetrahedron. Molecular shape names describe atom positions. A lone pair still occupies space and can compress the angle between bonds. The model predicts approximate geometry, especially for small main-group molecules.',
@@ -174,6 +179,7 @@ export const bonds: Lesson[] = [
     id: 'polarity',
     session: sessions.polarity,
     tutorial: tutorials.polarity,
+    further: further.polarity,
     title: 'Bond dipoles as vectors',
     ask: 'Can a molecule contain polar bonds but have no net dipole?',
     idea: 'When atoms attract shared electrons unequally, a bond has partial charges. A chemistry dipole arrow points towards the more electronegative end and has a crossed tail at the positive end. To predict a molecular dipole qualitatively, combine the directed contributions in three dimensions.\n\nSymmetry may force exact cancellation. A molecular dipole is a property of the whole charge distribution, so tabulated bond values only approximate it. Bond angles, lone pairs and the surrounding medium matter.',
@@ -216,6 +222,7 @@ export const bonds: Lesson[] = [
     id: 'attraction',
     session: sessions.attraction,
     tutorial: tutorials.attraction,
+    further: further.attraction,
     title: 'Forces between molecules',
     ask: 'Why does liquid water resist evaporation more than its small size might suggest?',
     idea: 'Every atom and molecule exhibits London dispersion attractions from fluctuating electron distributions. More easily distorted electron clouds often produce stronger dispersion. Permanent dipoles can also attract in favourable orientations. Hydrogen bonding is especially important when a hydrogen attached to oxygen, nitrogen or fluorine approaches a suitable electron-rich site.\n\nBoiling separates molecules from their neighbours. It generally leaves the internal covalent skeleton intact. At a fixed pressure, stronger cohesive attractions often raise boiling temperature when comparing otherwise similar substances.',
