@@ -1,9 +1,11 @@
+import { tutorials } from './tutorials/transport.ts'
 import { sessions } from './sessions/transport.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const transport: Lesson[] = [
   {
     id: 'walk',
     session: sessions.walk,
+    tutorial: tutorials.walk,
     title: 'From a random walk to diffusion',
     ask: 'How can a cloud of particles spread while its centre stays still?',
     idea: 'Imagine a one-dimensional walker taking independent steps of equal length, equally likely in either direction. Positive and negative displacements cancel on average. Their squares cannot cancel. After N steps, the expected squared displacement is N times the squared step length because cross terms average to zero.\n\nFor ordinary diffusion without drift, mean-square displacement in one dimension is proportional to time. Its square root is a typical distance. In a finite experiment, the observed mean fluctuates around the prediction. Boundaries and directed flow change the model.',
@@ -43,6 +45,7 @@ export const transport: Lesson[] = [
   {
     id: 'flux',
     session: sessions.flux,
+    tutorial: tutorials.flux,
     title: 'Flux down a gradient',
     ask: 'What sets the net movement of a dissolved species across a thin layer?',
     idea: 'Even in a uniform solution particles move in both directions. With a concentration gradient, more particles generally cross from the crowded side. Flux counts the amount crossing per area per time with a chosen positive direction. Fick’s first law relates diffusive flux to the negative concentration gradient in a simple medium.\n\nAssume constant diffusivity, one spatial dimension and a linear steady profile with no reaction or flow. Concentration difference divided by thickness gives the gradient. Use concentration in mol/m³ if length is in metres and diffusivity in m²/s.',
@@ -84,6 +87,7 @@ export const transport: Lesson[] = [
   {
     id: 'diffusion-grid',
     session: sessions['diffusion-grid'],
+    tutorial: tutorials['diffusion-grid'],
     title: 'A diffusion solver on a grid',
     ask: 'Why can making the spatial grid finer destabilise an otherwise sensible simulation?',
     idea: 'Conservation combined with Fick’s law gives the diffusion equation for constant D. A basic explicit scheme advances each cell using the difference between its two neighbours and twice its own value. All three input values must come from the old time level.\n\nFor this one-dimensional forward Euler scheme with central differences on a uniform grid, the dimensionless number r must not exceed one half for the standard stability limit. Halving the grid spacing at the same time step multiplies r by four. Other schemes have different stability properties.',
@@ -126,6 +130,7 @@ export const transport: Lesson[] = [
   {
     id: 'surface',
     session: sessions.surface,
+    tutorial: tutorials.surface,
     title: 'What changes at small scales?',
     ask: 'Does dividing a solid into smaller pieces change the amount of surface?',
     idea: 'Surface atoms have a different local environment from atoms in the interior. Surface processes can therefore dominate the properties of small particles. For similar shapes, area scales with length squared and volume with length cubed. Smaller pieces have more area per volume.\n\nGeometric surface area gives an upper bound on exposure for a smooth external shape. Particles can aggregate or contact one another, hiding area. Pores and roughness can add area that a simple outer envelope misses. Always specify what a probe can reach.',
@@ -167,6 +172,7 @@ export const transport: Lesson[] = [
   {
     id: 'adsorption',
     session: sessions.adsorption,
+    tutorial: tutorials.adsorption,
     title: 'Sites & adsorption',
     ask: 'Why does a surface sensor eventually stop gaining signal as concentration rises?',
     idea: 'Adsorption accumulates species at an interface. Absorption involves entry into the bulk. A simple Langmuir adsorption model has identical independent sites, one adsorbate per site and a single layer. At equilibrium the rate of arrival on empty sites balances departure from occupied ones.\n\nThe fraction covered θ approaches one as the concentration rises. The affinity parameter K has reciprocal concentration units when the expression uses concentration directly. Multiple site types and lateral interactions can produce different shapes.',
@@ -203,6 +209,7 @@ export const transport: Lesson[] = [
   {
     id: 'membranes',
     session: sessions.membranes,
+    tutorial: tutorials.membranes,
     title: 'Transport through layered films',
     ask: 'If a protective coating has two layers, which one controls the rate?',
     idea: 'For steady one-dimensional diffusion with no accumulation or reaction, each layer carries the same flux. If concentration is continuous across interfaces, the drops add. A layer’s resistance per area is its thickness divided by diffusivity. A thin, slow layer can dominate a much thicker, faster layer.\n\nThis series model assumes constant properties, uniform area and no interfacial partitioning. When the species prefers one material, the concentration can jump at a boundary. Then use consistent partition factors or another driving-force variable.',

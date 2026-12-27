@@ -1,9 +1,11 @@
+import { tutorials } from './tutorials/data.ts'
 import { sessions } from './sessions/data.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const data: Lesson[] = [
   {
     id: 'schema',
     session: sessions.schema,
+    tutorial: tutorials.schema,
     title: 'A trustworthy chemical data set',
     ask: 'Two files report a boiling point of 100 and 373.15. Is either one wrong?',
     idea: 'A property record needs a chemical identity, measured quantity, units, conditions, method and source. Temperature values can refer to different scales and boiling temperatures depend on pressure. Two records with the same formula may also describe different isomers. Keep original values alongside normalised fields.\n\nDistinguish missing observations, below-detection results and numerical zero. Treat repeated measurements as related evidence. A reliable join uses stable identifiers plus relevant conditions and flags ambiguous matches for review.',
@@ -46,6 +48,7 @@ export const data: Lesson[] = [
   {
     id: 'features',
     session: sessions.features,
+    tutorial: tutorials.features,
     title: 'From structures to features',
     ask: 'What molecular information survives when a graph becomes a vector?',
     idea: 'A descriptor turns a chemical structure into a number. Examples include molar mass, count of heavy atoms and number of hydrogen-bond donors. A binary fingerprint records the presence of chosen structural patterns. Distinct structures can share the same descriptor vector. The representation sets a ceiling on what the model can distinguish.\n\nFor binary fingerprints the Tanimoto similarity counts shared active bits divided by the number active in either vector. A value of one means the chosen bit sets match. Collisions and omitted features can still hide structural differences.',
@@ -88,6 +91,7 @@ export const data: Lesson[] = [
   {
     id: 'split',
     session: sessions.split,
+    tutorial: tutorials.split,
     title: 'Splitting by chemical family',
     ask: 'A model scores well on a random split. Will it predict a new family of compounds?',
     idea: 'Imagine a spreadsheet with several measurements for each molecule. Training data fit the model. Validation data help choose settings. A final test estimates performance after those decisions are fixed. Allowing test information to influence a decision is a form of leakage.\n\nThe split defines the question. A random row split may place repeats of one molecule in training and test. A group split by identity probes unseen molecules. Holding out entire structural families can pose a harder extrapolation task. A time split tests future observations under historical training.\n\nChoose a split resembling the intended use. Fit scalers, feature selectors and imputation on training records within each fold. Use validation data to choose settings and reserve an untouched test set for a final comparison.',
@@ -129,6 +133,7 @@ export const data: Lesson[] = [
   {
     id: 'baseline',
     session: sessions.baseline,
+    tutorial: tutorials.baseline,
     title: 'A baseline before a model',
     ask: 'How much does a fitted line improve on predicting one constant?',
     idea: 'A baseline gives a meaningful reference score. The training mean minimises squared training error among constant predictions. The training median minimises absolute training error. Choose the loss before comparing models. A physically motivated approximation can be a more demanding baseline.\n\nFor a simple least-squares line, the slope is the sum of paired centred products divided by the sum of squared centred inputs. The intercept passes the line through the two means. If all inputs are identical the slope is unidentified.',
@@ -170,6 +175,7 @@ export const data: Lesson[] = [
   {
     id: 'metrics',
     session: sessions.metrics,
+    tutorial: tutorials.metrics,
     title: 'Error metrics & residuals',
     ask: 'Two models have the same average absolute error. Can one still make much larger mistakes?',
     idea: 'To judge predictions on boiling temperatures, put predictions and observations on the same scale and pair them by sample. A residual compares prediction and observation. Here use predicted minus observed, so positive means overprediction. Mean absolute error treats deviations linearly. Root mean squared error gives larger deviations extra influence and returns to the target units. A mean signed error can conceal cancellation.\n\nInspect residuals by chemical family, target range, source and date. Systematic patterns can indicate missing chemistry or a change in measurement protocol. Small groups need uncertainty estimates, ideally resampled at the level of independent units.',
@@ -205,6 +211,7 @@ export const data: Lesson[] = [
   {
     id: 'domain',
     session: sessions.domain,
+    tutorial: tutorials.domain,
     title: 'Knowing when to abstain',
     ask: 'How should a model respond to a new molecule far outside the training set?',
     idea: 'An applicability domain describes the region where you have evidence for a model’s use. Check whether features, conditions and chemical families resemble training examples. A distance or similarity threshold is a warning heuristic. Choose the threshold using validation data, then freeze it. Measure coverage and error together on a separate final test set. Close neighbours can have quite different properties.\n\nImagine two models for boiling point. One answers every request. The other declines a quarter of the molecules, including every member of a rare chemical family. A small error on the remaining cases says little about that family. Report which groups were declined and why, alongside the error on the cases the model accepted.',
