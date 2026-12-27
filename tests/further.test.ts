@@ -78,6 +78,16 @@ const numeric: Record<string, number> = {
   forces: -4 * (1 + 0.05 ** 2),
   neighbours: -0.84 + 0.5,
   trajectory: (6000 * (1 - 0.5)) / (1 + 0.5),
+  walk: Math.sqrt((40 / (4 * 5)) * 6 * 5),
+  flux: 30 ** 2 / 150 / (30 / 10),
+  'diffusion-grid': 8 / (1 + 2 * 0.5) ** 2,
+  surface: (100 * (5 ** 3 - 4 ** 3)) / 5 ** 3,
+  adsorption: (2 / 0.25 - 1 - 2) / 4,
+  schema: 10 ** -4 * 150 * 1e3,
+  features: (Math.min(2, 2) + Math.min(1, 3)) / (Math.max(2, 2) + Math.max(1, 3)),
+  baseline: 50 + (5 - 2) * (12 / (6 + 2)),
+  metrics: (3 * (1 - 0.8) ** 2 + 0.8 ** 2) / 4,
+  domain: 40 + [1, 2, 2, 3, 4, 5, 5, 6, 9][Math.ceil(10 * 0.9) - 1],
 }
 
 test('each further study has a distinct reading, a hint and a question with a checked answer', () => {
