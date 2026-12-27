@@ -1,9 +1,11 @@
+import { tutorials } from './tutorials/quantum.ts'
 import { sessions } from './sessions/quantum.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const quantum: Lesson[] = [
   {
     id: 'waves',
     session: sessions.waves,
+    tutorial: tutorials.waves,
     title: 'Matter waves & length scales',
     ask: 'Why do electrons reveal crystal structure while a rolling ball usually looks classical?',
     idea: 'A particle with momentum magnitude p has a de Broglie wavelength h/p. Interference becomes conspicuous when that wavelength is comparable with the relevant spacing. Large everyday objects have very short wavelengths at ordinary speeds and interact strongly with their surroundings.\n\nFor a nonrelativistic particle, p = mv. Use SI units with Planck’s constant in joule seconds. The wave description predicts a distribution of detection events. A single detected electron still arrives at a particular place.',
@@ -46,6 +48,7 @@ export const quantum: Lesson[] = [
   {
     id: 'probability',
     session: sessions.probability,
+    tutorial: tutorials.probability,
     title: 'Normalising a wavefunction',
     ask: 'Can a negative wavefunction value imply a negative probability?',
     idea: 'A wavefunction ψ is an amplitude and can have a sign or a complex phase. The probability density is its squared magnitude. For a particle in one dimension, the integral of this density over an interval is the probability of finding the particle there. For a narrow grid cell, the probability is approximately the density at its centre times its width. Adding these areas gives a numerical approximation to the integral. Density has inverse length units, so its numerical value can exceed one.\n\nNormalisation requires the total probability over the full domain to be one. On a uniform grid, include the cell width when approximating the integral. A smaller grid spacing changes the number of samples per unit length.',
@@ -88,6 +91,7 @@ export const quantum: Lesson[] = [
   {
     id: 'box',
     session: sessions.box,
+    tutorial: tutorials.box,
     title: 'A particle in a box',
     ask: 'Why does squeezing an electron into a shorter region increase its lowest allowed energy?',
     idea: 'For a particle confined between infinitely high walls at x = 0 and x = L, the wavefunction must vanish at each wall. Inside the box the allowed states are standing sine waves. An integer number n of half-wavelengths fits into L. The zero function cannot be normalised, so n starts at one.\n\nMomentum scale increases as the wavelength shortens. The kinetic energy therefore grows with n² and falls with L². This idealised model captures confinement trends while ignoring finite barriers and interactions with other particles.',
@@ -128,6 +132,7 @@ export const quantum: Lesson[] = [
   {
     id: 'eigen',
     session: sessions.eigen,
+    tutorial: tutorials.eigen,
     title: 'From derivatives to a matrix',
     ask: 'How can a computer find a standing wave without being given the sine formula?',
     idea: 'A matrix acts on a column of numbers by taking a sum of products for each row. If the result is a scaled copy of the same nonzero column, the column is an eigenvector and the scale factor is its eigenvalue.\n\nThe stationary Schrödinger equation is an eigenvalue problem. Acting on an allowed state with the Hamiltonian returns the same state scaled by its energy. On a one-dimensional grid, replace the second derivative with the central difference of neighbouring samples.\n\nFor a constant zero potential inside hard walls, the negative second derivative becomes a tridiagonal matrix. The diagonal entries are two and the adjacent entries are minus one, with a common factor carrying the physical units. Boundary samples are fixed at zero. Finer grids should bring the lowest numerical energies closer to the analytic values.',
@@ -169,6 +174,7 @@ export const quantum: Lesson[] = [
   {
     id: 'mo',
     session: sessions.mo,
+    tutorial: tutorials.mo,
     title: 'Combining atomic orbitals',
     ask: 'Why can adding an electron sometimes weaken a bond?',
     idea: 'When two atomic orbitals of compatible symmetry interact, combinations can increase or reduce electron density between the nuclei. A bonding combination is usually lower in energy, while an antibonding one has a node between the centres and is higher in energy. Two input orbitals give two independent combinations.\n\nIn a simple molecular orbital diagram, fill lower states first subject to spin restrictions. A useful bond-order estimate counts bonding and antibonding occupations. Nonbonding electrons do not enter the difference. Use this model to interpret electronic structure. Measuring bond strength requires separate evidence.',
@@ -211,6 +217,7 @@ export const quantum: Lesson[] = [
   {
     id: 'basis',
     session: sessions.basis,
+    tutorial: tutorials.basis,
     title: 'Basis sets & convergence',
     ask: 'When do more digits in a computed energy actually mean a better result?',
     idea: 'A finite basis represents an orbital as a weighted sum of known functions. Coefficients are adjusted by solving an electronic structure problem. For the ground-state variational problem with the same Hamiltonian and nested trial spaces, expanding the space cannot raise the exact minimum because every earlier trial remains available.\n\nAn iterative solver may stop before reaching that minimum. A small numerical residual addresses solver error. Basis truncation and the approximation to electron interaction are separate sources of error. Test a quantity that matches the intended use, such as an energy difference.',
