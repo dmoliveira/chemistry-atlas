@@ -93,6 +93,10 @@ const terms: Record<string, string> = {
   'X³⁺': 'X with charge plus three',
   'X²⁺': 'X with charge plus two',
   '4H⁺': 'four hydrogen ions',
+  'MX₂': 'M X two',
+  'π√3': 'pi times the square root of three',
+  'π√2': 'pi times the square root of two',
+  '2θ': 'two theta',
   '2H₂O₂': 'two hydrogen peroxide molecules',
   '2H₂O': 'two water molecules',
   'nFE°': 'n times F times the standard potential',
@@ -125,7 +129,6 @@ const terms: Record<string, string> = {
   OH: 'O H',
   'A⁻': 'A minus',
   HA: 'H A',
-  'MX₂': 'M X two',
   's(2s)²': 's times the square of two s',
   '4s³': 'four times s cubed',
   'exp(−Eᶠ/kᴮT)':

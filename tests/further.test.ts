@@ -59,6 +59,16 @@ const numeric: Record<string, number> = {
   chains: 1000 / (1000 - 0.992 * 1000),
   averages: 100 * (10 / 100) ** ((9.5 - 8) / (10 - 8)),
   'polymer-state': 0.3 / 1.2,
+  'unit-cell': (100 * 4 * ((4 * Math.PI) / 3)) / (4 / Math.sqrt(2)) ** 3,
+  'crystal-density': (4 / 4 + 1) / 0.5 ** 2,
+  diffraction: (0.9 * 0.154) / (((0.4 * Math.PI) / 180) * Math.cos(Math.PI / 6)),
+  defects: 12 * 2,
+  doping: 1 / 4,
+  spectra: 1e7 / (1e7 / 532 + 1000),
+  transmission: (100 * (2400 / 6000)) / 0.8,
+  beer: (10 * 0.2 + 0.8) / 11,
+  calibration: (9 / ((21 - 9) / 4)) * (10 / 5),
+  noise: (900 - 100) / Math.sqrt(900 + 100),
 }
 
 test('each further study has a distinct reading, a hint and a question with a checked answer', () => {
