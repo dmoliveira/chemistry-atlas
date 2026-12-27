@@ -46,6 +46,34 @@ On a later visit, use [the diffusion grid](https://dmoliveira.github.io/chemistr
 
 </details>
 
+### A full session · How much buffer does an instrument need?
+
+**Allow 60 minutes.** Use [Buffers & logarithmic ratios](https://dmoliveira.github.io/chemistry-atlas/#/lesson/buffer). The goal is to predict a pH after a disturbance and then work backwards from a specification. Start with a table with one column for HA and another for A⁻. Give each student a separate copy for each disturbance.
+
+1. **Ten minutes.** Ask which column loses three units when three millimoles of strong acid enter. Draw the transfer as an arrow. Check that the two columns still add to the same total.
+2. **Ten minutes.** Open **Method**. Have one partner isolate the hydronium concentration and the other take the negative logarithm. Compare their result with the rule. Why can both partners use amounts when the solution volume is unknown?
+3. **Ten minutes.** Pause the worked example before the last step. Ask students to predict the sign of the pH change before using a calculator. Check the sign in **Experiment** and discuss what would happen if one component ran out.
+4. **Twenty minutes.** Open [Design a buffer for a two-sided disturbance](https://dmoliveira.github.io/chemistry-atlas/#/lesson/buffer?problem=1). Assign one pair the smaller sample and one the larger sample. Exchange tables and check each other’s pH values. Solve for the smallest equal starting amounts together.
+5. **Ten minutes.** Test two candidate amounts, 9.02 and 9.03 mmol of each component. Decide which meets the model specification using unrounded pH values. Write a test that would catch a program that rounds before comparing against the limit.
+
+<details>
+<summary>Worked design and a follow-up test</summary>
+
+For added acid, transfer 3 mmol from A⁻ to HA. For added base, reverse the transfer. The shared volume cancels in the concentration ratio.
+
+| Initial amount of each partner | pH after adding acid | pH after adding base |
+| ---: | ---: | ---: |
+| 6.00 mmol | 4.5229 | 5.4771 |
+| 12.00 mmol | 4.7782 | 5.2218 |
+| 9.02 mmol | 4.6997 | 5.3003 |
+| 9.03 mmol | 4.7001 | 5.2999 |
+
+The upper limit gives a maximum ratio of 10 raised to 0.30. Let that ratio be r. With x mmol of each partner initially, an added base dose gives (x + 3) / (x − 3) = r. This yields x = 3(r + 1) / (r − 1) ≈ 9.0286 mmol. The acid test uses the reciprocal and gives the same threshold.
+
+At two decimal places both candidates appear to give 4.70 and 5.30. Only 9.03 passes before rounding. Compare the full values with the limits and round only for display. Ask students to double the dose. In this ideal model, doubling both starting amounts preserves both ratios.
+
+</details>
+
 ### First encounter · Count what stays the same
 
 **Allow ten minutes.** Show the first question from [Matter, from drops to particles](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles). Ask what happened to a water droplet on a warm surface. Sketch a boundary around the surface and the air above it.
@@ -161,7 +189,7 @@ An engineer should ask whether the shorter transmission still delivers the neces
 
 ## Eight portfolio checkpoints
 
-The [four-year plan](https://dmoliveira.github.io/chemistry-atlas/#/paths/four-years) gives each semester 12 lessons and two projects. In a 14-week term, the last two weeks can be used for replication, revision and presentation. Students can use the same checkpoints at their own pace.
+The [four-year plan](https://dmoliveira.github.io/chemistry-atlas/#/paths/four-years) gives each semester 12 lessons, two projects and a problem connecting the chapters. Have students try the semester problem before the final project. In a 14-week term, use the last two weeks for replication, revision and presentation. Students can use the same checkpoints at their own pace.
 
 | Term | Investigations | What a peer should be able to reproduce |
 | ---: | --- | --- |

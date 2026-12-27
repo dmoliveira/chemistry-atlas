@@ -34,7 +34,7 @@ New to chemistry? [Follow a drop of water as it evaporates](https://dmoliveira.g
 | --- | --- |
 | [One afternoon](https://dmoliveira.github.io/chemistry-atlas/#/paths/afternoon) | Build a silicon atom, change its isotope and find the photon threshold of a detector. |
 | [One semester](https://dmoliveira.github.io/chemistry-atlas/#/paths/semester) | Follow twelve weekly topics and complete two design investigations. |
-| [Four years](https://dmoliveira.github.io/chemistry-atlas/#/paths/four-years) | Pair two chapters and two projects per semester. Each term leaves time to revise and present a result. |
+| [Four years](https://dmoliveira.github.io/chemistry-atlas/#/paths/four-years) | Study twelve lessons per semester. Connect the two chapters through a worked problem, then complete two projects. |
 | [Computer science](https://dmoliveira.github.io/chemistry-atlas/#/paths/computing) | Represent chemical structures, test numerical methods and spot data leakage. |
 | [Engineering](https://dmoliveira.github.io/chemistry-atlas/#/paths/engineering) | Connect material properties to heat, power, devices and sensing. |
 
@@ -44,7 +44,7 @@ The [16 chapters](https://dmoliveira.github.io/chemistry-atlas/#/curriculum) pro
 
 ## 📖 Work through a lesson
 
-Each of the **96 lessons** starts with a question and a goal. Follow the reasoning, pause before the final step of a worked example and compare two cases side by side. Make a prediction, open the lab in the lesson and check what changed.
+Each of the **96 lessons** starts with a question and a goal. Trace the observation back to a particle model or a physical law. Use **Method** to follow the reasoning behind the rule. Pause before the last step of a worked example, compare two cases, then test a prediction in the lab.
 
 Try the two quick checks, then use the idea in a new situation. The **96 case studies** add **192 tasks** with hints and worked feedback. Each ends with a question to explain in your own words. Write a response in your notes before opening the worked answer.
 
@@ -57,6 +57,18 @@ Try the two quick checks, then use the idea in a new situation. The **96 case st
 | Advanced | [Audit a prediction service](https://dmoliveira.github.io/chemistry-atlas/#/lesson/domain?case=1) | Measure coverage and error when the service declines to predict an unfamiliar material family. |
 
 Search for a case by name or select **Lesson cases** in [My progress](https://dmoliveira.github.io/chemistry-atlas/#/progress) to resume your next task. Case progress records the furthest solved task. Your written explanation stays in your notes.
+
+### 📝 Try a longer problem
+
+Select **Problem** in a lesson or search by title. Each of the **96 problems** has three linked questions, a hint and a worked solution for each part. Try the calculation on paper, then check the reasoning one step at a time. Print the lesson to keep the questions together on a handout.
+
+| Start here | What you will work out |
+| --- | --- |
+| [Where did the missing water collect?](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles?problem=1) | Use two snapshots to count molecules on a cold lid. Decide which transfers require a camera. |
+| [Design a buffer for a two-sided disturbance](https://dmoliveira.github.io/chemistry-atlas/#/lesson/buffer?problem=1) | Work backwards from the permitted pH range to the amount of each component. |
+| [Recover the thickness of a second layer](https://dmoliveira.github.io/chemistry-atlas/#/lesson/density?problem=1) | Use measurements before and after coating to isolate the layer you need. |
+| [Test a grid by refining it once](https://dmoliveira.github.io/chemistry-atlas/#/lesson/eigen?problem=1) | Estimate the error in a numerical energy and check the prediction on a finer grid. |
+| [Design a test for unfamiliar chemical families](https://dmoliveira.github.io/chemistry-atlas/#/lesson/split?problem=1) | Count the independent groups behind 144 observations and keep a final test set separate. |
 
 ## 🧪 Predict, explore and apply
 
@@ -108,7 +120,7 @@ Before travelling, open [Films & audio](https://dmoliveira.github.io/chemistry-a
 
 ## 🎓 Teach a class
 
-The [teaching guide](docs/teaching.md) includes a full session on a leaking cooling loop, a numerical debugging exercise, a 20-minute wafer-coating exercise, a 50-minute sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric.
+The [teaching guide](docs/teaching.md) includes full sessions on a leaking cooling loop and buffer design, a numerical debugging exercise, a wafer-coating activity, a sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric.
 
 ## 💬 Learn with others
 
@@ -137,7 +149,7 @@ npm run test:browser
 
 React and TypeScript provide the reader. SVG and Canvas draw the models. Vite builds a static site in `dist/`. [GitHub Actions](.github/workflows/pages.yml) checks the course, notebooks, models and browser behaviour before publishing the main branch to GitHub Pages.
 
-[Lesson review and checks](docs/validation.md#expanded-lessons) · [Release notes for v1.1.0](docs/learning-review.md) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
+[Lesson review and checks](docs/validation.md#full-lessons-and-semester-problems) · [Release notes for v1.1.0](docs/learning-review.md) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
 
 ## 💛 Support the course
 

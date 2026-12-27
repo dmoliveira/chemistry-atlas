@@ -15,6 +15,19 @@ Chemistry Atlas contains original explanations, exercises, schematic drawings an
 
 The [chapter map](../src/content/chapters.ts) links each topic to reading suggestions. Linked textbooks, websites and datasets retain their own terms. No chapter reproduces a textbook page.
 
+### Reading for the lesson methods and problems
+
+| Topic | Follow the reasoning |
+| --- | --- |
+| Count by mass | Trace a measurement through its units, convert a mass to an amount and reconstruct a formula from composition. [Measurement calculations](https://openstax.org/books/chemistry-2e/pages/1-6-mathematical-treatment-of-measurement-results) · [The mole](https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept) · [Empirical formulas](https://openstax.org/books/chemistry-2e/pages/3-2-determining-empirical-and-molecular-formulas) |
+| Describe an atom | The chlorine lesson uses rounded isotope masses and an illustrative mixture. The electron-removal problem rounds successive ionisation energies to whole electronvolts. [CIAAW chlorine](https://ciaaw.org/chlorine.htm) · [NIST sodium](https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable1.htm) · [NIST magnesium](https://physics.nist.gov/PhysRefData/Handbook/Tables/magnesiumtable1.htm) |
+| Draw a molecule | Track the valence electrons through a Lewis structure. Use formal charge and resonance to compare drawings. [Lewis structures](https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures) · [Formal charge and resonance](https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance) |
+| Check an energy balance | The methane example uses rounded formation enthalpies in kJ/mol near 298 K. Compare the two water phases at the same temperature. [NIST methane](https://webbook.nist.gov/cgi/cbook.cgi?ID=C74828&Mask=1) · [Carbon dioxide](https://webbook.nist.gov/cgi/cbook.cgi?ID=C124389&Mask=1) · [Water vapour](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=1) · [Liquid water](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=2) |
+| Connect changes in composition to a reading | Relate the free energy change to the reaction quotient. Track the acid and base amounts before taking the logarithm of their ratio. [Free energy](https://openstax.org/books/chemistry-2e/pages/16-4-free-energy) · [Buffers](https://openstax.org/books/chemistry-2e/pages/14-6-buffers) |
+| Connect structure to a property | Compare stereochemistry, chain mobility and the spacings of planes in a crystal. [Tetrahedral carbon](https://openstax.org/books/organic-chemistry/pages/5-1-enantiomers-and-the-tetrahedral-carbon) · [Polymer structure](https://openstax.org/books/organic-chemistry/pages/31-7-polymer-structure-and-physical-properties) · [MIT diffraction lecture](https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/pages/crystalline-materials/18-x-ray-diffraction-techniques/) |
+| Test a numerical approximation | Normalise a wave, vary a trial state and compare the error as grid spacing changes. [Wave functions](https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions) · [MIT physical chemistry lecture 24](https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/ef9da1132ff6233d732a1d6115099467_MIT5_61F17_lec24.pdf) · [MIT finite differences](https://math.mit.edu/classes/18.086/2006/am54.pdf) |
+| Evaluate a chemical dataset | Connect a molecular representation to the features used by a fitted model. Choose a test split that matches the intended prediction. [RDKit molecular representations](https://www.rdkit.org/docs/GettingStartedInPython.html) · [Linear models](https://scikit-learn.org/stable/modules/linear_model.html) · [Grouped cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html) |
+
 ### Reading for the case studies
 
 | Follow the calculation | Reference |

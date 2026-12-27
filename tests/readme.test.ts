@@ -51,8 +51,10 @@ test('README links resolve to local files and existing course destinations', () 
       assert.ok(menu.has(path) || validPage(path), link)
       if (path === 'practice' && link.includes('?')) assert.ok(readSet(link.split('?')[1]), link)
       if (path.startsWith('lesson/') && link.includes('?')) {
-        assert.equal(link.split('?')[1], 'case=1')
-        assert.ok(doc.includes(byId.get(path.split('/')[1])!.caseTitle), link)
+        const query = link.split('?')[1]
+        assert.ok(['case=1', 'problem=1'].includes(query), link)
+        const lesson = byId.get(path.split('/')[1])!
+        assert.ok(doc.includes(query === 'case=1' ? lesson.caseTitle : lesson.problemTitle), link)
       }
     }
   }

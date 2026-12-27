@@ -33,9 +33,11 @@ test('the teaching guide reaches all projects and its example links reproduce th
       continue
     }
     if (path.startsWith('lesson/')) {
-      assert.equal(query, 'case=1')
+      assert.ok(['case=1', 'problem=1'].includes(query), path)
       const lesson = byId.get(path.split('/')[1])!
-      assert.ok(guide.includes(lesson.session.investigation.title))
+      const title =
+        query === 'case=1' ? lesson.session.investigation.title : lesson.tutorial.problem.title
+      assert.ok(guide.includes(title))
       continue
     }
     const model = models[path.split('/')[1]]
@@ -61,6 +63,22 @@ test('coating uncertainty and sensor duty-cycle conclusions follow from the actu
   const available = 3.7 * 2 * 0.8
   assert.equal(((available * 60) / joules).toFixed(1), '109.6')
   assert.equal(((available * 60) / (joules - cycle[2][2] + cycle[0][2])).toFixed(1), '158.2')
+})
+
+test('the buffer design exercise distinguishes the full readings from the rounded display', () => {
+  const response = (x: number, dose: number) => 5 + Math.log10((x + dose) / (x - dose))
+  for (const start of [6, 12, 9.02, 9.03]) {
+    const low = response(start, -3)
+    const high = response(start, 3)
+    assert.ok(guide.includes(`| ${start.toFixed(2)} mmol | ${low.toFixed(4)} | ${high.toFixed(4)} |`))
+    assert.equal(low >= 4.7 && high <= 5.3, start === 12 || start === 9.03)
+    if (start === 9.02 || start === 9.03)
+      assert.deepEqual([low.toFixed(2), high.toFixed(2)], ['4.70', '5.30'])
+  }
+  const ratio = 10 ** 0.3
+  const amount = (3 * (ratio + 1)) / (ratio - 1)
+  assert.ok(guide.includes(amount.toFixed(4)))
+  assert.ok(byId.get('buffer')!.tutorial.problem.parts[2][1].includes(amount.toFixed(2)))
 })
 
 test('the numerical methods activity reproduces both estimates and exposes the wrong divisor', () => {

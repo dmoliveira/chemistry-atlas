@@ -18,6 +18,8 @@ npm run dev
 | --- | --- | --- |
 | Lesson | `src/content/<chapter>.ts`, `schema.ts` and `glossary.ts` | Earlier refresher, worked arithmetic, pause before the final step, two independent questions with strategy hints, recall card and linked model |
 | Full session | `src/content/sessions/<chapter>.ts`, `src/content/sessions/types.ts` and `tests/sessions.test.ts` | A unique goal, an explanation, a comparison, a lab prediction, two linked tasks and a question with a worked response |
+| Explanation and problem | `src/content/tutorials/<chapter>.ts`, `src/content/tutorials/types.ts` and `tests/tutorials.test.ts` | A concrete observation, a derivation or method and a three-part problem with a hint and individual worked solutions |
+| Semester problem | `src/content/semesters.ts` and `tests/projects.test.ts` | Connect both chapters with one calculation or decision. Use the first chapter ID as the key. |
 | Reading | `src/content/chapters.ts` and [source notes](docs/sources.md) | Stable public URL, edition, section and original wording |
 | Model | `src/labs/` and `src/content/labs.ts` | Pure equations, units, a known case, limits, keyboard access and small screens |
 | Project | `src/content/projects.ts` and `scripts/notebooks.ts` | Synthetic dataset, four tasks, independent numerical check and extension |
@@ -35,10 +37,13 @@ Use one small branch per learning objective. Explain the assumptions in the text
 
 Start with the lesson ID. Add the session to the matching chapter in `src/content/sessions/` and link it from the lesson. Keep the two quick checks focused on the core idea.
 
+- Link a tutorial from the matching file in `src/content/tutorials/`. Use its concept section to connect the observation to the model. In the method section, show how a student would get from the rule to the result, including units and any approximation.
 - Use the comparison to change one assumption or input. Show the arithmetic in the table or work one row through in the conclusion.
 - Open the linked lab. Check the exact settings, the displayed quantities and what the model leaves out. Describe the observation a student can make before reading the prediction check.
 - Give the first case task a numerical result. Use that result in a decision, a second calculation or a choice. Include a strategy hint and an explanation for each task. Derive every numerical key separately in `tests/sessions.test.ts`.
 - Ask for a written explanation, a test or a design decision. Include a worked response that shows the reasoning. Try the case at phone width, resume halfway through and check the printed questions and spoken units.
+- For the longer problem, put all the necessary data in the setup. Start with a calculation or representation, change one condition, then ask a student to defend a conclusion. Include a hint that gives a starting point and a worked solution for each part.
+- Check the new problem title in search and visit `#/lesson/<id>?problem=1` directly. Try the printed sheet and listen to Method and Problem. The handout and narration give students the questions before they see a worked answer.
 
 ### Design a practice question
 
