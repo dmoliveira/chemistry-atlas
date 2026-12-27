@@ -16,6 +16,11 @@ test('follow a new application, check the graph and solve the question without c
   const graph = section.getByRole('slider')
   await graph.press('ArrowRight')
   await expect(graph).toHaveAttribute('aria-valuenow', '12.5')
+  await expect(graph).toHaveAttribute(
+    'aria-valuetext',
+    /Saturation pressure = 1.4.*Initial vapour pressure = 1.4/,
+  )
+  await expect(section.locator('figcaption')).toContainText('Initial vapour pressure = 1.4')
   await graph.press('Home')
   await expect(graph).toHaveAttribute('aria-valuenow', '0')
   await section.getByText('Try a new situation').press('Enter')
@@ -84,4 +89,16 @@ test('retry a symmetry question, then follow the next study in its chapter', asy
   await expect(section.getByText('Try a new situation')).toBeVisible()
   const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), storageKey)
   expect(saved.further).toEqual(['box'])
+})
+
+test('compare two rate laws at the same time with the keyboard probe', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 820 })
+  await page.goto('./#/lesson/halflife?further=1')
+  const graph = page.locator('#further').getByRole('slider')
+  await expect(graph).toHaveAttribute('aria-valuetext', /Second order = 0.3333.*First order = 0.25/)
+  await graph.press('End')
+  await expect(graph).toHaveAttribute('aria-valuenow', '60')
+  await expect(graph).toHaveAttribute('aria-valuetext', /Second order = 0.1429.*First order = 0.01563/)
+  await graph.press('Home')
+  await expect(graph).toHaveAttribute('aria-valuetext', /Second order = 1.*First order = 1/)
 })

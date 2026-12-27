@@ -20,7 +20,7 @@ export const further = {
       y: 'Water vapour pressure (kPa)',
       series: [
         sample('Saturation pressure', 0, 29, saturation, 58),
-        sample('Initial vapour pressure', 0, 29, () => 1.4, 1),
+        sample('Initial vapour pressure', 0, 29, () => 1.4, 58),
       ],
       mark: [12, saturation(12)],
       zero: true,

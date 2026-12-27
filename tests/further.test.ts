@@ -127,6 +127,11 @@ test('each chapter has a graph with ordered, finite samples and a valid starting
       assert.ok(x && y && series.length, chapter.id)
       for (const line of series) {
         assert.ok(line.name && line.points.length > 1, chapter.id)
+        assert.deepEqual(
+          line.points.map(([t]) => t),
+          series[0].points.map(([t]) => t),
+          chapter.id,
+        )
         for (const [i, point] of line.points.entries()) {
           assert.ok(point.every(Number.isFinite), chapter.id)
           if (i) assert.ok(point[0] > line.points[i - 1][0], chapter.id)

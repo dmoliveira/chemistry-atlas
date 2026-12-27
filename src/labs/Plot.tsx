@@ -42,8 +42,23 @@ export function Plot({ chart }: { chart: Chart }) {
   function move(target: number) {
     select(pts.reduce((best, p, i) => (nearest(p, target) < nearest(pts[best], target) ? i : best), 0))
   }
+  // Compare only values measured at the probe's x. A separate set of dots
+  // can represent observations with different sampling positions.
+  const readings = marker
+    ? chart.series.flatMap(({ name, points, dots }, i) => {
+        if (dots) return []
+        const point = i === 0 ? marker : points.find(([x]) => x === marker[0])
+        return point ? [{ name, value: point[1], colour: colours[i] }] : []
+      })
+    : []
   const guide = marker
-    ? chart.x + ' = ' + fmt(marker[0]) + '  ·  ' + chart.y + ' = ' + fmt(marker[1])
+    ? chart.x +
+      ' = ' +
+      fmt(marker[0]) +
+      '  ·  ' +
+      (readings.length > 1
+        ? readings.map(({ name, value }) => name + ' = ' + fmt(value)).join('  ·  ')
+        : chart.y + ' = ' + fmt(marker[1]))
     : 'Move over the graph to read a value.'
   return (
     <figure className="plot">
@@ -75,7 +90,7 @@ export function Plot({ chart }: { chart: Chart }) {
         viewBox={'0 0 ' + w + ' ' + height}
         tabIndex={0}
         role="slider"
-        aria-label={chart.series[0].name + ' graph probe. Arrow keys move along the first curve.'}
+        aria-label={chart.y + ' by ' + chart.x + '. Arrow keys move along the first curve.'}
         aria-valuemin={xmin}
         aria-valuemax={xmax}
         aria-valuenow={marker?.[0] ?? xmin}
@@ -198,15 +213,18 @@ export function Plot({ chart }: { chart: Chart }) {
               stroke="#182a3a"
               strokeDasharray="4 4"
             />
-            {marker[1] <= max && marker[1] >= min && (
-              <circle
-                cx={X(marker[0])}
-                cy={Y(marker[1])}
-                r={6}
-                strokeWidth="2"
-                fill="var(--ink)"
-                stroke="white"
-              />
+            {readings.map(({ name, value, colour }) =>
+              value <= max && value >= min ? (
+                <circle
+                  key={name}
+                  cx={X(marker[0])}
+                  cy={Y(value)}
+                  r={6}
+                  strokeWidth="2"
+                  fill={readings.length > 1 ? colour : 'var(--ink)'}
+                  stroke="white"
+                />
+              ) : null,
             )}
           </g>
         )}
