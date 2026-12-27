@@ -297,10 +297,11 @@ export function lessonScript(l: Reading) {
       ...l.idea.split('\n\n'),
       s.heading,
       ...s.explanation,
-      ...(tutorial ? [tutorial.concept.heading, ...tutorial.concept.paragraphs] : []),
+      tutorial.concept.heading,
+      ...tutorial.concept.paragraphs,
     ],
     ['The rule in words. ' + inWords[l.id]],
-    tutorial ? [tutorial.method.heading, ...tutorial.method.paragraphs] : [],
+    [tutorial.method.heading, ...tutorial.method.paragraphs],
     ['Worked example.', ...l.worked],
     [
       comparison.title + '.',
@@ -318,13 +319,11 @@ export function lessonScript(l: Reading) {
       ...s.investigation.steps.map(({ q }) => q.prompt),
       s.investigation.reflection,
     ],
-    tutorial
-      ? [
-          tutorial.problem.title + '.',
-          tutorial.problem.setup,
-          ...tutorial.problem.parts.map(([question]) => question),
-        ]
-      : [],
+    [
+      tutorial.problem.title + '.',
+      tutorial.problem.setup,
+      ...tutorial.problem.parts.map(([question]) => question),
+    ],
     ['In engineering and computing. ' + l.connection],
   ]
   return paragraphs.flatMap((parts, section) =>

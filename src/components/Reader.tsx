@@ -203,7 +203,7 @@ export default function Reader({ id }: { id: string }) {
               <Share print />
             </div>
           </header>
-          <LessonGuide goal={session.goal} tutorial={!!l.tutorial} />
+          <LessonGuide goal={session.goal} />
           {revisit && (
             <div className="brush-up">
               <Compass size={17} />
@@ -218,7 +218,7 @@ export default function Reader({ id }: { id: string }) {
               <p key={p}>{p}</p>
             ))}
             <Explanation passage={{ heading: session.heading, paragraphs: session.explanation }} />
-            {l.tutorial && <Explanation passage={l.tutorial.concept} />}
+            <Explanation passage={l.tutorial.concept} />
             <div className="formula">
               {l.rule}
               <details className="rule-words">
@@ -227,7 +227,7 @@ export default function Reader({ id }: { id: string }) {
               </details>
               <MathsHelp id={l.id} />
             </div>
-            {l.tutorial && <Explanation passage={l.tutorial.method} id="method" />}
+            <Explanation passage={l.tutorial.method} id="method" />
             <Example lesson={l} />
             <Comparison example={session.comparison} />
             <div className="aside-note">
@@ -264,7 +264,7 @@ export default function Reader({ id }: { id: string }) {
             <CheckSummary lesson={l} />
           </section>
           <Investigation id={l.id} study={session.investigation} />
-          {l.tutorial && <Problem exercise={l.tutorial.problem} onWrite={() => jumpTo('note-' + key)} />}
+          <Problem exercise={l.tutorial.problem} onWrite={() => jumpTo('note-' + key)} />
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">
             <button

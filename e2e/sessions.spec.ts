@@ -71,14 +71,22 @@ test('use a lesson experiment, resume the second task and print a blank case she
   await expect(page.getByText('1 / 96 solved')).toBeVisible()
 })
 
-test('every case can be solved on a narrow screen and its reflection opened', async ({ context }) => {
-  test.setTimeout(240_000)
+test('every lesson opens its problem and supports the full case on a narrow screen', async ({
+  context,
+}) => {
+  test.setTimeout(300_000)
   for (let start = 0; start < lessons.length; start += 24) {
     const page = await context.newPage()
     await page.setViewportSize({ width: 320, height: 800 })
     await page.emulateMedia({ reducedMotion: 'reduce' })
-    for (const { id, session } of lessons.slice(start, start + 24)) {
+    for (const { id, session, tutorial } of lessons.slice(start, start + 24)) {
       await page.goto('./#/lesson/' + id + '?case=1')
+      const problem = page.locator('.study-problem')
+      await expect(problem.locator('h2')).toHaveText(tutorial.problem.title)
+      await expect(page.locator('#method h2')).toHaveText(tutorial.method.heading)
+      await expect(problem.locator('ol > li')).toHaveCount(3)
+      await problem.getByText('Solution for part 3').click()
+      await expect(problem.getByText(tutorial.problem.parts[2][1])).toBeVisible()
       const section = page.locator('.lesson-case')
       const study = session.investigation
       await expect(section.locator('h2')).toHaveText(study.title)
@@ -117,7 +125,7 @@ test('read a method, work through a longer problem, save a note and print the qu
 }) => {
   await page.setViewportSize({ width: 320, height: 780 })
   const lesson = byId.get('density')!
-  const { concept, method, problem } = lesson.tutorial!
+  const { concept, method, problem } = lesson.tutorial
   await page.goto('./#/lesson/density')
   await expect(page.getByRole('heading', { name: concept.heading })).toBeVisible()
   const guide = page.getByRole('navigation', { name: 'Jump within the lesson' })

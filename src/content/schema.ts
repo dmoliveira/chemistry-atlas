@@ -12,7 +12,7 @@ export type Lesson = {
   id: string
   title: string
   session: Session
-  tutorial?: Tutorial
+  tutorial: Tutorial
   ask: string
   idea: string
   rule: string

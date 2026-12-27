@@ -7,9 +7,7 @@ test('each lesson develops a concept, walks through a method and poses a new pro
   const headings = new Set<string>()
   const prompts = new Set<string>()
   for (const lesson of lessons) {
-    const tutorial = lesson.tutorial
-    if (!tutorial) continue
-    const { concept, method, problem } = tutorial
+    const { concept, method, problem } = lesson.tutorial
     assert.equal(byId.get(lesson.id)?.problemTitle, problem.title)
     for (const passage of [concept, method]) {
       assert.ok(passage.heading && !headings.has(passage.heading), lesson.id)
@@ -26,4 +24,5 @@ test('each lesson develops a concept, walks through a method and poses a new pro
       prompts.add(question)
     }
   }
+  assert.equal(prompts.size, lessons.length * 3)
 })
