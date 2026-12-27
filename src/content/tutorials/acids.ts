@@ -134,8 +134,8 @@ export const tutorials = {
     method: {
       heading: 'Derive the buffer equation from the equilibrium ratio',
       paragraphs: [
-        'Use the dilute model for HA in water. The dissociation constant equals the hydronium concentration times the base concentration divided by the acid concentration, using numerical values relative to one mole per litre. Solve for hydronium by multiplying the constant by acid divided by base.',
-        'Taking the negative base-ten logarithm converts the product into a sum. The negative logarithm of the dissociation constant is pKₐ. The negative logarithm of acid divided by base equals the positive logarithm of base divided by acid. This gives the familiar pH expression.',
+        'Use the dilute model for HA in water. Each bracket gives a concentration relative to one mole per litre. The equilibrium relation is Kₐ ≈ [H₃O⁺] × [A⁻] / [HA]. Multiply both sides by [HA] / [A⁻] to isolate hydronium. This gives [H₃O⁺] ≈ Kₐ × [HA] / [A⁻].',
+        'Take the negative base-ten logarithm of both sides. The product becomes a sum. The first term is −log₁₀ Kₐ, which is pKₐ. The second term is −log₁₀([HA] / [A⁻]). Reversing the ratio reverses the sign of its logarithm. This leaves pH ≈ pKₐ + log₁₀([A⁻] / [HA]).',
         'Suppose pKₐ is 5.00 and the buffer contains 8 mmol of acid and 12 mmol of base. Both share the same volume. The volume factors cancel in the ratio, giving 12 / 8 = 1.5. The starting pH is 5.00 + log₁₀ 1.5 ≈ 5.18.',
         'Now add 4 mmol of strong acid in the model. The base falls to 8 mmol and the acid rises to 12 mmol. The ratio becomes 8 / 12. The logarithm changes sign because the new ratio is the reciprocal of the old one. The pH becomes about 4.82. The two values lie equally far from pKₐ.',
       ],
@@ -156,7 +156,7 @@ export const tutorials = {
         ],
         [
           'How much of each partner would an initially balanced buffer need at minimum?',
-          'Let each starting amount be x mmol. The largest permitted ratio is ten raised to 0.30, about 1.995. Set (x + 3) / (x − 3) equal to that ratio. Solving gives x ≈ 9.03 mmol. The acid addition gives the reciprocal ratio and the same limit. In practice, choose a margin for uncertainty.',
+          'Let each starting amount be x mmol. Call the largest permitted ratio r. It is ten raised to 0.30, about 1.995. For added base, set (x + 3) / (x − 3) = r. Multiply through by x − 3 and collect the terms in x. This gives x(r − 1) = 3(r + 1), so x ≈ 9.03 mmol. Added acid gives the reciprocal ratio and the same limit. In practice, choose a margin for uncertainty.',
         ],
       ],
     },

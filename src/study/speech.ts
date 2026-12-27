@@ -84,6 +84,8 @@ const terms: Record<string, string> = {
   'NH₃': 'N H three',
   'NH₄⁺': 'ammonium ion',
   '[H₃O⁺]': 'hydronium concentration',
+  '[A⁻]': 'conjugate base concentration',
+  '[HA]': 'weak acid concentration',
   '[A]': 'the concentration of A',
   '[B]': 'the concentration of B',
   'H₃O⁺': 'H three O plus',

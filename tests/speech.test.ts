@@ -10,6 +10,10 @@ test('spoken notation distinguishes powers, charges, stoichiometry, orbitals and
   assert.equal(spoken('cm², cm³ and s⁻¹'), 'square centimetres, cubic centimetres and per second')
   assert.equal(spoken('4Fe + 3O₂ → 2Fe₂O₃'), '4 iron plus 3 O two yields 2 F E two O three')
   assert.equal(spoken('Cu²⁺'), 'copper ion with charge plus two')
+  assert.equal(
+    spoken('[H₃O⁺] ≈ Kₐ × [HA] / [A⁻]'),
+    'hydronium concentration is approximately K a times weak acid concentration divided by conjugate base concentration',
+  )
   assert.equal(spoken('a(Zn²⁺) = 1.0'), 'the zinc ion activity equals 1.0')
   assert.equal(spoken('Cu²⁺/Cu'), 'the copper ion and copper metal pair')
   assert.equal(spoken('2.30 g/cm³'), '2.30 grams per cubic centimetre')

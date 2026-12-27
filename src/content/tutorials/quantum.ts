@@ -156,7 +156,7 @@ export const tutorials = {
         ],
         [
           'Estimate the next error if this trend continues. What should you check before relying on that estimate?',
-          'A further halving of the spacing would suggest an error near 0.032. Test it with fifteen interior points and compare the trend. Also check the states that matter for your calculation. Higher states have shorter wavelengths and can require substantially finer grids.',
+          'A further halving of the spacing suggests an error near 0.1262 / 4 ≈ 0.032. Test that estimate with fifteen interior points. The value is 256 × (2 − 2 cos(π / 16)) ≈ 9.8379, giving an error of about 0.0317. The estimate fits the lowest state. Higher states have shorter wavelengths and can require substantially finer grids.',
         ],
       ],
     },
