@@ -1,9 +1,11 @@
+import { tutorials } from './tutorials/cells.ts'
 import { sessions } from './sessions/cells.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const cells: Lesson[] = [
   {
     id: 'galvanic',
     session: sessions.galvanic,
+    tutorial: tutorials.galvanic,
     title: 'Following a galvanic cell',
     ask: 'If electrons travel along a wire, what completes the path through the liquid?',
     idea: 'A galvanic cell separates a favourable redox reaction into two connected half-cells. Oxidation releases electrons at the anode. Reduction consumes them at the cathode. In a discharging galvanic cell the anode is the negative terminal. Electrons move through the external circuit towards the cathode. Conventional current points the other way in that wire.\n\nIons move through the electrolyte and a permeable separator or salt bridge. Their motion limits charge buildup in the half-cells. If the ionic path is broken, the cell cannot sustain a steady external current.',
@@ -45,6 +47,7 @@ export const cells: Lesson[] = [
   {
     id: 'voltage',
     session: sessions.voltage,
+    tutorial: tutorials.voltage,
     title: 'Standard cell potentials',
     ask: 'How can two half-cell tables predict a voltage?',
     idea: 'Standard electrode potentials compare reduction tendencies against a common reference. Use the tabulated reduction potential of the cathode and subtract that of the anode. This accounts for reversing the anode reaction. The resulting cell potential refers to the reaction as written at standard activities.\n\nVoltage is energy per charge. Scaling the reaction multiplies both the energy change and the charge transferred, leaving the potential unchanged. A positive cell potential corresponds to a negative reaction Gibbs energy under the same conditions.',
@@ -87,6 +90,7 @@ export const cells: Lesson[] = [
   {
     id: 'nernst',
     session: sessions.nernst,
+    tutorial: tutorials.nernst,
     title: 'Voltage away from standard conditions',
     ask: 'Why can a cell voltage change before the reactants are used up?',
     idea: 'The Nernst equation links the reversible potential to the current reaction quotient. Use activities for dissolved species and gas fugacities relative to standard conditions. In dilute classroom examples, use numerical molar concentrations for dissolved ions and unit activity for pure solids.\n\nThe logarithm makes the potential sensitive to ratios over many orders of magnitude. At Q = K the net driving force and cell potential vanish for the overall reaction. Under load, resistance and kinetic losses can lower the delivered voltage further.',
@@ -123,6 +127,7 @@ export const cells: Lesson[] = [
   {
     id: 'faraday',
     session: sessions.faraday,
+    tutorial: tutorials.faraday,
     title: 'Converting current to material',
     ask: 'What mass change corresponds to a recorded current trace?',
     idea: 'Current is charge per time. Integrate a current trace to find total charge. One mole of electrons carries a charge magnitude F ≈ 96,485 C/mol. Divide charge by F to count electrons in moles, then apply the electron stoichiometry.\n\nIf only part of the current drives the reaction of interest, multiply by its current efficiency. In a real experiment the efficiency is a measured parameter. It cannot be inferred from current alone.',
@@ -165,6 +170,7 @@ export const cells: Lesson[] = [
   {
     id: 'capacity',
     session: sessions.capacity,
+    tutorial: tutorials.capacity,
     title: 'Charge, energy & runtime',
     ask: 'Can you compare two battery packs from their milliamp-hour labels alone?',
     idea: 'Ampere-hours measure charge. Multiplying charge by a representative voltage gives an energy estimate. A watt-hour is 3,600 joules. When voltage changes appreciably, integrate voltage times current over time. A nominal rating does not guarantee a particular runtime.\n\nA load consumes power. Divide usable energy by average load power to estimate time. State assumptions about conversion losses, capacity under load and cutoff. Real capacity changes with temperature, discharge rate and age.',
@@ -206,6 +212,7 @@ export const cells: Lesson[] = [
   {
     id: 'corrosion',
     session: sessions.corrosion,
+    tutorial: tutorials.corrosion,
     title: 'Corrosion as a local circuit',
     ask: 'How can a sheet of metal support a cell without an external wire?',
     idea: 'Different regions of an electronically conducting surface can act as local anodes and cathodes. A thin conducting film of water can link them ionically. At anodic sites metal atoms become ions. Dissolved oxygen can be reduced at other sites. Deposits and oxygen gradients can make damage highly localised.\n\nThermodynamics identifies possible reactions. Actual rates depend on transport, surface films, geometry and kinetics. A thin adherent oxide can limit further reaction, while a porous layer may offer little protection.',
