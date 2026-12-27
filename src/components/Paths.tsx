@@ -1,10 +1,12 @@
 import { planProgress } from '../study/itinerary'
 import { ArrowRight, ChevronDown, ClipboardCheck, Video } from 'lucide-react'
 import { plans } from '../content/plans'
+import { synthesis } from '../content/semesters'
 import { byId, serial } from '../content/catalogue'
 import { projectTitles } from '../content/projectTitles'
 import { useStudy } from '../study/Study'
 import { Crumbs, LessonLink, Meter, Share } from './Common'
+import { Problem } from './Problem'
 import './paths.css'
 export default function Paths({ id }: { id?: string }) {
   const { data, update, notify } = useStudy()
@@ -90,6 +92,7 @@ export default function Paths({ id }: { id?: string }) {
           {plan.blocks.map((b, i) => {
             const complete = b.ids.filter((l) => data.done.includes(l)).length
             const chapter = byId.get(b.ids[0])!.chapter
+            const problem = four && synthesis[b.projects[0]]
             return (
               <section key={b.title}>
                 <span className="label">
@@ -125,6 +128,17 @@ export default function Paths({ id }: { id?: string }) {
                     <ArrowRight size={17} />
                   </a>
                 ))}
+                {problem && (
+                  <details className="semester-problem">
+                    <summary>
+                      <ChevronDown size={17} />
+                      <span>Semester problem · {problem.title}</span>
+                    </summary>
+                    <div className="study-problem">
+                      <Problem exercise={problem} />
+                    </div>
+                  </details>
+                )}
               </section>
             )
           })}
@@ -137,6 +151,7 @@ export default function Paths({ id }: { id?: string }) {
               <li>Compare both examples. Reconstruct one calculation from memory.</li>
               <li>Test your prediction in the lab and record a result.</li>
               <li>Try the two checks. Use your results to work through the case.</li>
+              <li>Try the longer problem. Check your reasoning one part at a time.</li>
               <li>Explain the outcome, mark the lesson complete and return for recall.</li>
             </ol>
             <a href="#/review" className="text-link">

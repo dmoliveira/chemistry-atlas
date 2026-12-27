@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test'
+import { synthesis } from '../src/content/semesters'
 
 test('plan order survives a reload, crosses chapter boundaries and can be left without losing work', async ({
   page,
@@ -57,4 +58,31 @@ test('plan projects follow the correct lesson and return to the next block', asy
   )
   await page.goto('./#/paths')
   await expect(page.locator('.plan-cover')).toContainText('1 of 2 projects done')
+})
+
+test('work through the problems that connect each pair of chapters', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto('./#/paths/four-years')
+  const problems = page.locator('.semester-problem')
+  await expect(problems).toHaveCount(8)
+  for (const [i, problem] of Object.values(synthesis).entries()) {
+    const term = problems.nth(i)
+    const toggle = term.locator(':scope > summary')
+    await expect(toggle).toContainText(problem.title)
+    await toggle.press('Enter')
+    await expect(term.getByText(problem.setup)).toBeVisible()
+    await term.getByText('Get a hint').click()
+    await expect(term.getByText(problem.hint)).toBeVisible()
+    for (const [j, [question, solution]] of problem.parts.entries()) {
+      await expect(term.getByText(question)).toBeVisible()
+      await expect(term.getByText(solution)).toBeHidden()
+      await term.getByText('Solution for part ' + (j + 1)).click()
+      await expect(term.getByText(solution)).toBeVisible()
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), problem.title).toBe(320)
+    await toggle.click()
+  }
+  await page.goto('./#/paths/semester')
+  await expect(page.locator('.plan-cover h2')).toHaveText('Chemistry for a first design course')
+  await expect(problems).toHaveCount(0)
 })

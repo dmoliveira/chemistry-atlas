@@ -224,11 +224,19 @@ function About() {
             visit any chapter at any time.
           </p>
           <p>
-            Pause at the last step of a worked example. Predict the answer and check the units before
-            revealing it. Open <a href="#/maths">Maths help</a> beside a rule when the calculation is
-            unfamiliar. Compare the examples and try an experiment. Use the two quick checks to prepare
-            for the case study, then explain the outcome in your own words. Select Lesson cases in{' '}
+            Read the explanation and use <strong>Method</strong> to see how the calculation works. Open{' '}
+            <a href="#/maths">Maths help</a> beside a rule when you need a refresher. Pause at the last
+            step of the worked example. Predict the answer and check the units before revealing it.
+          </p>
+          <p>
+            Compare the examples and try an experiment. Use the two quick checks to prepare for the case
+            study, then explain the outcome in your own words. Select Lesson cases in{' '}
             <a href="#/progress">My progress</a> to pick up an unfinished case or start the next one.
+          </p>
+          <p>
+            Try the three-part <strong>Problem</strong> on paper. Open a hint if you need a starting
+            point. Check each part against a worked solution and record any corrections in your notes. You
+            can also search for a problem by name.
           </p>
           <p>
             In a <a href="#/workshops">workshop</a>, commit to a prediction, change one variable and apply
@@ -238,9 +246,11 @@ function About() {
           </p>
           <p>
             Each chapter ends with an investigation using small, illustrative data. In each{' '}
-            <a href="#/projects">project</a>, try repairing a calculation and testing it on new inputs.
-            The four-year plan is a suggested pace for self-study alongside another course. The atlas does
-            not award credit or certify laboratory skills.
+            <a href="#/projects">project</a>, try repairing a calculation and testing it on new inputs. In
+            the <a href="#/paths/four-years">four-year plan</a>, each semester has a problem that connects
+            its two chapters. Use it to prepare for a project or to revise both topics. The plan suggests
+            a pace for self-study alongside another course. The atlas does not award credit or certify
+            laboratory skills.
           </p>
           <h2>Where your work goes</h2>
           <p>

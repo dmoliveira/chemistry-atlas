@@ -20,6 +20,7 @@ import {
   Circle,
   Compass,
   Lightbulb,
+  NotebookPen,
   RotateCcw,
 } from 'lucide-react'
 import type { Reading } from '../content/course'
@@ -264,7 +265,13 @@ export default function Reader({ id }: { id: string }) {
             <CheckSummary lesson={l} />
           </section>
           <Investigation id={l.id} study={session.investigation} />
-          <Problem exercise={l.tutorial.problem} onWrite={() => jumpTo('note-' + key)} />
+          <section className="study-problem" id="problem" tabIndex={-1}>
+            <h2>{l.tutorial.problem.title}</h2>
+            <Problem exercise={l.tutorial.problem} />
+            <button className="text-link" onClick={() => jumpTo('note-' + key)}>
+              <NotebookPen size={16} /> Write in my notes
+            </button>
+          </section>
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">
             <button

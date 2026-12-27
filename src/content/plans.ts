@@ -47,7 +47,7 @@ export const plans: Plan[] = [
     label: 'Four years',
     title: 'Eight semesters of chemistry',
     description:
-      'A self-paced companion to a computing or engineering degree. Each semester pairs two chapters with two investigations. Use one lesson per week for twelve weeks and reserve two weeks to test, revise and present your work.',
+      'A self-paced companion to a computing or engineering degree. Study one lesson a week for twelve weeks. Each semester connects two chapters through a problem and two projects. Reserve two weeks to test, revise and present your work.',
     blocks: sessions.map(([title, goal], i) => {
       const chapters = course.slice(i * 2, i * 2 + 2)
       return {

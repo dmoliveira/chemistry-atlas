@@ -60,6 +60,7 @@ test('CSV quotes text cells, neutralises formulas, and keeps negative measuremen
 })
 test('the eight-semester plan spans every lesson and project once, with valid shorter routes', async () => {
   const { plans } = await import('../src/content/plans')
+  const { synthesis } = await import('../src/content/semesters')
   const { byId, course } = await import('../src/content/course')
   for (const plan of plans) {
     const ids = plan.blocks.flatMap((b) => b.ids)
@@ -69,6 +70,20 @@ test('the eight-semester plan spans every lesson and project once, with valid sh
     assert.ok(briefs.every((id) => course.some((c) => c.id === id)))
     if (plan.id === 'four-years') {
       assert.equal(plan.blocks.length, 8)
+      assert.deepEqual(
+        Object.keys(synthesis),
+        plan.blocks.map((b) => b.projects[0]),
+      )
+      for (const block of plan.blocks) {
+        const problem = synthesis[block.projects[0]]
+        assert.ok(problem.title && problem.setup && problem.hint, block.title)
+        assert.equal(problem.parts.length, 3)
+        assert.ok(
+          problem.parts.every(([q, answer]) => q && answer),
+          problem.title,
+        )
+        assert.deepEqual([...new Set(block.ids.map((id) => byId.get(id)!.chapter.id))], block.projects)
+      }
       assert.deepEqual(ids, [...byId.keys()])
       assert.deepEqual(
         briefs,

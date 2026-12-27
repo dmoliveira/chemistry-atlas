@@ -43,7 +43,7 @@
   font-size: clamp(1.8rem, 2.5vw, 2.35rem);
   margin: 14px 0 10px;
 }
-.plan-blocks summary,
+.plan-blocks > section > details > summary,
 .brief-link,
 .plan-chapters {
   display: flex;
@@ -60,7 +60,7 @@
 .plan-chapters a {
   text-decoration: underline;
 }
-.plan-blocks summary {
+.plan-blocks > section > details > summary {
   padding: 12px 15px;
   cursor: pointer;
   color: var(--ink);
@@ -68,14 +68,25 @@
   background: var(--soft);
   font-weight: 590;
 }
-.plan-blocks details {
+.plan-blocks > section > details {
   margin: 20px 0 8px;
 }
-.plan-blocks summary::-webkit-details-marker {
+.plan-blocks > section > details > summary::-webkit-details-marker {
   display: none;
 }
-.plan-blocks details:not([open]) summary svg {
+.plan-blocks > section > details:not([open]) > summary svg {
   transform: rotate(-90deg);
+}
+.plan-blocks .semester-problem > summary {
+  background: #e0ece5;
+  color: var(--green);
+  line-height: 1.45;
+}
+.semester-problem > summary svg {
+  flex-shrink: 0;
+}
+.semester-problem .study-problem {
+  margin: 10px 0 0;
 }
 .brief-link {
   padding: 12px 14px;

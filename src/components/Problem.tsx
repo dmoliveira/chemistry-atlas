@@ -1,15 +1,9 @@
-import { NotebookPen } from 'lucide-react'
 import type { Problem as Exercise } from '../content/tutorials/types'
 import './problem.css'
 
-export function Problem({ exercise, onWrite }: { exercise: Exercise; onWrite?: () => void }) {
+export function Problem({ exercise }: { exercise: Exercise }) {
   return (
-    <section
-      className="study-problem"
-      id={onWrite ? 'problem' : undefined}
-      tabIndex={onWrite ? -1 : undefined}
-    >
-      <h2>{exercise.title}</h2>
+    <>
       <p>{exercise.setup}</p>
       <details className="starting-point">
         <summary>Get a hint</summary>
@@ -26,11 +20,6 @@ export function Problem({ exercise, onWrite }: { exercise: Exercise; onWrite?: (
           </li>
         ))}
       </ol>
-      {onWrite && (
-        <button className="text-link" onClick={onWrite}>
-          <NotebookPen size={16} /> Write in my notes
-        </button>
-      )}
-    </section>
+    </>
   )
 }
