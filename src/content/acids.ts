@@ -1,9 +1,11 @@
+import { tutorials } from './tutorials/acids.ts'
 import { sessions } from './sessions/acids.ts'
 import { type Lesson, choice, number } from './schema.ts'
 export const acids: Lesson[] = [
   {
     id: 'protons',
     session: sessions.protons,
+    tutorial: tutorials.protons,
     title: 'Acids, bases & conjugate pairs',
     ask: 'How can the same water molecule play either role in a proton transfer?',
     idea: 'In the Brønsted–Lowry model an acid donates a proton and a base accepts one. What remains after an acid donates is its conjugate base. Adding a proton to a base produces its conjugate acid. Conjugate partners differ by one H⁺, so both atom count and charge change.\n\nWater can accept a proton to become hydronium, H₃O⁺, or donate one to become hydroxide, OH⁻. The other participant helps determine which role dominates. In aqueous equations H⁺ often abbreviates the hydrated proton.',
@@ -42,6 +44,7 @@ export const acids: Lesson[] = [
   {
     id: 'ph',
     session: sessions.ph,
+    tutorial: tutorials.ph,
     title: 'Reading the pH scale',
     ask: 'What does a two-unit drop in pH actually measure?',
     idea: 'The pH is the negative base-ten logarithm of hydrogen ion activity. Activity is dimensionless. For a dilute ideal solution, use the numerical hydronium concentration in mol/L as an approximation. A lower pH corresponds to greater hydrogen ion activity.\n\nA base-ten logarithm answers a question. What power of ten gives this value? For 0.001 the exponent is minus three. The leading minus sign in the pH definition changes that to positive three. Moving down one pH unit multiplies activity by ten. Moving down two units multiplies it by a hundred.\n\nAt 25 °C the water ion product Kw is about 10⁻¹⁴. This gives pH + pOH ≈ 14. Neutrality means equal activities of hydronium and hydroxide in the usual model. Its pH changes with temperature. Concentrated solutions need activity corrections.',
@@ -81,6 +84,7 @@ export const acids: Lesson[] = [
   {
     id: 'strength',
     session: sessions.strength,
+    tutorial: tutorials.strength,
     title: 'Strength versus concentration',
     ask: 'Can a weak acid produce a lower pH than a much more dilute strong acid?',
     idea: 'Acid strength describes the position of a proton-transfer equilibrium in a particular solvent. A strong acid transfers its proton nearly completely in dilute water. A weak acid reaches equilibrium with an appreciable amount of unreacted acid. Concentration describes how much was introduced per volume. These are independent ideas.\n\nFor weak HA at initial concentration C, set x equal to the concentration dissociated. Ignoring background ions and approximating activities with concentrations gives Kₐ ≈ x²/(C−x) using molar numerical values. Check that x is small relative to C before dropping it from the denominator.',
@@ -124,6 +128,7 @@ export const acids: Lesson[] = [
   {
     id: 'buffer',
     session: sessions.buffer,
+    tutorial: tutorials.buffer,
     title: 'Buffers & logarithmic ratios',
     ask: 'Why can two solutions have the same pH but respond differently to added acid?',
     idea: 'A buffer contains appreciable amounts of a weak acid and its conjugate base. Added strong acid consumes some conjugate base. Added strong base consumes some weak acid. The ratio of the two components changes gradually while both inventories remain large compared with the addition.\n\nThe Henderson–Hasselbalch relationship follows from the acid equilibrium. In dilute buffer calculations use concentration ratios, or mole ratios in a common final volume. Apply neutralisation first. When a component runs out the simple buffer estimate fails.',
@@ -167,6 +172,7 @@ export const acids: Lesson[] = [
   {
     id: 'titration',
     session: sessions.titration,
+    tutorial: tutorials.titration,
     title: 'A titration in three regions',
     ask: 'Why can one small step in added volume create a large jump in pH?',
     idea: 'In a strong monoprotic acid and strong base model, each hydroxide consumes one hydronium. Before equivalence the excess acid determines pH. At equivalence, ideal spectator ions leave water to set the pH. Beyond equivalence use the excess base to calculate pOH. Include the total mixed volume in both outer regions.\n\nAn indicator endpoint is an observed colour change. An equivalence point is a stoichiometric condition. They can differ. Weak acid titrations have additional equilibria and can reach equivalence above pH seven at 25 °C.',
@@ -208,6 +214,7 @@ export const acids: Lesson[] = [
   {
     id: 'solubility-product',
     session: sessions['solubility-product'],
+    tutorial: tutorials['solubility-product'],
     title: 'Predicting precipitation',
     ask: 'Will a clear solution stay clear when a second dissolved salt is present?',
     idea: 'A sparingly soluble solid in contact with a saturated solution establishes a dissolution equilibrium. Its solubility product Kₛₚ contains the dissolved ion activities raised to stoichiometric powers. Use the current ion product Q to test for supersaturation.\n\nIf Q exceeds Kₛₚ, precipitation is thermodynamically favoured. Forming the first stable solid cluster can still take time. If Q is smaller, more of an available solid can dissolve. A common ion can lower the equilibrium amount that dissolves.',
