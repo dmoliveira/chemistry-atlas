@@ -19,6 +19,7 @@ npm run dev
 | Lesson | `src/content/<chapter>.ts`, `schema.ts` and `glossary.ts` | Earlier refresher, worked arithmetic, pause before the final step, two independent questions with strategy hints, recall card and linked model |
 | Full session | `src/content/sessions/<chapter>.ts`, `src/content/sessions/types.ts` and `tests/sessions.test.ts` | A unique goal, an explanation, a comparison, a lab prediction, two linked tasks and a question with a worked response |
 | Explanation and problem | `src/content/tutorials/<chapter>.ts`, `src/content/tutorials/types.ts` and `tests/tutorials.test.ts` | A concrete observation, a derivation or method and a three-part problem with a hint and individual worked solutions |
+| Further study | `src/content/further/<chapter>.ts`, `src/content/further/types.ts` and `tests/further.test.ts` | An application with a worked example, a changed condition, a hint, an independently checked answer and feedback |
 | Semester problem | `src/content/semesters.ts` and `tests/projects.test.ts` | Connect both chapters with one calculation or decision. Use the first chapter ID as the key. |
 | Reading | `src/content/chapters.ts` and [source notes](docs/sources.md) | Stable public URL, edition, section and original wording |
 | Model | `src/labs/` and `src/content/labs.ts` | Pure equations, units, a known case, limits, keyboard access and small screens |
@@ -44,6 +45,14 @@ Start with the lesson ID. Add the session to the matching chapter in `src/conten
 - Ask for a written explanation, a test or a design decision. Include a worked response that shows the reasoning. Try the case at phone width, resume halfway through and check the printed questions and spoken units.
 - For the longer problem, put all the necessary data in the setup. Start with a calculation or representation, change one condition, then ask a student to defend a conclusion. Include a hint that gives a starting point and a worked solution for each part.
 - Check the new problem title in search and visit `#/lesson/<id>?problem=1` directly. Try the printed sheet and listen to Method and Problem. The handout and narration give students the questions before they see a worked answer.
+
+### Extend a lesson
+
+Give the learner a reason to reuse an earlier idea. For example, the rate lesson starts with two samples that agree at ten seconds. The further study asks when another measurement can distinguish two models. State what you hold fixed and show how each step changes the prediction.
+
+- Use the lesson ID as the key in the chapter’s further studies. Check the title in search, open `#/lesson/<id>?further=1` and listen to **Further study**. Check the pronunciation of new symbols in `src/study/speech.ts`.
+- If you add a comparison graph, sample the curves at the same positions. Check the initial marker, the axis units and the values read by the arrow keys. Test the smallest screen with the question open.
+- Check the answer from the inputs in `tests/further.test.ts`. Try a wrong answer, read the hint and retry. Verify the saved study and the link to the next one. Print the question and check that the feedback stays on screen.
 
 ### Design a practice question
 

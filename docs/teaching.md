@@ -74,6 +74,55 @@ At two decimal places both candidates appear to give 4.70 and 5.30. Only 9.03 pa
 
 </details>
 
+### A first graph · Which window will fog?
+
+**Allow 45 minutes.** Open [Predict when a window will fog](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles?further=1). Two rooms are at 20 °C. Room A has water vapour pressure 1.40 kPa and room B has 1.20 kPa. Both windows have a patch of glass at 10 °C. Assume that the air near the glass cools at constant pressure with unchanged composition until droplets begin to form.
+
+1. **Five minutes.** Ask students to sketch the two rooms and predict which window will fog. Have them identify the temperature to use for relative humidity and the temperature to use for the onset of condensation.
+2. **Ten minutes.** Start at 20 °C on the graph. Move the probe with the arrow keys or tap the curve. Record the saturation pressure at 20, 12 and 10 °C. The horizontal line belongs to room A. Draw a second horizontal line at 1.20 kPa on paper for room B.
+3. **Ten minutes.** For each room, find the two adjacent half-degree readings that bracket the dew point. Calculate the relative humidity of the air in each room. Enter the result for room B under **Try a new situation**.
+4. **Ten minutes.** In pairs, write a rule that takes glass temperature and water vapour pressure as inputs. Test it with the original windows, then cool both patches to 9 °C. What happens if a reading is exactly on the saturation curve?
+5. **Ten minutes.** Compare predictions with the graph and explain any corrections. For a return visit, ask students to calculate the relative humidity in room A if the air warms to 25 °C while the water vapour pressure stays fixed. Would the dew point move?
+
+<details>
+<summary>Worked predictions and boundary tests</summary>
+
+| Room | Relative humidity at 20 °C | Dew point bracket | At 10 °C | At 9 °C |
+| --- | ---: | --- | --- | --- |
+| A | About 60% | 11.5 to 12.0 °C | Condensation favoured | Condensation favoured |
+| B | About 51% | 9.5 to 10.0 °C | Below saturation | Condensation favoured |
+
+At 20 °C the saturation pressure is about 2.34 kPa. Divide each room’s vapour pressure by that value and multiply by 100. At 10 °C the saturation pressure is about 1.23 kPa, between the two room pressures. At 9 °C it falls to about 1.15 kPa, below both.
+
+Compare the vapour pressure with the saturation pressure at the **glass**. A positive difference favours condensation. Equality marks the onset of saturation. A negative difference leaves the air below saturation. The graph predicts the equilibrium tendency. The time before a visible droplet appears depends on the surface and heat transfer.
+
+At 25 °C the saturation pressure is about 3.17 kPa. Room A now has relative humidity about 44%. Its dew point is unchanged because 1.40 kPa still intersects the curve at the same temperature. Use [the water vapour data](https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4&Type=ANTOINE) for a calculation without the graph.
+
+</details>
+
+### A second measurement · Which reaction model fits?
+
+**Allow 30 minutes.** Open [Use the second half-life to tell two rate laws apart](https://dmoliveira.github.io/chemistry-atlas/#/lesson/halflife?further=1). A model reaction starts with 80 mmol of A at constant volume. After ten seconds there are 40 mmol left. Students have a budget for one more measurement.
+
+1. **Ten minutes.** Before moving the probe, predict how much remains at 20, 30 and 40 seconds for each model. Compare the remaining fractions on the two curves, then multiply by the initial amount.
+2. **Ten minutes.** Choose one of the three times to maximise the separation between predictions in millimoles. Assume a measurement can differ from the true amount by up to 2 mmol. Draw the two ranges around the predictions.
+3. **Ten minutes.** Suppose the instrument reports 20 mmol at 30 seconds. Defend a choice between the two models. Then explain how you would respond if the reading were 15 mmol instead.
+
+<details>
+<summary>Predictions and interpretation</summary>
+
+| Time | First order | Second order | Absolute difference |
+| ---: | ---: | ---: | ---: |
+| 20 s | 20 mmol | 26.67 mmol | 6.67 mmol |
+| 30 s | 10 mmol | 20 mmol | 10 mmol |
+| 40 s | 5 mmol | 16 mmol | 11 mmol |
+
+The first-order model halves the remaining amount every ten seconds. The second-order model divides 80 mmol by one plus the number of ten-second intervals. Of these three times, 40 seconds gives the largest separation. The two ranges are 3–7 and 14–18 mmol, so even the nearest ends are 7 mmol apart.
+
+At 30 seconds a reading of 20 mmol fits the second-order prediction. A reading of 15 mmol misses both ranges, 8–12 and 18–22 mmol. Check the time origin, volume and uncertainty estimate before testing a different rate law. A single measurement can distinguish these candidates without establishing a unique mechanism.
+
+</details>
+
 ### First encounter · Count what stays the same
 
 **Allow ten minutes.** Show the first question from [Matter, from drops to particles](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles). Ask what happened to a water droplet on a warm surface. Sketch a boundary around the surface and the air above it.

@@ -70,6 +70,19 @@ Select **Problem** in a lesson or search by title. Each of the **96 problems** h
 | [Test a grid by refining it once](https://dmoliveira.github.io/chemistry-atlas/#/lesson/eigen?problem=1) | Estimate the error in a numerical energy and check the prediction on a finer grid. |
 | [Design a test for unfamiliar chemical families](https://dmoliveira.github.io/chemistry-atlas/#/lesson/split?problem=1) | Count the independent groups behind 144 observations and keep a final test set separate. |
 
+### 🔎 Go further
+
+Every lesson includes a **Further study** with a worked application and a question that changes the conditions. Use the hint if you get stuck. After a correct answer, follow the next study or apply the chapter in a project. The chapter page lists all six studies, and [My progress](https://dmoliveira.github.io/chemistry-atlas/#/progress) keeps track of the **96 questions**.
+
+| Explore one of 16 interactive graphs | What to look for |
+| --- | --- |
+| [Predict when a window will fog](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles?further=1) | Find the temperature where the water vapour pressure reaches saturation. |
+| [Use the second half-life to tell two rate laws apart](https://dmoliveira.github.io/chemistry-atlas/#/lesson/halflife?further=1) | Both samples lose half their reactant in ten seconds. Compare the amounts left after twenty. |
+| [Use pH to predict an oxygen electrode potential](https://dmoliveira.github.io/chemistry-atlas/#/lesson/nernst?further=1) | Measure how much the voltage changes when the pH rises by two units. |
+| [See when a stable oscillation becomes unstable](https://dmoliveira.github.io/chemistry-atlas/#/lesson/verlet?further=1) | Compare two simulations of the same spring. Check whether the motion stays within its starting amplitude. |
+
+Point, tap or use the arrow keys to read the curves at the same position. In the last chapter, estimate a range around a predicted melting temperature. [Build a prediction interval from held-out errors](https://dmoliveira.github.io/chemistry-atlas/#/lesson/domain?further=1)
+
 ## 🧪 Predict, explore and apply
 
 How many atoms are in three water molecules? Make a prediction, change the number of molecules and see whether your reasoning works for carbon dioxide.
@@ -120,7 +133,7 @@ Before travelling, open [Films & audio](https://dmoliveira.github.io/chemistry-a
 
 ## 🎓 Teach a class
 
-The [teaching guide](docs/teaching.md) includes full sessions on a leaking cooling loop and buffer design, a numerical debugging exercise, a wafer-coating activity, a sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric.
+The [teaching guide](docs/teaching.md) includes activities on condensation and reaction rates, full sessions on a leaking cooling loop and buffer design, a numerical debugging exercise, a wafer-coating activity, a sensor-design session, worked answers, eight portfolio checkpoints and a peer review rubric.
 
 ## 💬 Learn with others
 
@@ -149,7 +162,7 @@ npm run test:browser
 
 React and TypeScript provide the reader. SVG and Canvas draw the models. Vite builds a static site in `dist/`. [GitHub Actions](.github/workflows/pages.yml) checks the course, notebooks, models and browser behaviour before publishing the main branch to GitHub Pages.
 
-[Lesson review and checks](docs/validation.md#full-lessons-and-semester-problems) · [Release notes for v1.1.0](docs/learning-review.md) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
+[Lesson review and checks](docs/validation.md#further-study) · [Release notes for v1.1.0](docs/learning-review.md) · [Contributor guide](CONTRIBUTING.md) · [Community guidelines](CODE_OF_CONDUCT.md) · [Sources and data](docs/sources.md) · [Art and media production](docs/artwork.md) · [MIT licence](LICENSE)
 
 ## 💛 Support the course
 

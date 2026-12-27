@@ -2,6 +2,39 @@
 
 The course runs as a static site. Use the production preview for release checks. The development server deliberately leaves offline storage disabled.
 
+## Further study
+
+[Review the changes to the 96 lessons](https://github.com/dmoliveira/chemistry-atlas/compare/a3f536a...1a25ffd) · [Classroom activities](teaching.md) · [Sources and data](sources.md)
+
+All 96 lessons now include a second application. Each one works through an example, changes a condition and asks the student to make a prediction or a decision. The chapter page lists its six studies. A correct answer is saved in **My progress** and reveals a link to the next study or the chapter project.
+
+The further studies add **20,101 words of reading** and **7,632 words of questions, hints and feedback**. Counting the main reading as described below and adding `further.paragraphs` gives 88,420 words across the course. The mean rises from about 712 to 921 words per lesson, with a range of 833 to 1,131. The counts use whitespace-separated words and exclude titles.
+
+### Check the reasoning
+
+The [study checks](../tests/further.test.ts) calculate the answers to 82 numerical questions independently, verify the three options for each of the 14 choices and check that all 16 chapters have a graph. Compare the worked feedback with a calculation on paper.
+
+| Application | Check |
+| --- | --- |
+| [Condensation](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles?further=1) | Use the water curve to bracket 1.40 kPa between 11.5 and 12 °C. At 10 °C the saturation pressure is about 1.23 kPa. A second room at 1.20 kPa gives a different prediction for the same glass temperature. |
+| [Rate laws](https://dmoliveira.github.io/chemistry-atlas/#/lesson/halflife?further=1) | Both models give 0.5 at ten seconds. At twenty seconds the probe shows 0.3333 and 0.25. At forty seconds the second-order model gives 0.20. |
+| [Titration](https://dmoliveira.github.io/chemistry-atlas/#/lesson/titration) | The original worked example now includes the region after equivalence. When 30.0 mL of 0.100 M base has been added, 0.500 mmol of hydroxide remains in 55.0 mL. The ideal pH at 25 °C is about 11.96. |
+| [Oxygen electrode](https://dmoliveira.github.io/chemistry-atlas/#/lesson/nernst?further=1) | At fixed oxygen activity, increasing pH from five to seven changes the equilibrium potential by −118.32 mV. Check the sign by comparing the two graph readings. |
+| [Grid refinement](https://dmoliveira.github.io/chemistry-atlas/#/lesson/eigen?further=1) | Use 16 and 32 intervals. The extrapolation (4 × 9.8617 − 9.8379) / 3 gives about 9.8696, close to π². |
+| [Prediction intervals](https://dmoliveira.github.io/chemistry-atlas/#/lesson/domain?further=1) | For nine calibration errors, the 80% and 90% targets select the eighth and ninth values. The intervals around 40 °C are 34–46 °C and 31–49 °C. |
+
+### Browser and offline checks
+
+On Apple silicon with macOS 26.4.1, Node.js 26.15.1, npm 11.21.3, Python 3.9.6 and Playwright 1.66.1, `npm run check` passed 86 checks, TypeScript and the production build. The following command passed all 12 targeted Chromium tests.
+
+```sh
+npm run test:browser -- e2e/further.spec.ts e2e/performance.spec.ts e2e/narration.spec.ts e2e/lesson-lab.spec.ts e2e/labs.spec.ts --workers=1 --trace off --timeout=120000 --retries=0
+```
+
+The [reader tests](../e2e/further.spec.ts) cover hints, retries, keyboard navigation, comparison values, saved progress and printing. A separate mobile pass opened every further study, checked the paragraphs, probed each graph, answered the question and compared its feedback and saved result with the lesson data. All 96 passed in Chromium at 320 pixels, Firefox at 390 and WebKit at 360. Each pass found no horizontal overflow.
+
+Run `node scripts/measure-edition.mjs /path/to/previous/dist --verify-upgrade` with the build from `a3f536a` as the previous edition. The compressed entry script grew from 113,258 to 115,232 bytes. The new offline course contains 155 files. Chromium reused 102 files and requested exactly 53 changed or new files, totalling 1,935,796 bytes before compression. With the server blocked, the saved note and the maths, checkpoint, workshop, lesson and 3D model pages opened correctly.
+
 ## Full lessons and semester problems
 
 [Review the changes to all 96 lessons](https://github.com/dmoliveira/chemistry-atlas/compare/058c165...70c32bb) · [Teaching guide](teaching.md) · [Reading and data](sources.md)

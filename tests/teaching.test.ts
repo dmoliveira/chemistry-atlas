@@ -33,11 +33,13 @@ test('the teaching guide reaches all projects and its example links reproduce th
       continue
     }
     if (path.startsWith('lesson/')) {
-      assert.ok(['case=1', 'problem=1'].includes(query), path)
       const lesson = byId.get(path.split('/')[1])!
-      const title =
-        query === 'case=1' ? lesson.session.investigation.title : lesson.tutorial.problem.title
-      assert.ok(guide.includes(title))
+      const titles: Record<string, string> = {
+        'case=1': lesson.session.investigation.title,
+        'problem=1': lesson.tutorial.problem.title,
+        'further=1': lesson.further.title,
+      }
+      assert.ok(Object.hasOwn(titles, query) && guide.includes(titles[query]), path)
       continue
     }
     const model = models[path.split('/')[1]]
@@ -63,6 +65,27 @@ test('coating uncertainty and sensor duty-cycle conclusions follow from the actu
   const available = 3.7 * 2 * 0.8
   assert.equal(((available * 60) / joules).toFixed(1), '109.6')
   assert.equal(((available * 60) / (joules - cycle[2][2] + cycle[0][2])).toFixed(1), '158.2')
+})
+
+test('the classroom graphs reproduce the fog predictions and separate the two rate laws', () => {
+  const [water] = byId.get('particles')!.further.chart!.series
+  const pressure = (t: number) => water.points.find(([x]) => x === t)![1]
+  assert.ok(pressure(9.5) < 1.2 && pressure(10) > 1.2)
+  assert.ok(pressure(10) < 1.4 && pressure(9) < 1.2)
+  assert.equal(pressure(25).toFixed(2), '3.17')
+  assert.equal(Math.round((100 * 1.4) / pressure(25)), 44)
+
+  const [second, first] = byId.get('halflife')!.further.chart!.series
+  const differences = [20, 30, 40].map((t) => {
+    const a = 80 * first.points[t][1]
+    const b = 80 * second.points[t][1]
+    assert.ok(guide.includes('| ' + t + ' s | ' + a + ' mmol | ' + Number(b.toFixed(2)) + ' mmol |'))
+    return b - a
+  })
+  assert.deepEqual(
+    differences.map((d) => Number(d.toFixed(2))),
+    [6.67, 10, 11],
+  )
 })
 
 test('the buffer design exercise distinguishes the full readings from the rounded display', () => {
