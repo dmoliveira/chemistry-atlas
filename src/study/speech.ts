@@ -20,6 +20,7 @@ const terms: Record<string, string> = {
   'C₂H₆O': 'C two H six O',
   'C₄H₁₀': 'C four H ten',
   'CH₃': 'C H three',
+  'CH₂O': 'C H two O',
   'CH₂': 'C H two',
   'CO₂': 'C O two',
   'H₂O₂': 'H two O two',
