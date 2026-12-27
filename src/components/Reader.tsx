@@ -205,7 +205,7 @@ export default function Reader({ id }: { id: string }) {
               <Share print />
             </div>
           </header>
-          <LessonGuide goal={session.goal} further={!!l.further} />
+          <LessonGuide goal={session.goal} />
           {revisit && (
             <div className="brush-up">
               <Compass size={17} />
@@ -273,7 +273,7 @@ export default function Reader({ id }: { id: string }) {
               <NotebookPen size={16} /> Write in my notes
             </button>
           </section>
-          {l.further && <Further id={l.id} study={l.further} />}
+          <Further lesson={l} />
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">
             <button

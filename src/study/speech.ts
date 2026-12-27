@@ -386,7 +386,7 @@ export function lessonScript(l: Reading) {
       tutorial.problem.setup,
       ...tutorial.problem.parts.map(([question]) => question),
     ],
-    l.further ? [l.further.title + '.', ...l.further.paragraphs, l.further.question.prompt] : [],
+    [l.further.title + '.', ...l.further.paragraphs, l.further.question.prompt],
     ['In engineering and computing. ' + l.connection],
   ]
   return paragraphs.flatMap((parts, section) =>

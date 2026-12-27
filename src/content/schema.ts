@@ -14,7 +14,7 @@ export type Lesson = {
   title: string
   session: Session
   tutorial: Tutorial
-  further?: FurtherStudy
+  further: FurtherStudy
   ask: string
   idea: string
   rule: string

@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { byId, lessons } from '../src/content/course'
+import { byId, course, lessons } from '../src/content/course'
 import { byId as headings } from '../src/content/catalogue'
 import { isCorrect, displayAnswer } from '../src/study/records'
 
@@ -95,7 +95,6 @@ test('each further study has a distinct reading, a hint and a question with a ch
   const questions = new Set<string>()
   for (const lesson of lessons) {
     const study = lesson.further
-    if (!study) continue
     const { title, paragraphs, question, hint } = study
     assert.equal(headings.get(lesson.id)?.furtherTitle, title)
     assert.ok(title && !titles.has(title), lesson.id)
@@ -113,14 +112,36 @@ test('each further study has a distinct reading, a hint and a question with a ch
       assert.equal(question.options.filter((a) => isCorrect(question, a)).length, 1, lesson.id)
     }
   }
+  assert.equal(titles.size, lessons.length)
   assert.equal(
     Object.keys(numeric).length,
-    lessons.filter((l) => l.further?.question.kind === 'numeric').length,
+    lessons.filter((l) => l.further.question.kind === 'numeric').length,
   )
 })
 
+test('each chapter has a graph with ordered, finite samples and a valid starting point', () => {
+  for (const chapter of course) {
+    const graphs = chapter.lessons.flatMap((lesson) => lesson.further.chart ?? [])
+    assert.ok(graphs.length > 0, chapter.id)
+    for (const { x, y, series, mark } of graphs) {
+      assert.ok(x && y && series.length, chapter.id)
+      for (const line of series) {
+        assert.ok(line.name && line.points.length > 1, chapter.id)
+        for (const [i, point] of line.points.entries()) {
+          assert.ok(point.every(Number.isFinite), chapter.id)
+          if (i) assert.ok(point[0] > line.points[i - 1][0], chapter.id)
+        }
+      }
+      if (mark) {
+        const sample = series[0].points.find(([value]) => value === mark[0])
+        assert.deepEqual(sample, mark, chapter.id)
+      }
+    }
+  }
+})
+
 test('the water vapour curve spans the two pressures and predicts a dew point near twelve degrees', () => {
-  const graph = byId.get('particles')!.further!.chart!
+  const graph = byId.get('particles')!.further.chart!
   const [water, air] = graph.series
   const pressure = (t: number) => water.points.find(([x]) => x === t)![1]
   assert.equal(pressure(20).toFixed(2), '2.34')

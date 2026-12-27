@@ -241,8 +241,7 @@ function About() {
           <p>
             Select <strong>Go further</strong> in a lesson to study a new application. Work through the
             example, then try the question with changed conditions. The chapter page lists all six
-            studies.
-            <a href="#/progress"> My progress</a> links to the next one.
+            studies. <a href="#/progress">My progress</a> links to the next one.
           </p>
           <p>
             In a <a href="#/workshops">workshop</a>, commit to a prediction, change one variable and apply

@@ -7,7 +7,7 @@ test('follow a new application, check the graph and solve the question without c
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 820 })
-  const study = byId.get('particles')!.further!
+  const study = byId.get('particles')!.further
   await page.goto('./#/lesson/particles')
   const section = page.locator('#further')
   await page.getByRole('button', { name: 'Go further' }).press('Enter')
@@ -47,7 +47,7 @@ test('follow a new application, check the graph and solve the question without c
   expect(saved.done).toEqual([])
   await page.goto('./#/progress')
   const next = page.getByRole('link', { name: /Further study/ })
-  await expect(next).toContainText('1 / ' + lessons.filter((l) => l.further).length + ' solved')
+  await expect(next).toContainText('1 / ' + lessons.length + ' solved')
   await next.click()
   await expect(page).toHaveURL(/#\/lesson\/substances\?further=1$/)
   await expect(section).toBeInViewport({ timeout: 25_000 })
@@ -56,5 +56,32 @@ test('follow a new application, check the graph and solve the question without c
   await expect(page.locator('.chapter-studies a')).toHaveCount(6)
   await page.getByRole('link', { name: /Count water molecules in a crystal/ }).click()
   await expect(section).toBeInViewport({ timeout: 25_000 })
-  await expect(section.getByRole('heading')).toHaveText(byId.get('moles')!.further!.title)
+  await expect(section.getByRole('heading')).toHaveText(byId.get('moles')!.further.title)
+})
+
+test('retry a symmetry question, then follow the next study in its chapter', async ({ page }) => {
+  const study = byId.get('box')!.further
+  const q = study.question
+  if (q.kind !== 'choice') throw new Error('Expected a choice question')
+  await page.goto('./#/lesson/box?further=1')
+  const section = page.locator('#further')
+  await expect(section).toBeInViewport({ timeout: 25_000 })
+  await section.getByText('Try a new situation').click()
+  await section.getByRole('radio', { name: q.options[1] }).check()
+  await section.getByRole('button', { name: 'Check answer' }).click()
+  await expect(section.getByText(study.hint)).toBeVisible()
+  await section.getByRole('button', { name: 'Show solution' }).click()
+  await expect(section.getByText(q.why)).toBeVisible()
+  await expect(section.getByText('Solved', { exact: true })).toHaveCount(0)
+  await section.getByRole('button', { name: 'Try again' }).click()
+  await section.getByRole('radio', { name: q.correct }).check()
+  await section.getByRole('button', { name: 'Check answer' }).click()
+  await expect(section.getByText('Solved', { exact: true })).toBeVisible()
+  await section.getByRole('link', { name: /Next study/ }).click()
+  await expect(page).toHaveURL(/#\/lesson\/eigen\?further=1$/)
+  await expect(section.getByRole('heading')).toHaveText(byId.get('eigen')!.further.title)
+  await expect(section).toBeInViewport({ timeout: 25_000 })
+  await expect(section.getByText('Try a new situation')).toBeVisible()
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), storageKey)
+  expect(saved.further).toEqual(['box'])
 })

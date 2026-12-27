@@ -146,10 +146,9 @@ function useReviewTime(reviews: ReturnType<typeof parseRecord>['reviews']) {
 function Progress() {
   const { data } = useStudy()
   const next = resume(data)
-  const studies = lessons.filter((l) => l.furtherTitle)
   const nextStudy =
-    studies.find((l) => data.done.includes(l.id) && !data.further.includes(l.id)) ??
-    studies.find((l) => !data.further.includes(l.id))
+    lessons.find((l) => data.done.includes(l.id) && !data.further.includes(l.id)) ??
+    lessons.find((l) => !data.further.includes(l.id))
   const nextCase =
     lessons.find((l) => data.investigations[l.id] === 1) ??
     lessons.find((l) => data.done.includes(l.id) && !data.investigations[l.id]) ??
@@ -306,7 +305,7 @@ function Progress() {
               <a href={nextStudy ? '#/lesson/' + nextStudy.id + '?further=1' : '#/curriculum'}>
                 Further study
                 <span>
-                  {data.further.length} / {studies.length} solved
+                  {data.further.length} / {lessons.length} solved
                 </span>
               </a>
               <a href="#/maths">

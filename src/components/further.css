@@ -55,6 +55,13 @@
 .further-question:not([open]) summary svg {
   transform: rotate(-90deg);
 }
+.next-study {
+  margin-top: 16px;
+  line-height: 1.5;
+}
+.next-study svg {
+  flex: none;
+}
 .further-paper {
   display: none;
 }

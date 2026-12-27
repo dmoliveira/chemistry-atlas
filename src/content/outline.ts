@@ -14,14 +14,14 @@ type Heading = Pick<Lesson, 'id' | 'title' | 'ask' | 'lab' | 'revisit'> & {
   goal: string
   caseTitle: string
   problemTitle: string
-  furtherTitle?: string
+  furtherTitle: string
 }
 export const outline: Heading[][] = course.map(({ lessons }) =>
   lessons.map(({ id, title, ask, lab, revisit, session, tutorial, further }) => ({
     goal: session.goal,
     caseTitle: session.investigation.title,
     problemTitle: tutorial.problem.title,
-    furtherTitle: further?.title,
+    furtherTitle: further.title,
     id,
     title,
     ask,

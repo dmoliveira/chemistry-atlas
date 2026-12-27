@@ -1,17 +1,19 @@
 import { useState } from 'react'
-import { CheckCircle2, ChevronDown } from 'lucide-react'
-import type { FurtherStudy } from '../content/further/types'
+import { ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react'
+import type { Reading } from '../content/course'
 import { Plot } from '../labs/Plot'
 import { add, today } from '../study/records'
 import { useStudy } from '../study/Study'
 import { Quiz } from './Questions'
 import './further.css'
 
-export function Further({ id, study }: { id: string; study: FurtherStudy }) {
+export function Further({ lesson }: { lesson: Reading }) {
+  const { id, chapter, position, further } = lesson
+  const next = chapter.lessons[position]
   const { data, update } = useStudy()
   const [started, start] = useState(false)
   const solved = data.further.includes(id)
-  const { title, paragraphs, chart, question, hint } = study
+  const { title, paragraphs, chart, question, hint } = further
 
   return (
     <section id="further" className="further-study" tabIndex={-1} aria-labelledby="further-title">
@@ -50,6 +52,15 @@ export function Further({ id, study }: { id: string; study: FurtherStudy }) {
               }))
             }
           />
+        )}
+        {solved && (
+          <a
+            className="text-link next-study"
+            href={next ? '#/lesson/' + next.id + '?further=1' : '#/project/' + chapter.id}
+          >
+            {next ? 'Next study · ' + next.further.title : 'Apply this chapter in a project'}
+            <ArrowRight size={16} />
+          </a>
         )}
       </details>
       <p className="further-paper">{question.prompt}</p>
