@@ -173,3 +173,18 @@ test('case steps preserve the furthest progress and leave older backups and less
   ])
     assert.throws(() => parseRecord(JSON.stringify({ ...old, investigations })))
 })
+
+test('further studies survive a merge, and older backups start with an empty study list', () => {
+  const old = JSON.parse(JSON.stringify(initial()))
+  delete old.further
+  assert.deepEqual(parseRecord(JSON.stringify(old)).further, [])
+  const first = parseRecord(JSON.stringify({ ...old, further: ['particles', 'density'] }))
+  const other = { ...initial(), further: ['density', 'moles'] }
+  const merged = mergeRecords(first, other)
+  assert.deepEqual(merged.further, ['particles', 'density', 'moles'])
+  assert.deepEqual(merged.checks, [])
+  assert.deepEqual(merged.done, [])
+  for (const further of [['__proto__'], ['example'], ['lesson/particles'], [1], null]) {
+    assert.throws(() => parseRecord(JSON.stringify({ ...old, further })))
+  }
+})

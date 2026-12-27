@@ -37,6 +37,8 @@ test('the course shell defers search and the opening lesson fetches only its own
     await page.getByLabel('Search lessons, labs and elements').fill('test a grid by refining it once')
     await expect(page.locator('dialog a[href="#/lesson/eigen?problem=1"]')).toBeVisible()
     expect([...files]).not.toContain('quantum')
+    await page.getByLabel('Search lessons, labs and elements').fill('count water molecules in a crystal')
+    await expect(page.locator('dialog a[href="#/lesson/moles?further=1"]')).toBeVisible()
     await page.keyboard.press('Escape')
     await page.goto('./#/reference/formulas')
     await expect(page.locator('.equation')).toHaveCount(96)

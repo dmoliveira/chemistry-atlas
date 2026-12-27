@@ -13,11 +13,12 @@ export function jumpTo(id: string) {
   section?.scrollIntoView({ block: 'start' })
 }
 
-export function LessonGuide({ goal }: { goal: string }) {
+export function LessonGuide({ goal, further }: { goal: string; further: boolean }) {
   useEffect(() => {
     const q = new URLSearchParams(location.hash.split('?')[1])
     if (q.get('case') === '1') jumpTo('case')
     else if (q.get('problem') === '1') jumpTo('problem')
+    else if (q.get('further') === '1') jumpTo('further')
   }, [])
   const parts = [
     ['method', 'Method'],
@@ -27,6 +28,7 @@ export function LessonGuide({ goal }: { goal: string }) {
     ['checks', 'Questions'],
     ['case', 'Case study'],
     ['problem', 'Problem'],
+    ...(further ? [['further', 'Go further']] : []),
   ]
   return (
     <div className="lesson-guide">

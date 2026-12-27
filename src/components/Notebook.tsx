@@ -56,6 +56,8 @@ function Backup() {
             ' workshop cases, ' +
             Object.keys(backup.investigations).length +
             ' lesson cases, ' +
+            backup.further.length +
+            ' further studies, ' +
             Object.keys(backup.skills).length +
             ' checkpoint skills, ' +
             backup.maths.length +
@@ -144,6 +146,10 @@ function useReviewTime(reviews: ReturnType<typeof parseRecord>['reviews']) {
 function Progress() {
   const { data } = useStudy()
   const next = resume(data)
+  const studies = lessons.filter((l) => l.furtherTitle)
+  const nextStudy =
+    studies.find((l) => data.done.includes(l.id) && !data.further.includes(l.id)) ??
+    studies.find((l) => !data.further.includes(l.id))
   const nextCase =
     lessons.find((l) => data.investigations[l.id] === 1) ??
     lessons.find((l) => data.done.includes(l.id) && !data.investigations[l.id]) ??
@@ -295,6 +301,12 @@ function Progress() {
                 <span>
                   {Object.values(data.investigations).filter((step) => step === 2).length} /{' '}
                   {lessons.length} solved
+                </span>
+              </a>
+              <a href={nextStudy ? '#/lesson/' + nextStudy.id + '?further=1' : '#/curriculum'}>
+                Further study
+                <span>
+                  {data.further.length} / {studies.length} solved
                 </span>
               </a>
               <a href="#/maths">

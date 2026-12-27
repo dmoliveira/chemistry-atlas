@@ -197,44 +197,6 @@
   font-size: 0.95rem;
   margin-top: 10px;
 }
-.plot {
-  width: 100%;
-  max-width: 790px;
-  padding: 14px clamp(6px, 1.35vw, 24px);
-}
-.plot-area {
-  display: block;
-  width: 100%;
-  font: 500 12px var(--mono);
-  fill: var(--ink);
-  cursor: crosshair;
-  touch-action: pan-y;
-  outline-offset: 1px;
-}
-.plot-area .axis-label {
-  font: 600 14px var(--sans);
-}
-.plot-key,
-.plot-key span {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.plot-key {
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 18px;
-  font-size: 0.84rem;
-  font-weight: 540;
-  margin-bottom: 6px;
-}
-.plot figcaption {
-  color: var(--body);
-  text-align: center;
-  font: 500 0.76rem/1.5 var(--mono);
-  margin: 9px auto 2px;
-  min-height: 23px;
-}
 .lab-read {
   margin-top: 32px;
   display: grid;
@@ -421,9 +383,6 @@
   .bench-actions .actions {
     gap: 15px;
   }
-  .plot-key {
-    font-size: 0.75rem;
-  }
   .lab-task {
     padding: 14px 16px;
   }
@@ -452,20 +411,9 @@
 .lab-picker + .catalogue .tile-art:hover img {
   transform: scale(1.025);
 }
-/* Keep controls stationary when the probe gains or loses digits. */
-.plot figcaption {
-  display: grid;
-  align-items: center;
-  min-height: 2lh;
-}
 .controls .title-row .text-link {
   min-height: 44px;
   padding-inline: 6px;
-}
-@media (max-width: 540px) {
-  .plot figcaption {
-    min-height: 3lh;
-  }
 }
 .share-settings {
   grid-column: 1/-1;

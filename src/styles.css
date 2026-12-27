@@ -886,6 +886,31 @@ footer .text-link {
   gap: 10px;
   font-weight: 540;
 }
+.chapter-studies {
+  margin-top: 22px;
+  border: 1px solid #cddde6;
+  border-radius: var(--radius);
+  background: #eef3f7;
+  padding: 0 18px;
+}
+.chapter-studies > summary {
+  padding: 14px 0;
+  color: var(--blue);
+  font-weight: 600;
+  cursor: pointer;
+}
+.chapter-studies > summary span {
+  float: right;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--body);
+}
+.chapter-studies .references {
+  padding: 0 0 8px;
+}
+.chapter-studies .references svg {
+  flex-shrink: 0;
+}
 .references a:first-of-type {
   border-top: 1px solid var(--line);
 }

@@ -1,0 +1,91 @@
+.further-study {
+  padding: clamp(19px, 2.8vw, 34px);
+  margin: 28px 0;
+  background: #eef3f7;
+  border: 1px solid #cddde6;
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.further-study .label {
+  color: var(--blue);
+}
+.further-study .solved {
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 590;
+}
+.further-study h2 {
+  margin: 14px 0;
+  font-size: clamp(1.75rem, 2.4vw, 2.3rem);
+}
+.further-study > p {
+  font-size: 1.05rem;
+  line-height: 1.68;
+  margin-top: 14px;
+}
+.large-type .further-study > p {
+  font-size: 1.2rem;
+}
+.further-study .plot {
+  margin: 24px auto 0;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid #cddde6;
+}
+.further-question {
+  margin-top: 22px;
+  border-top: 1px solid #c1d5df;
+}
+.further-question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--blue);
+  font-weight: 600;
+  padding: 14px 0 2px;
+  cursor: pointer;
+}
+.further-question summary::-webkit-details-marker {
+  display: none;
+}
+.further-question:not([open]) summary svg {
+  transform: rotate(-90deg);
+}
+.further-paper {
+  display: none;
+}
+@media (max-width: 600px) {
+  .further-study .quiz {
+    padding: 15px;
+  }
+  .further-study .number-answer {
+    flex-wrap: wrap;
+  }
+  .further-study .number-answer input {
+    flex: 1 1 130px;
+  }
+}
+@media print {
+  .further-study {
+    background: none;
+    padding: 0;
+    border: none;
+  }
+  .further-study .solved,
+  .further-study .further-question,
+  .further-study .plot figcaption {
+    display: none;
+  }
+  .further-paper {
+    display: block;
+    font-weight: 550;
+    break-inside: avoid;
+  }
+  .further-study .plot {
+    break-inside: avoid;
+  }
+}

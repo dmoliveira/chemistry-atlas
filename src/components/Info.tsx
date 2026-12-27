@@ -239,6 +239,12 @@ function About() {
             can also search for a problem by name.
           </p>
           <p>
+            Select <strong>Go further</strong> in a lesson to study a new application. Work through the
+            example, then try the question with changed conditions. The chapter page lists all six
+            studies.
+            <a href="#/progress"> My progress</a> links to the next one.
+          </p>
+          <p>
             In a <a href="#/workshops">workshop</a>, commit to a prediction, change one variable and apply
             your observation to a new case. Return later to the <a href="#/practice">practice room</a> to
             try missed questions without hints. A hint keeps a lesson question in your retry queue until
@@ -256,11 +262,11 @@ function About() {
           <p>
             This browser stores your plan, bookmarks, notes, completed lessons, project tasks, review
             dates and study activity. For lesson questions and checkpoint skills, it keeps the latest
-            result and time. It also remembers your place in each lesson case, solved maths problems,
-            workshop cases and which applications you solved independently. It records which project
-            formulas passed all the tests, without saving your expressions or typed answers. The course
-            has no account system, analytics or progress server. Browsers share site storage across pages
-            on the same origin. Keep confidential information out of your notes.
+            result and time. It also remembers your place in each lesson case, solved further studies,
+            maths problems, workshop cases and which applications you solved independently. It records
+            which project formulas passed all the tests, without saving your expressions or typed answers.
+            The course has no account system, analytics or progress server. Browsers share site storage
+            across pages on the same origin. Keep confidential information out of your notes.
           </p>
           <p>
             Private browsing, storage limits and clearing site data can remove your work. Use{' '}

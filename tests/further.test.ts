@@ -1,0 +1,54 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { byId, lessons } from '../src/content/course'
+import { byId as headings } from '../src/content/catalogue'
+import { isCorrect, displayAnswer } from '../src/study/records'
+
+// Calculate the expected answers from the stated inputs, independently of the content.
+const numeric: Record<string, number> = {
+  particles: (100 * 1.2) / 2.34,
+  substances: 17 * (1 - 9 / (9 + 2 * 4)),
+  units: 25 * 0.8,
+  uncertainty: 0.24 / Math.sqrt(16),
+  density: 26 - 0.8 * 10,
+  moles: 1.0809 / (18.015 * 0.02),
+}
+
+test('each further study has a distinct reading, a hint and a question with a checked answer', () => {
+  const titles = new Set<string>()
+  const questions = new Set<string>()
+  for (const lesson of lessons) {
+    const study = lesson.further
+    if (!study) continue
+    const { title, paragraphs, question, hint } = study
+    assert.equal(headings.get(lesson.id)?.furtherTitle, title)
+    assert.ok(title && !titles.has(title), lesson.id)
+    titles.add(title)
+    assert.ok(paragraphs.length && paragraphs.every(Boolean), lesson.id)
+    assert.ok(hint && question.why && question.prompt && !questions.has(question.prompt), lesson.id)
+    questions.add(question.prompt)
+    assert.ok(isCorrect(question, String(question.correct)), lesson.id)
+    if (question.kind === 'numeric') {
+      assert.ok(isCorrect(question, String(numeric[lesson.id])), lesson.id)
+      assert.ok(isCorrect(question, displayAnswer(question).split(' ')[0]), lesson.id)
+      assert.ok(!isCorrect(question, String(question.correct + question.tolerance + 1)), lesson.id)
+    } else {
+      assert.equal(new Set(question.options).size, 3, lesson.id)
+      assert.equal(question.options.filter((a) => isCorrect(question, a)).length, 1, lesson.id)
+    }
+  }
+  assert.equal(
+    Object.keys(numeric).length,
+    lessons.filter((l) => l.further?.question.kind === 'numeric').length,
+  )
+})
+
+test('the water vapour curve spans the two pressures and predicts a dew point near twelve degrees', () => {
+  const graph = byId.get('particles')!.further!.chart!
+  const [water, air] = graph.series
+  const pressure = (t: number) => water.points.find(([x]) => x === t)![1]
+  assert.equal(pressure(20).toFixed(2), '2.34')
+  assert.equal(pressure(10).toFixed(2), '1.23')
+  assert.ok(pressure(11.5) < 1.4 && pressure(12) > 1.4)
+  assert.ok(air.points.every(([, y]) => y === 1.4))
+})

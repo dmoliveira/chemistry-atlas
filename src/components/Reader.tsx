@@ -2,6 +2,7 @@ import { mathsTitles } from '../content/maths'
 import { forLesson } from '../maths/links'
 import { Comparison, Investigation, LessonGuide, jumpTo } from './Session'
 import { Problem } from './Problem'
+import { Further } from './Further'
 import type { Passage } from '../content/tutorials/types'
 import { WorkshopLink } from './WorkshopLink'
 import { Listen } from './Listen'
@@ -204,7 +205,7 @@ export default function Reader({ id }: { id: string }) {
               <Share print />
             </div>
           </header>
-          <LessonGuide goal={session.goal} />
+          <LessonGuide goal={session.goal} further={!!l.further} />
           {revisit && (
             <div className="brush-up">
               <Compass size={17} />
@@ -272,6 +273,7 @@ export default function Reader({ id }: { id: string }) {
               <NotebookPen size={16} /> Write in my notes
             </button>
           </section>
+          {l.further && <Further id={l.id} study={l.further} />}
           <Recall front={l.recall[0]} back={l.recall[1]} />
           <div className="finish">
             <button

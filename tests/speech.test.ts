@@ -33,7 +33,7 @@ test('all 96 spoken lessons contain ordered sections and the complete plain-lang
     const script = lessonScript(l)
     assert.deepEqual(
       [...new Set(script.map((s) => s.section))],
-      sections.map((_, i) => i),
+      sections.map((_, i) => i).filter((i) => l.further || sections[i] !== 'Further study'),
     )
     const text = script.map((s) => s.text).join(' ')
     assert.ok(text.includes(spoken(l.tutorial.concept.paragraphs.at(-1)!)), l.id)
@@ -41,6 +41,11 @@ test('all 96 spoken lessons contain ordered sections and the complete plain-lang
     for (const [question, solution] of l.tutorial.problem.parts) {
       assert.ok(text.includes(spoken(question)), l.id)
       assert.ok(!text.includes(spoken(solution)), l.id)
+    }
+    if (l.further) {
+      assert.ok(text.includes(spoken(l.further.paragraphs.at(-1)!)), l.id)
+      assert.ok(text.includes(spoken(l.further.question.prompt)), l.id)
+      assert.ok(!text.includes(spoken(l.further.question.why)), l.id)
     }
     assert.ok(text.includes(spoken(l.session.goal)), l.id)
     assert.ok(text.includes(spoken(l.session.experiment.prompt)), l.id)

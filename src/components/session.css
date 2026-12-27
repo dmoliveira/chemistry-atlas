@@ -15,9 +15,9 @@
   color: var(--accent);
 }
 .lesson-guide nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 12px;
   margin-top: 9px;
 }
 .lesson-guide button {
@@ -179,7 +179,7 @@
 }
 @media (max-width: 600px) {
   .lesson-guide nav {
-    gap: 0 15px;
+    grid-template-columns: repeat(2, 1fr);
   }
   .lesson-guide button {
     font-size: 0.86rem;

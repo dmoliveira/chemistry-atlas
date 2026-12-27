@@ -72,6 +72,7 @@ const terms: Record<string, string> = {
   'Zn²⁺/Zn': 'the zinc ion and zinc metal pair',
   'Cu²⁺/Cu': 'the copper ion and copper metal pair',
   'Zn²⁺': 'zinc ion with charge plus two',
+  'CuSO₄·5H₂O': 'copper sulfate pentahydrate',
   'Cu²⁺': 'copper ion with charge plus two',
   Zn: 'zinc',
   Cu: 'copper',
@@ -156,6 +157,9 @@ const terms: Record<string, string> = {
   'm²/s': 'square metres per second',
   's/m': 'seconds per metre',
   'cm/day': 'centimetres per day',
+  'kg/L': 'kilograms per litre',
+  'mg/kg': 'milligrams per kilogram',
+  'mg/L': 'milligrams per litre',
   'kg/mol': 'kilograms per mole',
   'g/mol': 'grams per mole',
   'mol/L': 'moles per litre',
@@ -186,6 +190,7 @@ const terms: Record<string, string> = {
   Wh: 'watt hours',
   mM: 'millimolar',
   mL: 'millilitres',
+  µmol: 'micromoles',
   mmol: 'millimoles',
   mol: 'moles',
   mg: 'milligrams',
@@ -286,6 +291,7 @@ export const sections = [
   'Experiment',
   'Case study',
   'Problem',
+  'Further study',
   'Engineering and computing',
 ]
 export function lessonScript(l: Reading) {
@@ -326,6 +332,7 @@ export function lessonScript(l: Reading) {
       tutorial.problem.setup,
       ...tutorial.problem.parts.map(([question]) => question),
     ],
+    l.further ? [l.further.title + '.', ...l.further.paragraphs, l.further.question.prompt] : [],
     ['In engineering and computing. ' + l.connection],
   ]
   return paragraphs.flatMap((parts, section) =>

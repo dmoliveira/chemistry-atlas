@@ -1,5 +1,6 @@
 import { useId, useRef, useState, useLayoutEffect } from 'react'
 import { clamp, fmt, type Chart, type Point } from './model'
+import './plot.css'
 const colours = ['#b43e17', '#225b87', '#136b52', '#784589']
 const dashes = ['', '10 5', '3 5', '10 5 3 5']
 const seq = (n: number) => Array.from({ length: n + 1 }, (_, i) => i / n)

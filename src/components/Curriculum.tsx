@@ -164,7 +164,7 @@ export function Curriculum() {
         <p>
           Follow the chapters in order or choose a level. Each lesson develops a method, compares two
           examples and tests a prediction in the lab. Apply the idea in a case study and a three-part
-          problem with worked solutions.
+          problem, then explore a new application in Further study.
         </p>
         <div className="actions">
           <a href="#/checkpoints" className="text-link">
@@ -188,6 +188,7 @@ export function Curriculum() {
 export function Chapter({ chapter: c }: { chapter: Module }) {
   const { data } = useStudy()
   const count = c.lessons.filter((l) => data.done.includes(l.id)).length
+  const studies = c.lessons.filter((l) => l.furtherTitle)
   const next = c.lessons.find((l) => !data.done.includes(l.id))
   const refresh = [...new Set(c.lessons.map((l) => l.revisit))]
     .flatMap((id) => (id && byId.get(id)?.chapter.id !== c.id ? [byId.get(id)!] : []))
@@ -225,6 +226,28 @@ export function Chapter({ chapter: c }: { chapter: Module }) {
           {c.lessons.map((l) => (
             <LessonLink key={l.id} lesson={byId.get(l.id)!} />
           ))}
+          {studies.length > 0 && (
+            <details className="chapter-studies">
+              <summary>
+                Further study
+                <span>
+                  {studies.filter((l) => data.further.includes(l.id)).length} / {studies.length} solved
+                </span>
+              </summary>
+              <div className="references">
+                {studies.map((l) => (
+                  <a href={'#/lesson/' + l.id + '?further=1'} key={l.id}>
+                    {l.furtherTitle}
+                    {data.further.includes(l.id) ? (
+                      <CheckCircle2 size={17} aria-label="Solved" />
+                    ) : (
+                      <ArrowRight size={17} />
+                    )}
+                  </a>
+                ))}
+              </div>
+            </details>
+          )}
           <a className="next" href={'#/project/' + c.id}>
             <span>
               <small>Apply this chapter</small>

@@ -18,7 +18,7 @@ export function Quiz({
   q: Question
   record?: string
   hint?: string
-  index: number
+  index?: number
   onMiss?: () => void
   label?: string
   onGrade?: (firstTry: boolean) => void
@@ -75,16 +75,18 @@ export function Quiz({
         if (answer.trim() && !right && status !== 'reveal') grade()
       }}
     >
-      <div className="title-row">
-        <span className="label">
-          {label ?? 'Question'} {index}
-        </span>
-        {record && data.checks.includes(record) && (
-          <span className="solved">
-            <CheckCircle2 size={15} /> Solved
+      {index !== undefined && (
+        <div className="title-row">
+          <span className="label">
+            {label ?? 'Question'} {index}
           </span>
-        )}
-      </div>
+          {record && data.checks.includes(record) && (
+            <span className="solved">
+              <CheckCircle2 size={15} /> Solved
+            </span>
+          )}
+        </div>
+      )}
       <fieldset disabled={right}>
         <legend>{q.prompt}</legend>
         {q.kind === 'choice' ? (

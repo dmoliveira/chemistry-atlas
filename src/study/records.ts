@@ -22,6 +22,7 @@ export type StudyRecord = {
   cases: string[]
   independentCases: string[]
   investigations: Partial<Record<string, 1 | 2>>
+  further: string[]
   maths: string[]
   debugged: string[]
   tasks: string[]
@@ -42,6 +43,7 @@ export const initial = (): StudyRecord => ({
   cases: [],
   independentCases: [],
   investigations: {},
+  further: [],
   maths: [],
   debugged: [],
   tasks: [],
@@ -258,6 +260,7 @@ export function parseRecord(raw: string): StudyRecord {
       clean.skills[key] = { result: entry.result, at: entry.at, form: entry.form }
     }
   }
+  if (d.further !== undefined) clean.further = list(d.further, (id) => byId.has(id))
   if (d.investigations !== undefined) {
     if (!object(d.investigations)) throw Error(parseError)
     for (const [id, step] of Object.entries(d.investigations)) {
@@ -316,6 +319,7 @@ export function mergeRecords(local: StudyRecord, other: StudyRecord) {
     'saved',
     'days',
     'checks',
+    'further',
     'tasks',
     'debugged',
     'visited',

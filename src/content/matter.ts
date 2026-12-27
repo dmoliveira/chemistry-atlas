@@ -1,4 +1,5 @@
 import { tutorials } from './tutorials/matter.ts'
+import { further } from './further/matter.ts'
 import { sessions } from './sessions/matter.ts'
 import { type Lesson, choice, number } from './schema.ts'
 
@@ -7,6 +8,7 @@ export const matter: Lesson[] = [
     id: 'particles',
     session: sessions.particles,
     tutorial: tutorials.particles,
+    further: further.particles,
     title: 'Matter, from drops to particles',
     ask: 'A droplet disappears from a warm processor lid. Where did the water go?',
     idea: 'Matter has mass and takes up space. An atom is the smallest unit that retains the identity of an element. H stands for hydrogen and O for oxygen. Atoms can bond together in groups called molecules. A tiny drop contains a crowd of water molecules.\n\nRead H₂O from left to right. The small 2 after H counts two hydrogen atoms. The O has no small number, so count one oxygen atom. That makes three atoms in one molecule. The letters in parentheses tell you the phase. Here (l) means liquid and (g) means gas.\n\nIn liquid water the neighbours keep changing, even when the surface looks still. Some molecules at the surface escape into the air. The reverse process, condensation, returns molecules to the liquid. In the gas their average separation is much larger.\n\nThat escape is evaporation, a physical change. The particles move apart while their chemical identity stays the same. A chemical change rearranges atoms into different substances. Choose the boundary you are observing before deciding whether anything has gone missing.',
@@ -49,6 +51,7 @@ export const matter: Lesson[] = [
     id: 'substances',
     session: sessions.substances,
     tutorial: tutorials.substances,
+    further: further.substances,
     title: 'Elements, compounds & mixtures',
     ask: 'Why can two clear liquids have different boiling behaviour?',
     idea: 'A pure substance has a defined chemical composition. An element contains just one kind of atom. Its atomic number tells us how many protons each atom has. A compound contains different elements chemically combined. A mixture contains more than one substance, and its composition can vary from sample to sample. Oxygen gas is an element even though two oxygen atoms share each O₂ molecule.\n\nA uniform salt solution is a homogeneous mixture. Each small, representative portion has the same composition, yet a different batch may contain twice the salt. Oil droplets in water form a heterogeneous mixture with distinguishable regions. Appearance alone rarely establishes purity.\n\nTo describe a mixture by mass, weigh the part you care about and compare it with the whole. A mass fraction of 0.25 means one quarter of the mass. Multiplying by 100 gives 25 percent. The substance dissolved in a liquid is called a solute.',
@@ -92,6 +95,7 @@ export const matter: Lesson[] = [
     id: 'units',
     session: sessions.units,
     tutorial: tutorials.units,
+    further: further.units,
     title: 'Units as a debugging tool',
     ask: 'A thin-film model predicts a coating thicker than the entire chip. What do you inspect first?',
     idea: 'Every measured quantity carries a number and a unit. Convert by multiplying by a ratio of equal quantities, arranged so the unwanted units cancel. A prefix belongs to its unit. One micrometre is a millionth of a metre and one nanometre is a billionth.\n\nIn scientific notation, 10⁻⁶ means divide one by ten six times. So 2 × 10⁻⁶ m is 0.000002 m. A calculator may display the number as 2e-6. To go the other way, 3 × 10³ m is three thousand metres.\n\nWhen a dimension is squared or cubed, the conversion factor changes too. There are 100 centimetres per metre along each edge of a cube. Its volume is therefore one million cubic centimetres. Checking dimensions catches errors that a calculator will happily preserve.',
@@ -133,6 +137,7 @@ export const matter: Lesson[] = [
     id: 'uncertainty',
     session: sessions.uncertainty,
     tutorial: tutorials.uncertainty,
+    further: further.uncertainty,
     title: 'Precision, accuracy & uncertainty',
     ask: 'Can a sensor be consistent and still be wrong?',
     idea: 'Precision describes how closely repeat measurements agree. Accuracy describes agreement with a trusted reference. For the arithmetic mean, add all the readings and divide by how many you took. A constant offset can preserve high precision while moving the whole set away from the reference. Repeating a biased measurement gives a better estimate of the biased mean.\n\nThe range gives a quick view of scatter. For independent readings, averaging can reduce random variation. Calibration against a reference addresses systematic error. Report the resolution and conditions with the number. Extra digits in a spreadsheet carry no information about the instrument.',
@@ -176,6 +181,7 @@ export const matter: Lesson[] = [
     id: 'density',
     session: sessions.density,
     tutorial: tutorials.density,
+    further: further.density,
     title: 'Density & thin films',
     ask: 'How could you estimate a coating thickness from a balance reading?',
     idea: 'Mass tells you how much material is present. Volume tells you how much space it occupies. The Greek letter ρ, pronounced rho, stands for density, the mass per unit volume. Double a uniform sample and its mass and volume both double, leaving their ratio unchanged. That makes density an intensive property at fixed conditions. A material can expand on heating, so comparisons need a temperature.\n\nFor a uniform film the volume is coated area times mean thickness. Subtract the bare substrate mass to isolate the film. A porous layer can have a smaller effective density than a bulk crystal. Using a bulk value then underestimates thickness.',
@@ -219,6 +225,7 @@ export const matter: Lesson[] = [
     id: 'moles',
     session: sessions.moles,
     tutorial: tutorials.moles,
+    further: further.moles,
     title: 'The mole & molar mass',
     ask: 'Why can equal masses of copper and aluminium contain different numbers of atoms?',
     idea: 'A dozen always counts twelve things. A mole plays the same role on the scale of atoms. One mole contains exactly 6.02214076 × 10²³ specified entities. The entities might be atoms, molecules, ions or formula units. Keep the three symbols separate. Lowercase n counts moles, lowercase m gives the mass and uppercase M gives molar mass, the mass per mole. A heavier entity gives fewer entities in the same weighed mass.\n\nRead a formula before looking up masses. A subscript multiplies the contribution of that element. For ordinary materials, the numerical atomic weights on the table give the approximate molar masses of their atoms in grams per mole. Specifying an isotope changes the calculation.',
