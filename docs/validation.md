@@ -2,6 +2,40 @@
 
 The course runs as a static site. Use the production preview for release checks. The development server deliberately leaves offline storage disabled.
 
+## Full lessons and semester problems
+
+[Review the changes to all 96 lessons](https://github.com/dmoliveira/chemistry-atlas/compare/058c165...70c32bb) · [Teaching guide](teaching.md) · [Reading and data](sources.md)
+
+Every lesson now connects an observation to the underlying model, works through a method and ends its practice sequence with a problem. Each problem has three linked questions, a hint and solutions that open individually. The [four-year plan](https://dmoliveira.github.io/chemistry-atlas/#/paths/four-years) adds eight problems that span pairs of chapters.
+
+The average main reading grew from 356 to 711 words per lesson. Count whitespace-separated words in the `idea`, `worked`, `connection` and `session.explanation` fields, plus `tutorial.concept.paragraphs` and `tutorial.method.paragraphs` in the new edition. The shortest main reading has 639 words and the longest has 878. The additional problems average 240 words including questions, hints and worked solutions. The comparison, lab, two quick checks and case study are separate.
+
+### Check the reasoning
+
+| Lesson | Independent check |
+| --- | --- |
+| [Water in a sealed chamber](https://dmoliveira.github.io/chemistry-atlas/#/lesson/particles?problem=1) | The 180 initial molecules end up as 90 on the tray, 55 in the air and 35 on the lid. Compare the two transfer histories that give those same totals. |
+| [Buffer design](https://dmoliveira.github.io/chemistry-atlas/#/lesson/buffer?problem=1) | With 3 mmol added, the threshold is about 9.0286 mmol of each partner. Test 9.02 and 9.03 before rounding the pH. |
+| [Detector response](https://dmoliveira.github.io/chemistry-atlas/#/lesson/bands?problem=1) | The two detectors collect 4,200 and 5,000 pairs. Change the fraction of 800 nm light to 5/7 and check that the expected counts agree. |
+| [A finite grid](https://dmoliveira.github.io/chemistry-atlas/#/lesson/eigen?problem=1) | For N interior samples, calculate 4(N + 1)² sin²(π / (2(N + 1))). Subtract from π² to recover errors of about 0.4970, 0.1262 and 0.0317 at N = 3, 7 and 15. |
+| [A reversible step](https://dmoliveira.github.io/chemistry-atlas/#/lesson/verlet?problem=1) | Use the exact position cos(0.5). The numerical position is low by about 0.00258 even though reversing the step recovers the initial state. |
+
+The review included 60 independently recalculated values across the 16 chapters and 39 across the eight semester problems. For example, the fourth semester’s alarm crosses pH 4.50 at about 30.24 seconds. Solving the time-dependent ratio directly gives the same result as first finding how much acid the buffer can absorb.
+
+### Browser and offline checks
+
+On macOS 26.4.1 with Apple silicon, Node.js 26.15.1, npm 11.21.3 and Python 3.9.6, all 80 project checks passed. TypeScript and the production build passed. Regenerating the 16 notebooks produced identical files. Playwright 1.66.1 passed all 62 Chromium tests on the first run. The narration tests use a simulated voice.
+
+The [lesson test](../e2e/sessions.spec.ts) visits all 96 lessons at 320 pixels, checks the method and problem headings, opens the third solution and completes both tasks in the case. It also checks keyboard access, saved notes and printing the problem without the answers. The [plan test](../e2e/plans.spec.ts) opens all eight semester problems and their 24 worked solutions.
+
+```sh
+npm run check
+npm run test:browser -- --browser=all --workers=2 --trace off --timeout=120000 --retries=0
+node scripts/measure-edition.mjs ../previous-build/dist --verify-upgrade
+```
+
+For the upgrade check, use a separate copy of the previous production build at commit `058c165`. Chromium reused 103 files from edition `bf94ef5a0b658e4f` and requested 50 files totalling 1,691,676 bytes. Edition `c4bbf6b3fd777ec8` contains 153 offline files totalling 4,469,037 bytes. With the server blocked, the browser recovered an existing note, opened the matrix lesson and displayed a maths diagram, a checkpoint, a workshop and the molecule lab.
+
 ## Expanded lessons
 
 [Review the lesson changes since v1.1.0](https://github.com/dmoliveira/chemistry-atlas/compare/v1.1.0...f587bf0) · [Earlier release notes](learning-review.md)
