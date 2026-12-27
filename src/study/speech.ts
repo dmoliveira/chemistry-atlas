@@ -4,6 +4,11 @@ import { inWords } from '../content/inWords'
 // Match the notation used in the authored text before Unicode normalisation.
 // For example, 10⁻⁶, Cu²⁺ and cm² have different uses for raised digits.
 const terms: Record<string, string> = {
+  'C₆H₁₂O₆': 'C six H twelve O six',
+  'C₂H₄O₂': 'C two H four O two',
+  'C₂H₆': 'C two H six',
+  'A₂(B(CD₂)₃)₄': 'A two, open group B, open group C D two, close group three, close group four',
+  '4CO₂': 'four times C O two',
   '2Al₂(SO₄)₃': 'two times, A L two, open group S O four, close group three',
   'Al₂(SO₄)₃': 'A L two, open group S O four, close group three',
   'SO₄': 'S O four',
